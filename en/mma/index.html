@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="MMA for Kids and Youth ages 8–13 in Kiryat Motzkin on Tuesdays and Fridays. Professional, progressive training combining stand-up and ground work."
+    content="MMA for ages 8–14 at Begin Hall and Goshen Community Center in Kiryat Motzkin. See the schedule and book a trial class at Lucky Roll13."
   />
 
   <link rel="canonical" href="https://luckyroll13.com/en/mma/">
@@ -27,7 +27,7 @@
   <meta property="og:title" content="MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13" />
   <meta
     property="og:description"
-    content="MMA for Kids and Youth ages 8–13 in Kiryat Motzkin. Technique, fitness, confidence, and discipline in a professional, structured setting."
+    content="MMA for ages 8–14 in Kiryat Motzkin. Technique, fitness, confidence, and discipline in a professional, structured setting."
   />
   <meta property="og:url" content="https://luckyroll13.com/en/mma/" />
   <meta property="og:image" content="https://luckyroll13.com/assets/images/mma-hero.jpeg">
@@ -40,7 +40,7 @@
   <meta name="twitter:title" content="MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13" />
   <meta
     name="twitter:description"
-    content="MMA for Kids and Youth ages 8–13 in Kiryat Motzkin, for families across Krayot."
+    content="MMA for ages 8–14 in Kiryat Motzkin, for families across the Krayot."
   />
   <meta name="twitter:image" content="https://luckyroll13.com/assets/images/mma-hero.jpeg">
   <meta name="twitter:image:alt" content="MMA training for kids and youth at Lucky Roll13">
@@ -181,6 +181,10 @@
         "serviceType":"MMA for Kids and Youth",
         "url":"https://luckyroll13.com/en/mma/",
         "provider":{"@id":"https://luckyroll13.com/#business"},
+        "availableChannel":[
+          {"@type":"ServiceChannel","serviceLocation":{"@id":"https://luckyroll13.com/#business"}},
+          {"@type":"ServiceChannel","serviceLocation":{"@id":"https://luckyroll13.com/#goshen-kiryat-motzkin"}}
+        ],
         "areaServed":[
           {"@type":"City","name":"Kiryat Motzkin"},
           {"@type":"Place","name":"Krayot"},
@@ -191,9 +195,15 @@
         "audience":{
           "@type":"PeopleAudience",
           "suggestedMinAge":8,
-          "suggestedMaxAge":13
+          "suggestedMaxAge":14
         },
         "hoursAvailable":[
+          {
+            "@type":"OpeningHoursSpecification",
+            "dayOfWeek":["https://schema.org/Monday","https://schema.org/Thursday"],
+            "opens":"17:00",
+            "closes":"17:45"
+          },
           {
             "@type":"OpeningHoursSpecification",
             "dayOfWeek":"https://schema.org/Tuesday",
@@ -213,17 +223,17 @@
         "@id":"https://luckyroll13.com/en/mma/#webpage",
         "url":"https://luckyroll13.com/en/mma/",
         "name":"MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13",
-        "description":"MMA for Kids and Youth ages 8–13 in Kiryat Motzkin on Tuesdays and Fridays. Technique, fitness, confidence, and discipline in a professional setting at Lucky Roll13.",
+        "description":"MMA for ages 8–14 at Begin Hall and Goshen Community Center in Kiryat Motzkin. See the schedule and book a trial class at Lucky Roll13.",
         "inLanguage":"en-US",
         "about":{"@id":"https://luckyroll13.com/en/mma/#service"}
       },
       {
         "@type":"FAQPage",
         "mainEntity":[
-          {"@type":"Question","name":"Is previous experience required for Kids MMA?","acceptedAnswer":{"@type":"Answer","text":"No. Kids and Youth can start with no previous experience and gradually learn stand-up and ground fundamentals."}},
+          {"@type":"Question","name":"Is previous experience required?","acceptedAnswer":{"@type":"Answer","text":"No. Kids and Youth can start with no previous experience and gradually learn stand-up and ground fundamentals."}},
           {"@type":"Question","name":"What do kids learn in an MMA class?","acceptedAnswer":{"@type":"Answer","text":"Training combines Boxing, grappling, and Mixed Martial Arts fundamentals with movement, coordination, fitness, and discipline."}},
-          {"@type":"Question","name":"Where and when do Kids MMA classes take place?","acceptedAnswer":{"@type":"Answer","text":"MMA classes are held only in Kiryat Motzkin, at 26 Menachem Begin St., on Tuesdays 14:30–15:30 and Fridays 12:00–13:00."}},
-          {"@type":"Question","name":"How do I find the right MMA group for my child?","acceptedAnswer":{"@type":"Answer","text":"Send the child's age and whether they have previous experience, and we will recommend the appropriate group and trial class."}}
+          {"@type":"Question","name":"Where and when do Kids MMA classes take place?","acceptedAnswer":{"@type":"Answer","text":"MMA for ages 8–14 is offered at two Kiryat Motzkin locations. At Begin Hall, 26 Menachem Begin St., classes meet Tuesdays 14:30–15:30 and Fridays 12:00–13:00. At Goshen Community Center, 23A KKL St., classes meet Mondays and Thursdays 17:00–17:45."}},
+          {"@type":"Question","name":"How do I find the right group for my child?","acceptedAnswer":{"@type":"Answer","text":"Send the child's age and whether they have previous experience, and we will recommend the appropriate group and trial class."}}
         ]
       }
     ]
@@ -427,11 +437,12 @@
           <a href="/en/kids/">Kids and Youth training</a>.
         </p>
 
-        <p>
-          Classes are held only in Kiryat Motzkin for ages 8–13:
-          Tuesday 14:30–15:30 and Friday 12:00–13:00.
-          For all other classes and locations, see the <a href="/en/schedule/#schedule-neve-ganim">the Neve Ganim schedule</a>.
-        </p>
+        <p>MMA for ages 8–14 is offered at two Kiryat Motzkin locations:</p>
+        <ul>
+          <li><a href="/en/kiryat-motzkin/">Begin Hall (Neve Ganim)</a>, 26 Menachem Begin St.: Tuesdays 14:30–15:30 and Fridays 12:00–13:00.</li>
+          <li><a href="/en/goshen-kiryat-motzkin/">Goshen Community Center</a>, 23A KKL St.: Mondays and Thursdays 17:00–17:45.</li>
+        </ul>
+        <p><a href="/en/schedule/">Full training schedule for both locations</a></p>
 
         <h2>
           Want to see if it is right for you?
@@ -462,7 +473,7 @@
         <h2 id="mma-faq-title">Kids MMA in Krayot — what should parents know?</h2>
         <details><summary>Is previous experience required?</summary><p>No. Kids and Youth can start with no previous experience and gradually learn stand-up and ground fundamentals.</p></details>
         <details><summary>What do kids learn in an MMA class?</summary><p>Training combines Boxing, grappling, and Mixed Martial Arts fundamentals with movement, coordination, fitness, and discipline.</p></details>
-        <details><summary>Where and when do Kids MMA classes take place?</summary><p>MMA classes are held only in Kiryat Motzkin, at 26 Menachem Begin St., on Tuesdays 14:30–15:30 and Fridays 12:00–13:00.</p></details>
+        <details><summary>Where and when do Kids MMA classes take place?</summary><p>MMA for ages 8–14 is offered at two Kiryat Motzkin locations. At Begin Hall, 26 Menachem Begin St., classes meet Tuesdays 14:30–15:30 and Fridays 12:00–13:00. At Goshen Community Center, 23A KKL St., classes meet Mondays and Thursdays 17:00–17:45.</p></details>
         <details><summary>How do I find the right group for my child?</summary><p>Send the child's age and whether they have previous experience, and we will recommend the appropriate group and trial class.</p></details>
       </div>
     </section>

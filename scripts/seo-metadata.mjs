@@ -189,7 +189,7 @@ export const pageMetadataOverrides = {
     },
     en: {
       title: 'Kids Martial Arts in Kiryat Motzkin | Lucky Roll13',
-      description: "Kids' BJJ at Neve Ganim and Matnas Goshen, plus Kids' MMA at Neve Ganim in Kiryat Motzkin, with age-based groups serving the Krayot."
+      description: "Kids' Brazilian Jiu-Jitsu and MMA at Begin Hall and Matnas Goshen in Kiryat Motzkin. See age groups and class times for both locations."
     }
   },
   'kiryat-motzkin': {
@@ -203,10 +203,10 @@ export const pageMetadataOverrides = {
   },
   goshen: {
     he: {
-      title: 'ג׳יו־ג׳יטסו במתנ״ס גושן, קריית מוצקין | Lucky Roll13'
+      title: 'ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין | Lucky Roll13'
     },
     en: {
-      title: 'BJJ at Matnas Goshen, Kiryat Motzkin | Lucky Roll13'
+      title: 'BJJ & MMA at Matnas Goshen, Kiryat Motzkin | Lucky Roll13'
     }
   },
   schedule: {

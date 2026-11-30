@@ -16,7 +16,7 @@ const pageCopy = {
       description: 'מערכת השעות המעודכנת של Lucky Roll13 לילדים ולבוגרים בשני סניפים בקריית מוצקין: סניף נווה גנים במנחם בגין 26 וסניף מתנ״ס גושן בקק״ל 23א׳.',
       h1: 'מערכת שעות אימוני אומנויות לחימה בקריית מוצקין',
       eyebrow: 'LUCKY ROLL13 · מערכת שעות',
-      intro: 'ב־Lucky Roll13 מתקיימים אימוני ילדים ובוגרים, ג׳יו־ג׳יטסו ברזילאי (BJJ), אגרוף ו־MMA. כאן תמצאו את מערכת השעות המעודכנת בסניף נווה גנים ברחוב מנחם בגין 26 ובסניף מתנ״ס גושן ברחוב קק״ל 23א׳, שניהם בקריית מוצקין.',
+      intro: 'ב־Lucky Roll13 מתקיימים אימוני ילדים ובוגרים, ג׳יו־ג׳יטסו ברזילאי (BJJ), אגרוף ו־MMA. כאן תמצאו את מערכת השעות באולם בגין בנווה גנים, מנחם בגין 26, ובמתנ״ס גושן, קק״ל 23א׳. שני הסניפים בקריית מוצקין.',
       breadcrumb: 'מערכת שעות',
       lastUpdatedLabel: 'עודכן לאחרונה',
       tableCaption: (name) => `מערכת שעות האימונים ב${name}`,
@@ -34,7 +34,7 @@ const pageCopy = {
       description: 'View the current Lucky Roll13 timetable for children and adults at two Kiryat Motzkin locations: Neve Ganim at 26 Menachem Begin St. and Matnas Goshen at 23A KKL St.',
       h1: 'Martial Arts Training Schedule in Kiryat Motzkin',
       eyebrow: 'LUCKY ROLL13 · TRAINING SCHEDULE',
-      intro: 'Lucky Roll13 offers classes for children and adults, Brazilian Jiu-Jitsu (BJJ), Boxing and MMA. This page shows the current schedule at the Neve Ganim location at 26 Menachem Begin St. and the Matnas Goshen location at 23A KKL St., both in Kiryat Motzkin.',
+      intro: 'Lucky Roll13 offers Brazilian Jiu-Jitsu (BJJ), boxing and MMA for children and adults. Find the timetable for Begin Hall in Neve Ganim at 26 Menachem Begin St. and Matnas Goshen at 23A KKL St., both in Kiryat Motzkin.',
       breadcrumb: 'Training Schedule',
       lastUpdatedLabel: 'Last updated',
       tableCaption: (name) => `Training schedule in ${name}`,
@@ -50,24 +50,24 @@ const pageCopy = {
   },
   goshen: {
     he: {
-      title: 'ג׳יו־ג׳יטסו לילדים ולבוגרים במתנ״ס גושן, קריית מוצקין | Lucky Roll13',
-      description: 'אימוני ג׳יו־ג׳יטסו BJJ של Lucky Roll13 במתנ״ס גושן, רחוב קק״ל 23א׳, קריית מוצקין. קבוצות לילדים בגילאי 5–7 ו־8–13 ולבוגרים בימי שני וחמישי.',
-      h1: 'ג׳יו־ג׳יטסו במתנ״ס גושן, קריית מוצקין',
+      title: 'ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין | Lucky Roll13',
+      description: 'אימוני MMA וג׳יו־ג׳יטסו לילדים בגילאי 8–14 וג׳יו־ג׳יטסו לבוגרים במתנ״ס גושן, קק״ל 23א׳, קריית מוצקין. קבוצות בימי שני וחמישי.',
+      h1: 'ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין',
       eyebrow: 'LUCKY ROLL13 · סניף גושן',
-      intro: 'סניף Lucky Roll13 פועל בתוך מתנ״ס גושן, ברחוב קק״ל 23א׳ בקריית מוצקין. אימוני הג׳יו־ג׳יטסו (BJJ) מתקיימים בימי שני וחמישי בקבוצות לילדים ולבוגרים.',
+      intro: 'סניף Lucky Roll13 פועל בתוך מתנ״ס גושן, ברחוב קק״ל 23א׳ בקריית מוצקין. בימי שני וחמישי מתקיימים אימוני MMA וג׳יו־ג׳יטסו (BJJ) לילדים בגילאי 8–14, ואימון ג׳יו־ג׳יטסו לבוגרים.',
       breadcrumb: 'סניף גושן, קריית מוצקין',
-      localIntro: 'מסגרת ג׳יו־ג׳יטסו מקצועית, קהילתית ומדורגת לתושבי קריית מוצקין והקריות, עם קבוצות המותאמות לפי גיל ושעות קבועות ונוחות אחר הצהריים.',
-      servicesTitle: 'קבוצות הג׳יו־ג׳יטסו בסניף גושן',
+      localIntro: 'הקבוצות במתנ״ס גושן פתוחות למתאמנים מקריית מוצקין והקריות. אפשר לבחור בין קבוצת MMA וקבוצת ג׳יו־ג׳יטסו לילדים, ולבוגרים יש קבוצת ג׳יו־ג׳יטסו נפרדת.',
+      servicesTitle: 'קבוצות האימון בסניף גושן',
       services: [
         {
-          title: 'ילדים בגילאי 5–7',
-          text: 'אימון ג׳יו־ג׳יטסו מותאם לילדים הצעירים בימי שני וחמישי, בין 17:00 ל־17:45, במסגרת מסודרת ובהתאם לגיל הקבוצה.',
-          href: '/kids/',
-          linkLabel: 'מידע על אימוני ילדים'
+          title: 'MMA לילדים בגילאי 8–14',
+          text: 'אימון MMA לילדים ולנוער בימי שני וחמישי, 17:00–17:45.',
+          href: '/mma/',
+          linkLabel: 'מידע על אימוני MMA לילדים'
         },
         {
-          title: 'ילדים בגילאי 8–13',
-          text: 'אימון ג׳יו־ג׳יטסו לילדים ולנוער הצעיר בימי שני וחמישי, בין 17:45 ל־18:30, בקבוצה המותאמת לטווח הגילים.',
+          title: 'ג׳יו־ג׳יטסו לילדים בגילאי 8–14',
+          text: 'אימון ג׳יו־ג׳יטסו לילדים ולנוער בימי שני וחמישי, 17:45–18:30.',
           href: '/kids/',
           linkLabel: 'מידע על אימוני ילדים ונוער'
         },
@@ -95,30 +95,30 @@ const pageCopy = {
       faq: [
         ['איפה נמצא סניף גושן של Lucky Roll13?', 'הסניף נמצא ברחוב קק״ל 23א׳, קריית מוצקין, בתוך מתנ״ס גושן.'],
         ['באילו ימים מתקיימים האימונים בסניף גושן?', 'האימונים מתקיימים בימי שני וחמישי.'],
-        ['מהן שעות אימוני הג׳יו־ג׳יטסו לילדים?', 'ילדים בגילאי 5–7 מתאמנים בג׳יו־ג׳יטסו בשעה 17:00–17:45, וילדים בגילאי 8–13 מתאמנים בשעה 17:45–18:30.'],
+        ['מהן שעות אימוני הילדים בגושן?', 'בימי שני וחמישי, קבוצת MMA לגילאי 8–14 מתאמנת בשעה 17:00–17:45 וקבוצת ג׳יו־ג׳יטסו לגילאי 8–14 מתאמנת בשעה 17:45–18:30.'],
         ['מתי מתקיים אימון הג׳יו־ג׳יטסו לבוגרים?', 'אימון הג׳יו־ג׳יטסו לבוגרים מתקיים בימי שני וחמישי בשעה 18:30–19:30.'],
         ['איך מתאמים אימון ניסיון?', 'אפשר לשלוח הודעת WhatsApp או להתקשר ל־054-642-0206. נתאים את הקבוצה לפי גיל וניסיון.']
       ]
     },
     en: {
-      title: 'BJJ at Matnas Goshen, Kiryat Motzkin | Lucky Roll13',
-      description: 'Lucky Roll13 Brazilian Jiu-Jitsu (BJJ) at Matnas Goshen, 23A KKL St., Kiryat Motzkin. Monday and Thursday groups for ages 5–7, ages 8–13 and adults.',
-      h1: 'Brazilian Jiu-Jitsu at Matnas Goshen, Kiryat Motzkin',
+      title: 'BJJ & MMA at Matnas Goshen, Kiryat Motzkin | Lucky Roll13',
+      description: 'Kids’ MMA and BJJ for ages 8–14 and adult BJJ at Matnas Goshen, 23A KKL St., Kiryat Motzkin. Classes on Mondays and Thursdays.',
+      h1: 'Brazilian Jiu-Jitsu and MMA at Matnas Goshen, Kiryat Motzkin',
       eyebrow: 'LUCKY ROLL13 · GOSHEN LOCATION',
-      intro: 'The Lucky Roll13 location operates inside Matnas Goshen at 23A KKL St., Kiryat Motzkin. Brazilian Jiu-Jitsu (BJJ) classes are held on Mondays and Thursdays in age-specific groups for children and adults.',
+      intro: 'Lucky Roll13 trains inside Matnas Goshen at 23A KKL St., Kiryat Motzkin. On Mondays and Thursdays, there are MMA and Brazilian Jiu-Jitsu (BJJ) classes for ages 8–14 and a BJJ class for adults.',
       breadcrumb: 'Goshen location, Kiryat Motzkin',
-      localIntro: 'A structured, community-focused Brazilian Jiu-Jitsu program for Kiryat Motzkin and the Krayot, with age-based groups and convenient fixed afternoon times.',
-      servicesTitle: 'Brazilian Jiu-Jitsu groups at Goshen',
+      localIntro: 'The Goshen classes serve Kiryat Motzkin and the Krayot. Children can choose MMA or BJJ, and adults have a separate Brazilian Jiu-Jitsu group.',
+      servicesTitle: 'Training groups at Goshen',
       services: [
         {
-          title: 'Children ages 5–7',
-          text: 'An age-appropriate Brazilian Jiu-Jitsu class on Mondays and Thursdays from 17:00 to 17:45 in a structured group for younger children.',
-          href: '/en/kids/',
-          linkLabel: 'Kids training information'
+          title: 'Kids’ MMA, ages 8–14',
+          text: 'MMA for children and young teens on Mondays and Thursdays, 17:00–17:45.',
+          href: '/en/mma/',
+          linkLabel: 'Learn about kids’ MMA'
         },
         {
-          title: 'Children ages 8–13',
-          text: 'A Brazilian Jiu-Jitsu class for children and young teens on Mondays and Thursdays from 17:45 to 18:30, matched to this age range.',
+          title: 'Kids’ Brazilian Jiu-Jitsu, ages 8–14',
+          text: 'Brazilian Jiu-Jitsu for children and young teens on Mondays and Thursdays, 17:45–18:30.',
           href: '/en/kids/',
           linkLabel: 'Kids and youth training information'
         },
@@ -146,7 +146,7 @@ const pageCopy = {
       faq: [
         ['Where is the Lucky Roll13 Goshen location?', 'The location is at 23A KKL St., Kiryat Motzkin, inside Matnas Goshen.'],
         ['Which days are classes held at Goshen?', 'Classes are held on Mondays and Thursdays.'],
-        ['What are the children’s Brazilian Jiu-Jitsu class times?', 'Children ages 5–7 train in Brazilian Jiu-Jitsu from 17:00–17:45, and children ages 8–13 train from 17:45–18:30.'],
+        ['What are the kids’ class times at Goshen?', 'On Mondays and Thursdays, MMA for ages 8–14 runs from 17:00–17:45 and Brazilian Jiu-Jitsu for ages 8–14 runs from 17:45–18:30.'],
         ['When is the adults Brazilian Jiu-Jitsu class?', 'The adults Brazilian Jiu-Jitsu class is held on Mondays and Thursdays from 18:30–19:30.'],
         ['How do I book a trial class?', 'Send us a WhatsApp message or call 054-642-0206. We will recommend a group based on age and experience.']
       ]
@@ -303,33 +303,20 @@ function faqSchema(language, faq) {
 function goshenServiceSchemas(language) {
   const english = language === 'en';
   const pageUrl = `${productionOrigin}${generatedPagePath('goshen', language)}`;
-  const services = [
-    {
-      id: 'children-ages-5-7',
-      name: english ? 'Brazilian Jiu-Jitsu for children ages 5–7 at Matnas Goshen' : 'אימון ג׳יו־ג׳יטסו לילדים בגילאי 5–7 במתנ״ס גושן',
-      audience: english ? 'Children ages 5–7' : 'ילדים בגילאי 5–7'
-    },
-    {
-      id: 'children-ages-8-13',
-      name: english ? 'Brazilian Jiu-Jitsu for children ages 8–13 at Matnas Goshen' : 'אימון ג׳יו־ג׳יטסו לילדים בגילאי 8–13 במתנ״ס גושן',
-      audience: english ? 'Children ages 8–13' : 'ילדים בגילאי 8–13'
-    },
-    {
-      id: 'adults',
-      name: english ? 'Brazilian Jiu-Jitsu for adults at Matnas Goshen' : 'אימון ג׳יו־ג׳יטסו לבוגרים במתנ״ס גושן',
-      audience: english ? 'Adults' : 'בוגרים'
-    }
-  ];
-
-  return services.map((service) => ({
-    '@type': 'Service',
-    '@id': `${pageUrl}#${service.id}`,
-    name: service.name,
-    serviceType: english ? 'Brazilian Jiu-Jitsu (BJJ)' : 'ג׳יו־ג׳יטסו ברזילאי (BJJ)',
-    url: pageUrl,
-    provider: { '@id': business.schemaId },
-    areaServed: { '@id': locations.goshenKiryatMotzkin.schemaId },
-    ...(service.audience ? { audience: { '@type': 'Audience', audienceType: service.audience } } : {})
+  const location = locations.goshenKiryatMotzkin;
+  return location.dayGroups.flatMap((group) => group.sessions.map((session) => {
+    const training = localized(session.training, language);
+    const audience = localized(session.audience, language);
+    return {
+      '@type': 'Service',
+      '@id': `${pageUrl}#${session.id}`,
+      name: english ? `${training} – ${audience} at Matnas Goshen` : `${training} – ${audience} במתנ״ס גושן`,
+      serviceType: training,
+      url: pageUrl,
+      provider: { '@id': business.schemaId },
+      areaServed: { '@id': location.schemaId },
+      audience: { '@type': 'Audience', audienceType: audience }
+    };
   }));
 }
 
@@ -374,7 +361,7 @@ function renderHead(pageKey, language, copy, graph, assetVersions) {
 function renderSchedulePage(language) {
   const copy = pageCopy.schedule[language];
   const locationSections = Object.values(locations).map((location) => {
-    const name = localized(location.name, language);
+    const name = localized(location.scheduleName || location.name, language);
     const scheduleAnchor = location.scheduleAnchor || `schedule-${location.key}`;
     return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${scheduleAnchor}"><h2 id="${scheduleAnchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}</article>`;
   }).join('\n');

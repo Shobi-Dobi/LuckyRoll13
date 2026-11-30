@@ -4,21 +4,21 @@ const sitemapOrigin = 'https://luckyroll13.com';
 // only the affected route when its visible content, metadata or structured data
 // changes; a build by itself must not make every URL appear newly modified.
 export const sitemapLastModifiedByRoute = Object.freeze({
-  home: '2026-11-21',
+  home: '2026-11-30',
   boxing: '2026-11-17',
   'women-boxing': '2026-11-17',
   bjj: '2026-11-21',
-  kids: '2026-11-17',
-  mma: '2026-11-17',
+  kids: '2026-11-30',
+  mma: '2026-11-30',
   adults: '2026-11-17',
   about: '2026-11-17',
   collaborations: '2026-11-21',
   events: '2026-11-17',
   'javier-zaruski-seminar': '2026-11-17',
   'kiryat-motzkin': '2026-11-17',
-  goshen: '2026-11-17',
-  schedule: '2026-11-17',
-  contact: '2026-11-17',
+  goshen: '2026-11-30',
+  schedule: '2026-11-30',
+  contact: '2026-11-30',
   accessibility: '2026-11-17',
   guide: '2026-11-17'
 });

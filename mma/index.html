@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="אימוני MMA לילדים ונוער בגילאי 8–13 בקריית מוצקין, בימי שלישי ושישי. אימון מקצועי והדרגתי המשלב עמידה וקרקע."
+    content="אימוני MMA לילדים ונוער בגילאי 8–14 בקריית מוצקין, באולם בגין ובמתנ״ס גושן. בדקו את מערכת השעות ותאמו אימון ניסיון ב־Lucky Roll13."
   />
 
   <link rel="canonical" href="https://luckyroll13.com/mma/">
@@ -27,7 +27,7 @@
   <meta property="og:title" content="MMA לילדים בקריית מוצקין והקריות | Lucky Roll13" />
   <meta
     property="og:description"
-    content="אימוני MMA לילדים ונוער בגילאי 8–13 בקריית מוצקין. טכניקה, כושר, ביטחון ומשמעת במסגרת מקצועית ומסודרת."
+    content="אימוני MMA לילדים ונוער בגילאי 8–14 בקריית מוצקין. טכניקה, כושר, ביטחון ומשמעת במסגרת מקצועית ומסודרת."
   />
   <meta property="og:url" content="https://luckyroll13.com/mma/" />
   <meta property="og:image" content="https://luckyroll13.com/assets/images/mma-hero.jpeg">
@@ -40,7 +40,7 @@
   <meta name="twitter:title" content="MMA לילדים בקריית מוצקין והקריות | Lucky Roll13" />
   <meta
     name="twitter:description"
-    content="אימוני MMA לילדים ונוער בגילאי 8–13 בקריית מוצקין, למשפחות מכל אזור הקריות."
+    content="אימוני MMA לילדים ונוער בגילאי 8–14 בקריית מוצקין, למשפחות מכל אזור הקריות."
   />
   <meta name="twitter:image" content="https://luckyroll13.com/assets/images/mma-hero.jpeg">
   <meta name="twitter:image:alt" content="אימון MMA לילדים ונוער ב־Lucky Roll13">
@@ -181,6 +181,10 @@
         "serviceType":"MMA לילדים ונוער",
         "url":"https://luckyroll13.com/mma/",
         "provider":{"@id":"https://luckyroll13.com/#business"},
+        "availableChannel":[
+          {"@type":"ServiceChannel","serviceLocation":{"@id":"https://luckyroll13.com/#business"}},
+          {"@type":"ServiceChannel","serviceLocation":{"@id":"https://luckyroll13.com/#goshen-kiryat-motzkin"}}
+        ],
         "areaServed":[
           {"@type":"City","name":"קריית מוצקין"},
           {"@type":"Place","name":"הקריות"},
@@ -191,9 +195,15 @@
         "audience":{
           "@type":"PeopleAudience",
           "suggestedMinAge":8,
-          "suggestedMaxAge":13
+          "suggestedMaxAge":14
         },
         "hoursAvailable":[
+          {
+            "@type":"OpeningHoursSpecification",
+            "dayOfWeek":["https://schema.org/Monday","https://schema.org/Thursday"],
+            "opens":"17:00",
+            "closes":"17:45"
+          },
           {
             "@type":"OpeningHoursSpecification",
             "dayOfWeek":"https://schema.org/Tuesday",
@@ -213,17 +223,17 @@
         "@id":"https://luckyroll13.com/mma/#webpage",
         "url":"https://luckyroll13.com/mma/",
         "name":"MMA לילדים בקריית מוצקין והקריות | Lucky Roll13",
-        "description":"אימוני MMA לילדים ונוער בגילאי 8–13 בקריית מוצקין, בימי שלישי ושישי. טכניקה, כושר, ביטחון ומשמעת במסגרת מקצועית ב-Lucky Roll13.",
+        "description":"אימוני MMA לילדים ונוער בגילאי 8–14 בקריית מוצקין, באולם בגין ובמתנ״ס גושן. בדקו את מערכת השעות ותאמו אימון ניסיון ב־Lucky Roll13.",
         "inLanguage":"he-IL",
         "about":{"@id":"https://luckyroll13.com/mma/#service"}
       },
       {
         "@type":"FAQPage",
         "mainEntity":[
-          {"@type":"Question","name":"האם צריך ניסיון קודם כדי להצטרף ל-MMA לילדים?","acceptedAnswer":{"@type":"Answer","text":"לא. ילדים ובני נוער יכולים להתחיל ללא ניסיון קודם וללמוד בהדרגה יסודות מעולמות העמידה והקרקע."}},
+          {"@type":"Question","name":"האם צריך ניסיון קודם כדי להצטרף?","acceptedAnswer":{"@type":"Answer","text":"לא. ילדים ובני נוער יכולים להתחיל ללא ניסיון קודם וללמוד בהדרגה יסודות מעולמות העמידה והקרקע."}},
           {"@type":"Question","name":"מה לומדים באימון MMA לילדים?","acceptedAnswer":{"@type":"Answer","text":"האימונים משלבים יסודות אגרוף, גרפלינג ואומנויות לחימה משולבות, לצד תנועה, קואורדינציה, כושר ומשמעת."}},
-          {"@type":"Question","name":"איפה ומתי מתקיימים אימוני ה-MMA לילדים?","acceptedAnswer":{"@type":"Answer","text":"אימוני ה-MMA מתקיימים בקריית מוצקין בלבד, ברחוב מנחם בגין 26, בימי שלישי 14:30–15:30 ובימי שישי 12:00–13:00."}},
-          {"@type":"Question","name":"איך בודקים איזו קבוצת MMA מתאימה?","acceptedAnswer":{"@type":"Answer","text":"שולחים הודעה עם גיל הילד או הילדה והאם יש ניסיון קודם, ואנו נכוון אתכם לקבוצה ולאימון ניסיון מתאימים."}}
+          {"@type":"Question","name":"איפה ומתי מתקיימים אימוני ה-MMA לילדים?","acceptedAnswer":{"@type":"Answer","text":"אימוני MMA לגילאי 8–14 מתקיימים בשני סניפים בקריית מוצקין. באולם בגין, מנחם בגין 26, האימונים מתקיימים ביום שלישי 14:30–15:30 וביום שישי 12:00–13:00. במתנ״ס גושן, קק״ל 23א׳, האימונים מתקיימים בימי שני וחמישי 17:00–17:45."}},
+          {"@type":"Question","name":"איך בודקים איזו קבוצה מתאימה?","acceptedAnswer":{"@type":"Answer","text":"שולחים הודעה עם גיל הילד או הילדה והאם יש ניסיון קודם, ואנו נכוון אתכם לקבוצה ולאימון ניסיון מתאימים."}}
         ]
       }
     ]
@@ -427,11 +437,12 @@
           <a href="/kids/">אימוני הילדים והנוער</a>.
         </p>
 
-        <p>
-          האימונים מתקיימים בקריית מוצקין בלבד, לגילאי 8–13:
-          ביום שלישי 14:30–15:30 וביום שישי 12:00–13:00.
-          לשאר האימונים והמיקומים ראו את <a href="/schedule/#schedule-neve-ganim">מערכת השעות של נווה גנים</a>.
-        </p>
+        <p>אימוני MMA לגילאי 8–14 מתקיימים בשני סניפים בקריית מוצקין:</p>
+        <ul>
+          <li><a href="/kiryat-motzkin/">אולם בגין (נווה גנים)</a>, מנחם בגין 26: ביום שלישי 14:30–15:30 וביום שישי 12:00–13:00.</li>
+          <li><a href="/goshen-kiryat-motzkin/">מתנ״ס גושן</a>, קק״ל 23א׳: בימי שני וחמישי 17:00–17:45.</li>
+        </ul>
+        <p><a href="/schedule/">מערכת השעות המלאה לשני הסניפים</a></p>
 
         <h2>
           רוצים לבדוק התאמה?
@@ -462,7 +473,7 @@
         <h2 id="mma-faq-title">MMA לילדים בקריות – מה חשוב לדעת?</h2>
         <details><summary>האם צריך ניסיון קודם כדי להצטרף?</summary><p>לא. ילדים ובני נוער יכולים להתחיל ללא ניסיון קודם וללמוד בהדרגה יסודות מעולמות העמידה והקרקע.</p></details>
         <details><summary>מה לומדים באימון MMA לילדים?</summary><p>האימונים משלבים יסודות אגרוף, גרפלינג ואומנויות לחימה משולבות, לצד תנועה, קואורדינציה, כושר ומשמעת.</p></details>
-        <details><summary>איפה ומתי מתקיימים אימוני ה-MMA לילדים?</summary><p>אימוני ה-MMA מתקיימים בקריית מוצקין בלבד, ברחוב מנחם בגין 26, בימי שלישי 14:30–15:30 ובימי שישי 12:00–13:00.</p></details>
+        <details><summary>איפה ומתי מתקיימים אימוני ה-MMA לילדים?</summary><p>אימוני MMA לגילאי 8–14 מתקיימים בשני סניפים בקריית מוצקין. באולם בגין, מנחם בגין 26, האימונים מתקיימים ביום שלישי 14:30–15:30 וביום שישי 12:00–13:00. במתנ״ס גושן, קק״ל 23א׳, האימונים מתקיימים בימי שני וחמישי 17:00–17:45.</p></details>
         <details><summary>איך בודקים איזו קבוצה מתאימה?</summary><p>שולחים הודעה עם גיל הילד או הילדה והאם יש ניסיון קודם, ואנו נכוון אתכם לקבוצה ולאימון ניסיון מתאימים.</p></details>
       </div>
     </section>
