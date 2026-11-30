@@ -210,7 +210,7 @@ function namedForm(html, name) {
 }
 
 function daySessions(location, day) {
-  return location.dayGroups.find((group) => group.days.includes(day))?.sessions || [];
+  return location.dayGroups.filter((group) => group.days.includes(day)).flatMap((group) => group.sessions);
 }
 
 const expectedKiryatAddress = {
@@ -221,7 +221,7 @@ const expectedGoshenAddress = {
   he: 'רחוב קק״ל 23א׳, קריית מוצקין — בתוך מתנ״ס גושן',
   en: '23A KKL St., Kiryat Motzkin — inside Matnas Goshen'
 };
-const tuesdayMma = daySessions(locations.kiryatMotzkin, 'tuesday').filter((session) => session.training.en === 'MMA');
+const tuesdaySessions = daySessions(locations.kiryatMotzkin, 'tuesday');
 const fridaySessions = daySessions(locations.kiryatMotzkin, 'friday');
 const sundaySessions = daySessions(locations.kiryatMotzkin, 'sunday');
 const wednesdaySessions = daySessions(locations.kiryatMotzkin, 'wednesday');
@@ -235,18 +235,23 @@ if (!locations.kiryatMotzkin.containedInPlace?.name?.he?.includes('נווה גנ
 if (businessData.logo !== 'https://luckyroll13.com/assets/images/luckyroll13-header-logo-1200.webp') fail('central data: current rectangular logo URL is inconsistent');
 if (locations.goshenKiryatMotzkin.address.he !== expectedGoshenAddress.he || locations.goshenKiryatMotzkin.address.en !== expectedGoshenAddress.en) fail('central data: Goshen address does not match the approved source of truth');
 if (locations.goshenKiryatMotzkin.schemaType !== 'SportsActivityLocation') fail('central data: Goshen must be represented as a SportsActivityLocation');
-if (scheduleLastUpdated.iso !== '2026-11-07') fail('central data: lastUpdated must reflect the approved Friday Neve Ganim schedule change');
-if (tuesdayMma.length !== 1 || tuesdayMma[0].time !== '14:30–15:30' || tuesdayMma[0].audience.he !== 'גילאי 8–13') fail('central data: Tuesday MMA must remain 14:30–15:30 for ages 8–13');
-if (locations.kiryatMotzkin.dayGroups.some((group) => group.days.includes('monday') && group.sessions.some((session) => session.training.en === 'MMA'))) fail('central data: MMA was incorrectly moved to Monday');
+if (scheduleLastUpdated.iso !== '2026-11-30') fail('central data: lastUpdated must reflect the November 30 timetable');
+for (const [day, sessions, time] of [['Tuesday', tuesdaySessions, '14:30–15:30'], ['Friday', fridaySessions, '12:00–13:00']]) {
+  const mma = sessions.filter((session) => session.service === 'mma');
+  if (mma.length !== 1 || mma[0].time !== time || mma[0].audience.he !== 'גילאי 8–14') fail(`central data: ${day} MMA at Begin Hall must be ${time} for ages 8–14`);
+  if (!sessions.some((session) => session.time === '07:00–08:00' && session.training.he === 'ג׳יו־ג׳יטסו — אימון בוקר' && session.service === 'bjj')) fail(`central data: missing ${day} morning BJJ at Begin Hall`);
+}
+if (locations.kiryatMotzkin.dayGroups.some((group) => group.days.includes('monday') && group.sessions.some((session) => session.service === 'mma'))) fail('central data: Monday MMA must be at Goshen');
 if (goshenSessions.length !== 3) fail('central data: Goshen must contain the three approved age-group sessions');
-for (const [time, audience] of [['17:00–17:45', 'ילדים בגילאי 5–7'], ['17:45–18:30', 'ילדים בגילאי 8–13'], ['18:30–19:30', 'בוגרים']]) {
-  if (!goshenSessions.some((session) => session.time === time && session.audience.he === audience && session.training.he === 'ג׳יו־ג׳יטסו' && session.training.en === 'Brazilian Jiu-Jitsu (BJJ)' && session.service === 'bjj')) fail(`central data: Goshen BJJ session ${time} for ${audience} is missing or inconsistent`);
+for (const [time, service, audience] of [['17:00–17:45', 'mma', 'ילדים בגילאי 8–14'], ['17:45–18:30', 'bjj', 'ילדים בגילאי 8–14'], ['18:30–19:30', 'bjj', 'בוגרים']]) {
+  if (!goshenSessions.some((session) => session.time === time && session.audience.he === audience && session.service === service)) fail(`central data: Goshen ${service} session ${time} for ${audience} is missing or inconsistent`);
 }
 if (locations.goshenKiryatMotzkin.dayGroups.some((group) => group.days.join(',') !== 'monday,thursday')) fail('central data: Goshen classes must be listed only on Monday and Thursday');
 for (const [day, sessions] of [['sunday', sundaySessions], ['wednesday', wednesdaySessions]]) {
-  if (!sessions.some((session) => session.time === '20:30–21:30' && session.training.he === 'ג׳יו־ג׳יטסו' && session.audience.he === 'נערים ובוגרים')) fail(`central data: ${day} BJJ 20:30–21:30 for teens and adults is missing`);
+  for (const [time, service, audience] of [['18:00–18:45', 'bjj', 'גילאי 5–7'], ['18:45–19:30', 'bjj', 'גילאי 8–14'], ['19:30–20:30', 'boxing', 'נערים ובוגרים'], ['20:30–21:30', 'bjj', 'נערים ובוגרים']]) {
+    if (!sessions.some((session) => session.time === time && session.service === service && session.audience.he === audience)) fail(`central data: ${day} ${service} ${time} for ${audience} is missing`);
+  }
 }
-if (!fridaySessions.some((session) => session.time === '08:00–09:00' && session.training.he === 'ג׳יו־ג׳יטסו — אימון בוקר' && session.training.en === 'Brazilian Jiu-Jitsu (BJJ) — Morning training' && session.service === 'bjj')) fail('central data: Friday 08:00–09:00 must be BJJ morning training at Neve Ganim');
 if (!fridaySessions.some((session) => session.time === '09:00–10:00' && session.training.he === 'אגרוף לנשים' && session.training.en === "Women's Boxing" && session.audience.he === 'לנשים בלבד')) fail('central data: Friday women-only boxing 09:00–10:00 is missing');
 if (!fridaySessions.some((session) => session.time === '10:00–12:00' && session.training.he === 'מזרן פתוח' && session.training.en === 'Open mat' && session.audience.he === 'פתוח לכולם' && session.audience.en === 'Open to everyone' && session.service === 'bjj')) fail('central data: Friday 10:00–12:00 open mat must be open to everyone at Neve Ganim');
 
@@ -632,8 +637,8 @@ const localSearchChecks = [
   ['kids/index.html', ['אומנויות לחימה לילדים בקריית מוצקין והקריות', 'מתנ״ס גושן']],
   ['women-boxing/index.html', ['אגרוף לנשים בקריות', 'קריית מוצקין']],
   ['kiryat-motzkin/index.html', ['אומנויות לחימה בנווה גנים, קריית מוצקין', 'קריית ביאליק', 'קריית ים', 'קריית אתא', 'קריית חיים']],
-  ['goshen-kiryat-motzkin/index.html', ['ג׳יו־ג׳יטסו במתנ״ס גושן, קריית מוצקין', 'קק״ל 23א׳', 'שני וחמישי']],
-  ['schedule/index.html', ['מערכת שעות אימוני אומנויות לחימה בקריית מוצקין', 'נווה גנים, קריית מוצקין', 'מתנ״ס גושן']],
+  ['goshen-kiryat-motzkin/index.html', ['ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין', 'קק״ל 23א׳', 'שני וחמישי']],
+  ['schedule/index.html', ['מערכת שעות אימוני אומנויות לחימה בקריית מוצקין', 'אולם בגין, נווה גנים', 'מתנ״ס גושן']],
   ['guide/index.html', ['איך לבחור אומנות לחימה בקריות', 'אגרוף', 'ג׳יו־ג׳יטסו ברזילאי', 'MMA לילדים ונוער', 'אגרוף לנשים', 'אימון אישי']],
   ['en/index.html', ['Martial Arts in Kiryat Motzkin and Krayot', 'Boxing', 'Brazilian Jiu-Jitsu', 'MMA', 'Neve Ganim', 'Matnas Goshen']],
   ['en/boxing/index.html', ['Boxing Training in Kiryat Motzkin and Krayot', 'Classic Boxing']],
@@ -641,8 +646,8 @@ const localSearchChecks = [
   ['en/kids/index.html', ['Martial Arts for Kids in Kiryat Motzkin and Krayot', 'Goshen Community Center']],
   ['en/women-boxing/index.html', ["Women's Boxing in Krayot", 'Kiryat Motzkin']],
   ['en/kiryat-motzkin/index.html', ['Martial Arts in Neve Ganim, Kiryat Motzkin', 'Kiryat Bialik', 'Kiryat Yam', 'Kiryat Ata', 'Kiryat Haim']],
-  ['en/goshen-kiryat-motzkin/index.html', ['Brazilian Jiu-Jitsu at Matnas Goshen, Kiryat Motzkin', '23A KKL St.', 'Monday and Thursday']],
-  ['en/schedule/index.html', ['Martial Arts Training Schedule in Kiryat Motzkin', 'Neve Ganim, Kiryat Motzkin', 'Matnas Goshen']],
+  ['en/goshen-kiryat-motzkin/index.html', ['Brazilian Jiu-Jitsu and MMA at Matnas Goshen, Kiryat Motzkin', '23A KKL St.', 'Monday and Thursday']],
+  ['en/schedule/index.html', ['Martial Arts Training Schedule in Kiryat Motzkin', 'Begin Hall, Neve Ganim', 'Matnas Goshen']],
   ['en/guide/index.html', ['How Do I Choose a Martial Art in Krayot', 'Boxing', 'Brazilian Jiu-Jitsu', 'MMA for kids and youth', "Women's Boxing", 'Personal Training']]
 ];
 for (const [file, phrases] of localSearchChecks) {
@@ -724,14 +729,16 @@ for (const { file, language, pageUrl } of goshenPageChecks) {
   if (openingHours?.['@type'] !== 'OpeningHoursSpecification' || JSON.stringify(openingHours?.dayOfWeek) !== JSON.stringify(expectedDays) || openingHours?.opens !== '17:00' || openingHours?.closes !== '19:30') fail(`${file}: Goshen opening hours must be Monday and Thursday 17:00–19:30`);
   if (schemas.some((schema) => schema['@id'] === locations.goshenKiryatMotzkin.schemaId && schema['@type'] === 'Place')) fail(`${file}: obsolete Goshen Place entity remains`);
   if (services.length !== 3 || services.some((service) => service.provider?.['@id'] !== businessData.schemaId || service.url !== pageUrl)) fail(`${file}: Goshen services are not linked to the business and place`);
-  if (services.some((service) => !/BJJ|Brazilian Jiu-Jitsu|ג׳יו־ג׳יטסו/i.test(`${service.name || ''} ${service.serviceType || ''}`) || /MMA|Boxing|אגרוף/i.test(`${service.name || ''} ${service.serviceType || ''}`))) fail(`${file}: Goshen Service schema must describe BJJ only`);
+  const mma = services.filter((service) => service.serviceType === 'MMA');
+  const bjj = services.filter((service) => /BJJ|Brazilian Jiu-Jitsu|ג׳יו־ג׳יטסו/i.test(service.serviceType || ''));
+  if (mma.length !== 1 || !mma[0].audience?.audienceType?.includes('8–14') || bjj.length !== 2 || !bjj.some((service) => service.audience?.audienceType?.includes('8–14'))) fail(`${file}: Goshen Service schema must match the new MMA and BJJ groups`);
   if (JSON.stringify(visibleFaqPairs(html)) !== JSON.stringify(schemaFaqPairs)) fail(`${file}: visible FAQ and FAQ schema do not match exactly`);
   if (!mainMarkup.includes('data-trial-cta')) fail(`${file}: trial CTA is not instrumented`);
 }
 
 const hebrewGoshenMain = readFileSync(resolve(root, 'goshen-kiryat-motzkin/index.html'), 'utf8').match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] || '';
 const hebrewGoshenText = plainText(hebrewGoshenMain);
-for (const phrase of ['ג׳יו־ג׳יטסו במתנ״ס גושן, קריית מוצקין', 'קק״ל 23א׳', 'שני וחמישי']) {
+for (const phrase of ['ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין', 'קק״ל 23א׳', 'שני וחמישי']) {
   if (!hebrewGoshenText.includes(phrase)) fail(`goshen-kiryat-motzkin/index.html: missing approved local phrase: ${phrase}`);
 }
 
@@ -767,10 +774,15 @@ for (const file of ['mma/index.html', 'en/mma/index.html']) {
   const mainMarkup = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] || '';
   const pageTitle = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || '';
   const description = meta(html, 'name', 'description') || '';
-  const services = flattenSchemas(jsonLd(html, file)).filter((schema) => schema['@type'] === 'Service');
+  const schemas = flattenSchemas(jsonLd(html, file));
+  const services = schemas.filter((schema) => schema['@type'] === 'Service');
+  const faq = schemas.find((schema) => schema['@type'] === 'FAQPage');
+  const schemaPairs = faq?.mainEntity?.map((item) => [item.name, item.acceptedAnswer?.text]) || [];
   if (/נשר|Nesher/i.test(`${pageTitle} ${description} ${plainText(mainMarkup)}`)) fail(`${file}: visible MMA page copy associates training with Nesher`);
   if (!plainText(mainMarkup).match(/קריית מוצקין|Kiryat Motzkin/)) fail(`${file}: MMA page does not identify Kiryat Motzkin as its location`);
   if (services.some((service) => /נשר|Nesher/i.test(JSON.stringify(service)))) fail(`${file}: MMA Service schema associates training with Nesher`);
+  if (JSON.stringify(visibleFaqPairs(html)) !== JSON.stringify(schemaPairs)) fail(`${file}: visible FAQ and FAQ schema do not match exactly`);
+  if (!services.some((service) => service.audience?.suggestedMinAge === 8 && service.audience?.suggestedMaxAge === 14 && service.availableChannel?.some((channel) => channel.serviceLocation?.['@id'] === locations.goshenKiryatMotzkin.schemaId))) fail(`${file}: MMA schema is missing ages 8–14 or the Goshen location`);
 }
 
 const approvedBjjSpellingParagraph = 'באתר Lucky Roll13, המונחים BJJ וג׳יו־ג׳יטסו ברזילאי מתייחסים לאימונים שלנו בקריית מוצקין ובאזור הקריות. בחיפוש נפוצים גם הכתיבים ג\'יו ג\'יטסו וג\'יו-ג\'יטסו.';
@@ -1595,7 +1607,7 @@ for (const { file, name, language, action } of [
     if (!/<select\b[^>]*name=["']interest["'][^>]*required/i.test(form.inner)) fail(`${file}: kids form needs a required training interest`);
     if (!/value=["']goshen-kiryat-motzkin["'][^>]*>[\s\S]*?(?:מתנ״ס גושן|Matnas Goshen|Goshen Community Center)/i.test(form.inner)) fail(`${file}: Goshen location option is missing from the kids form`);
     if (!/value=["']BJJ["'][^>]*data-available-locations=["'][^"']*kiryat-motzkin[^"']*goshen-kiryat-motzkin[^"']*["']/i.test(form.inner)) fail(`${file}: BJJ must be available at both Kiryat Motzkin locations in the kids form`);
-    if (!/value=["']MMA["'][^>]*data-available-locations=["']kiryat-motzkin["']/i.test(form.inner)) fail(`${file}: MMA must be limited to Kiryat Motzkin in the kids form`);
+    if (!/value=["']MMA["'][^>]*data-available-locations=["']kiryat-motzkin\s+goshen-kiryat-motzkin["']/i.test(form.inner)) fail(`${file}: MMA must be available at both Kiryat Motzkin locations in the kids form`);
   }
   if (name === 'women-boxing-lead' && !/<input\b[^>]*name=["']preferred-location["'][^>]*value=["']kiryat-motzkin["']/i.test(form.inner)) {
     fail(`${file}: women boxing leads must be attributed to the Neve Ganim location`);

@@ -1,7 +1,7 @@
 export const scheduleLastUpdated = {
-  iso: '2026-11-07',
-  he: '7 בנובמבר 2026',
-  en: 'November 7, 2026'
+  iso: '2026-11-30',
+  he: '30 בנובמבר 2026',
+  en: 'November 30, 2026'
 };
 
 export const business = {
@@ -26,6 +26,7 @@ export const locations = {
     schemaId: business.schemaId,
     route: { he: '/kiryat-motzkin/', en: '/en/kiryat-motzkin/' },
     name: { he: 'נווה גנים, קריית מוצקין', en: 'Neve Ganim, Kiryat Motzkin' },
+    scheduleName: { he: 'אולם בגין, נווה גנים', en: 'Begin Hall, Neve Ganim' },
     shortLabel: { he: 'נווה גנים', en: 'Neve Ganim' },
     scheduleAnchor: 'schedule-neve-ganim',
     address: {
@@ -57,13 +58,13 @@ export const locations = {
             time: '18:45–19:30',
             service: 'bjj',
             training: { he: 'ג׳יו־ג׳יטסו', en: 'Brazilian Jiu-Jitsu (BJJ)' },
-            audience: { he: 'גילאי 8–13', en: 'Ages 8–13' }
+            audience: { he: 'גילאי 8–14', en: 'Ages 8–14' }
           },
           {
             time: '19:30–20:30',
             service: 'boxing',
             training: { he: 'אגרוף', en: 'Boxing' },
-            audience: { he: 'נוער ובוגרים', en: 'Youth and adults' }
+            audience: { he: 'נערים ובוגרים', en: 'Teens and adults' }
           },
           {
             time: '20:30–21:30',
@@ -81,7 +82,19 @@ export const locations = {
             time: '14:30–15:30',
             service: 'mma',
             training: { he: 'MMA', en: 'MMA' },
-            audience: { he: 'גילאי 8–13', en: 'Ages 8–13' }
+            audience: { he: 'גילאי 8–14', en: 'Ages 8–14' }
+          }
+        ]
+      },
+      {
+        days: ['tuesday', 'friday'],
+        label: { he: 'שלישי ושישי', en: 'Tuesday and Friday' },
+        sessions: [
+          {
+            time: '07:00–08:00',
+            service: 'bjj',
+            training: { he: 'ג׳יו־ג׳יטסו — אימון בוקר', en: 'Brazilian Jiu-Jitsu (BJJ) — Morning training' },
+            audience: { he: '', en: '' }
           }
         ]
       },
@@ -89,12 +102,6 @@ export const locations = {
         days: ['friday'],
         label: { he: 'שישי', en: 'Friday' },
         sessions: [
-          {
-            time: '08:00–09:00',
-            service: 'bjj',
-            training: { he: 'ג׳יו־ג׳יטסו — אימון בוקר', en: 'Brazilian Jiu-Jitsu (BJJ) — Morning training' },
-            audience: { he: '', en: '' }
-          },
           {
             time: '09:00–10:00',
             service: 'women-boxing',
@@ -111,7 +118,7 @@ export const locations = {
             time: '12:00–13:00',
             service: 'mma',
             training: { he: 'MMA', en: 'MMA' },
-            audience: { he: 'גילאי 8–13', en: 'Ages 8–13' }
+            audience: { he: 'גילאי 8–14', en: 'Ages 8–14' }
           }
         ]
       }
@@ -144,18 +151,21 @@ export const locations = {
         label: { he: 'שני וחמישי', en: 'Monday and Thursday' },
         sessions: [
           {
+            id: 'kids-mma',
             time: '17:00–17:45',
-            service: 'bjj',
-            training: { he: 'ג׳יו־ג׳יטסו', en: 'Brazilian Jiu-Jitsu (BJJ)' },
-            audience: { he: 'ילדים בגילאי 5–7', en: 'Children ages 5–7' }
+            service: 'mma',
+            training: { he: 'MMA', en: 'MMA' },
+            audience: { he: 'ילדים בגילאי 8–14', en: 'Children ages 8–14' }
           },
           {
+            id: 'kids-bjj',
             time: '17:45–18:30',
             service: 'bjj',
             training: { he: 'ג׳יו־ג׳יטסו', en: 'Brazilian Jiu-Jitsu (BJJ)' },
-            audience: { he: 'ילדים בגילאי 8–13', en: 'Children ages 8–13' }
+            audience: { he: 'ילדים בגילאי 8–14', en: 'Children ages 8–14' }
           },
           {
+            id: 'adults',
             time: '18:30–19:30',
             service: 'bjj',
             training: { he: 'ג׳יו־ג׳יטסו', en: 'Brazilian Jiu-Jitsu (BJJ)' },
