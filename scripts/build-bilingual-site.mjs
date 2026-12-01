@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commonTranslations, pageTranslations } from './english-translations.mjs';
 import { business, businessSchema } from './locations-schedule-data.mjs';
-import { renderGeneratedPage, renderSharedFooter } from './location-pages.mjs';
+import { renderGeneratedPage, renderServiceSchedule, renderSharedFooter } from './location-pages.mjs';
 import { pageMetadataOverrides, socialImageByRoute } from './seo-metadata.mjs';
 import { renderSitemap } from './sitemap-data.mjs';
 
@@ -337,6 +337,16 @@ function addServiceGuideLink(html, route, language) {
   return html.replace(/<\/main>/i, `${block}\n</main>`);
 }
 
+function addServiceSchedule(html, route, language) {
+  const block = renderServiceSchedule(route.key, language);
+  if (!block) return html;
+
+  const existingBlock = /\n(?:[ \t]*\n)*[ \t]*<section\b[^>]*\bdata-service-schedule\b[^>]*>[\s\S]*?<\/section>/g;
+  const hero = /<section\b[^>]*\bclass=["'][^"']*\bpage-hero\b[^"']*["'][^>]*>[\s\S]*?<\/section>/i;
+  if (!hero.test(html)) throw new Error(`Missing page hero in ${route.file}`);
+  return html.replace(existingBlock, '').replace(hero, (markup) => `${markup}\n\n${block}`);
+}
+
 function translateEnglish(html, route) {
   const translations = Object.entries({ ...commonTranslations, ...(pageTranslations[route.key] || {}) })
     .sort(([left], [right]) => right.length - left.length);
@@ -431,6 +441,7 @@ for (const route of routes) {
   let hebrew = replaceHeader(original, route, 'he');
   hebrew = replaceFooter(hebrew, route, 'he');
   hebrew = addServiceGuideLink(hebrew, route, 'he');
+  hebrew = addServiceSchedule(hebrew, route, 'he');
   hebrew = addLanguageSeo(hebrew, route, 'he');
   hebrew = normalizeBusinessStructuredData(hebrew, 'he', route);
   await writeFile(sourcePath, hebrew);
@@ -439,6 +450,7 @@ for (const route of routes) {
   english = replaceHeader(english, route, 'en');
   english = replaceFooter(english, route, 'en');
   english = addServiceGuideLink(english, route, 'en');
+  english = addServiceSchedule(english, route, 'en');
   english = addLanguageSeo(english, route, 'en');
   english = normalizeBusinessStructuredData(english, 'en', route);
 

@@ -131,6 +131,7 @@ html.js-enabled .links { max-height: calc(100dvh - 88px - env(safe-area-inset-bo
 .schedule-location { min-width: 0; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 22px; padding: clamp(20px, 4vw, 32px); }
 .schedule-location--goshen { border-top-color: #e34b4b; }
 .schedule-location h2 { margin-top: 0; }
+.schedule-location > h2[id], #square-opening { scroll-margin-top: 90px; }
 .schedule-location address { color: var(--muted); font-style: normal; }
 .schedule-updated { color: var(--muted); font-size: 15px; }
 .schedule-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin-top: 24px; border: 1px solid #303844; border-radius: 16px; }

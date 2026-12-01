@@ -149,8 +149,7 @@ export const socialImageByRoute = {
   )
 };
 
-// Only pages that exceeded the chosen search-snippet limits are overridden.
-// Visible page copy and business facts remain untouched.
+// Route-specific overrides for concise, accurate search snippets.
 export const pageMetadataOverrides = {
   home: {
     he: {
@@ -169,8 +168,19 @@ export const pageMetadataOverrides = {
     }
   },
   boxing: {
+    he: {
+      description: 'אגרוף קלאסי לנערים ולבוגרים בקריית מוצקין. אימון קבוצתי באולם בגין בימי ראשון ורביעי, 19:30–20:30, ואימונים אישיים בתיאום מראש.'
+    },
     en: {
-      description: 'Boxing in Kiryat Motzkin and Krayot for beginners and advanced students, with group and personal training focused on technique, footwork, and fitness.'
+      description: 'Classic boxing for teens and adults in Kiryat Motzkin. Group classes at Begin Hall on Sundays and Wednesdays, plus personal coaching by appointment.'
+    }
+  },
+  bjj: {
+    he: {
+      description: 'ג׳יו־ג׳יטסו ברזילאי בקריית מוצקין והקריות. קבוצות לילדים, נוער ובוגרים באולם בגין ובמתנ״ס גושן, כולל אימוני בוקר ומזרן פתוח.'
+    },
+    en: {
+      description: 'Brazilian Jiu-Jitsu in Kiryat Motzkin and Krayot for kids, teens and adults. See class times at Begin Hall and Goshen Community Center.'
     }
   },
   'women-boxing': {
