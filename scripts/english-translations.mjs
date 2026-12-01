@@ -158,6 +158,13 @@ export const commonTranslations = {
 
 export const pageTranslations = {
   home: {
+    'פתיחה בקרוב': 'Opening soon',
+    'סניף חדש במתחם גשם SQUARE': 'New location at Geshem SQUARE',
+    'מועד פתיחה משוער:': 'Expected opening:',
+    '1 בינואר 2027': 'January 1, 2027',
+    'שושנה דמארי 4, קריית מוצקין, קומה 2, יחידה 54.': '4 Shoshana Damari Street, Kiryat Motzkin, second floor, unit 54.',
+    'הכניסה דרך הבניין הארוך לאורך רחוב שושנה דמארי.': 'Enter through the long building along Shoshana Damari Street.',
+    'לפרטים על הפתיחה': 'Ask about the opening',
     'המועדון נוסד ומובל על־ידי': 'The academy was founded and is led by',
     'מאמן אגרוף קלאסי וג׳יו־ג׳יטסו ברזילאי BJJ,': 'a Boxing and Brazilian Jiu-Jitsu (BJJ) coach',
     'שממשיך להתאמן ולהתחרות בארץ ובעולם.': 'who continues to train and compete in Israel and abroad.',

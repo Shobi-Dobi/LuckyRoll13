@@ -4,7 +4,7 @@ const sitemapOrigin = 'https://luckyroll13.com';
 // only the affected route when its visible content, metadata or structured data
 // changes; a build by itself must not make every URL appear newly modified.
 export const sitemapLastModifiedByRoute = Object.freeze({
-  home: '2026-11-30',
+  home: '2026-12-01',
   boxing: '2026-11-17',
   'women-boxing': '2026-11-17',
   bjj: '2026-11-21',
