@@ -192,6 +192,51 @@ const servicePaths = {
   mma: { he: '/mma/', en: '/en/mma/' }
 };
 
+const serviceScheduleTitles = {
+  bjj: { he: 'שעות אימוני ג׳יו־ג׳יטסו בקריית מוצקין', en: 'Brazilian Jiu-Jitsu class times in Kiryat Motzkin' },
+  boxing: { he: 'שעות אימוני אגרוף בקריית מוצקין', en: 'Boxing class times in Kiryat Motzkin' }
+};
+
+function scheduleAnchor(location) {
+  return location.scheduleAnchor || `schedule-${location.key}`;
+}
+
+export function renderServiceSchedule(service, language) {
+  const title = serviceScheduleTitles[service];
+  if (!title) return '';
+
+  const branchCards = [];
+  for (const location of Object.values(locations)) {
+    const sessions = location.dayGroups.flatMap(({ label, sessions }) => sessions
+      .filter((session) => session.service === service)
+      .map((session) => {
+        const className = [session.training, session.audience]
+          .map((field) => localized(field, language)).filter(Boolean).join(', ');
+        return `              <li>${escapeHtml(localized(label, language))}, <bdi dir="ltr">${escapeHtml(session.time)}</bdi> · ${escapeHtml(className)}</li>`;
+      }));
+    if (!sessions.length) continue;
+
+    const name = localized(location.scheduleName || location.name, language);
+    const href = `${generatedPagePath('schedule', language)}#${scheduleAnchor(location)}`;
+    branchCards.push(`          <article class="schedule-location schedule-location--${location.accent}">
+            <h3><a href="${href}">${escapeHtml(name)}</a></h3>
+            <ul>
+${sessions.join('\n')}
+            </ul>
+          </article>`);
+  }
+  if (!branchCards.length) return '';
+
+  return `    <section class="section" aria-labelledby="service-schedule-title" data-service-schedule>
+      <div class="wrap">
+        <h2 id="service-schedule-title">${escapeHtml(localized(title, language))}</h2>
+        <div class="schedule-locations">
+${branchCards.join('\n')}
+        </div>
+      </div>
+    </section>`;
+}
+
 function servicePath(session, language) {
   if (!session.service) return '';
   const path = servicePaths[session.service]?.[language];
@@ -362,8 +407,8 @@ function renderSchedulePage(language) {
   const copy = pageCopy.schedule[language];
   const locationSections = Object.values(locations).map((location) => {
     const name = localized(location.scheduleName || location.name, language);
-    const scheduleAnchor = location.scheduleAnchor || `schedule-${location.key}`;
-    return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${scheduleAnchor}"><h2 id="${scheduleAnchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}</article>`;
+    const anchor = scheduleAnchor(location);
+    return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${anchor}"><h2 id="${anchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}</article>`;
   }).join('\n');
   return `<main id="main">
   <section class="page-hero"><div class="wrap">${renderBreadcrumbs('schedule', language)}<div class="eyebrow">${copy.eyebrow}</div><h1>${copy.h1}</h1><p class="lead">${copy.intro}</p><p class="schedule-updated">${copy.lastUpdatedLabel}: <time datetime="${scheduleLastUpdated.iso}">${localized(scheduleLastUpdated, language)}</time></p><div class="actions"><a class="btn" data-trial-cta href="${whatsappUrl(copy.whatsapp)}">${copy.cta}</a></div></div></section>
