@@ -2,8 +2,7 @@
 /index.html / 301!
 /blog.html /blog 301!
 
-# Canonical adults route
-/adults /adults/ 301
+# Legacy personal training URLs
 /adults.html /adults/ 301
 /adults/index.html /adults/ 301!
 
