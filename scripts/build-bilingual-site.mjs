@@ -54,7 +54,8 @@ const branchPages = [
 const schoolPages = [
   ['/about/', 'עלינו', 'About'],
   ['/collaborations/', 'שיתופי פעולה', 'Collaborations'],
-  ['/events/', 'סמינרים ואירועים', 'Seminars and Events']
+  ['/events/', 'סמינרים ואירועים', 'Seminars and Events'],
+  ['/shop/', 'קפוצ׳ונים', 'Hoodies (Hebrew)']
 ];
 
 function languageHeader(route, language) {
@@ -62,7 +63,8 @@ function languageHeader(route, language) {
   const logoHome = english ? '/en/' : '/';
 
   function navLink([hePath, heLabel, enLabel]) {
-    const href = english ? routes.find((candidate) => candidate.he === hePath).en : hePath;
+    const translatedPath = routes.find((candidate) => candidate.he === hePath)?.en;
+    const href = english && translatedPath ? translatedPath : hePath;
     const current = route[language] === href ? ' aria-current="page"' : '';
     const className = hePath === '/contact/' ? ' class="cta"' : '';
     return `<a${className} href="${href}"${current}>${english ? enLabel : heLabel}</a>`;
@@ -458,6 +460,10 @@ for (const route of routes) {
   await writeFile(destination, english);
 }
 
-await writeFile(path.join(root, 'sitemap.xml'), renderSitemap(routes));
+// Keep the Hebrew-only shop out of search until its payment link is ready.
+const shopHtml = await readFile(path.join(root, 'shop/index.html'), 'utf8');
+const shopIsIndexable = !/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b/i.test(shopHtml);
+const sitemapRoutes = shopIsIndexable ? [...routes, { key: 'shop', he: '/shop/' }] : routes;
+await writeFile(path.join(root, 'sitemap.xml'), renderSitemap(sitemapRoutes));
 
 console.log(`Built ${routes.length} Hebrew/English route pairs with style version ${styleAssetVersion} and script version ${scriptAssetVersion}.`);

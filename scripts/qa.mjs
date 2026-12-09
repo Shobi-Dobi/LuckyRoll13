@@ -1625,6 +1625,11 @@ for (const formPage of ['en/kids/index.html', 'en/women-boxing/index.html']) {
   if (!readFileSync(resolve(root, formPage), 'utf8').includes('action="/en/thank-you/"')) fail(`${formPage}: form does not use the English success page`);
 }
 
+const shopHtml = readFileSync(resolve(root, 'shop/index.html'), 'utf8');
+const shopIsIndexable = !(meta(shopHtml, 'name', 'robots') || '').includes('noindex');
+const sitemapPages = shopIsIndexable
+  ? [...allIndexablePages, ['shop/index.html', 'https://luckyroll13.com/shop/']]
+  : allIndexablePages;
 const sitemap = readFileSync(resolve(root, 'sitemap.xml'), 'utf8');
 const sitemapEntries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)];
 const sitemapUrls = sitemapEntries.map((entry) => entry[1]);
@@ -1634,17 +1639,17 @@ const today = new Intl.DateTimeFormat('en-CA', {
   month: '2-digit',
   day: '2-digit'
 }).format(new Date());
-if (sitemapEntries.length !== allIndexablePages.length) fail(`sitemap: expected ${allIndexablePages.length} complete entries, found ${sitemapEntries.length}`);
+if (sitemapEntries.length !== sitemapPages.length) fail(`sitemap: expected ${sitemapPages.length} complete entries, found ${sitemapEntries.length}`);
 if (new Set(sitemapUrls).size !== sitemapUrls.length) fail('sitemap: duplicate URLs detected');
 for (const [, url, lastmod] of sitemapEntries) {
   if (lastmod > today) fail(`sitemap: ${url} has a future lastmod date ${lastmod}`);
   const expectedLastModified = sitemapLastModifiedByRoute[routeKeyFromUrl(url)];
   if (!expectedLastModified || lastmod !== expectedLastModified) fail(`sitemap: ${url} has ${lastmod}; expected deterministic route revision ${expectedLastModified || 'missing'}`);
 }
-for (const [, url] of allIndexablePages) {
+for (const [, url] of sitemapPages) {
   if (!sitemap.includes(`<loc>${url}</loc>`)) fail(`sitemap: missing ${url}`);
 }
-for (const [, url] of allIndexablePages) {
+for (const [, url] of sitemapPages) {
   const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   if (!new RegExp(`<url><loc>${escapedUrl}<\\/loc><lastmod>\\d{4}-\\d{2}-\\d{2}<\\/lastmod><\\/url>`).test(sitemap)) {
     fail(`sitemap: ${url} is missing a valid lastmod date`);

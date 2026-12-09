@@ -176,6 +176,20 @@
 
     }
 
+
+    .shop-promo-section { padding: 32px 0 0; }
+    .shop-promo { display: grid; grid-template-columns: minmax(0, 1fr) 244px; gap: 28px; align-items: center; padding: 26px; background: #11151a; border: 1px solid #2a3038; border-radius: 22px; }
+    .shop-promo h2 { margin: 4px 0 10px; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; }
+    .shop-promo p { margin: 0 0 18px; color: #c6ccd2; font-size: 18px; }
+    .shop-promo strong { color: #f6f7f8; white-space: nowrap; }
+    .shop-promo-image { display: block; border-radius: 14px; overflow: hidden; background: #fff; }
+    .shop-promo-image img { display: block; width: 100%; height: auto; }
+    @media (max-width: 600px) {
+      .shop-promo { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+      .shop-promo-image { grid-row: 1; }
+      .shop-promo .btn { width: 100%; }
+    }
+
   </style>
 
 
@@ -461,6 +475,7 @@
           <li><a href="/about/">עלינו</a></li>
           <li><a href="/collaborations/">שיתופי פעולה</a></li>
           <li><a href="/events/">סמינרים ואירועים</a></li>
+          <li><a href="/shop/">קפוצ׳ונים</a></li>
         </ul>
       </details>
       <a href="/schedule/">מערכת שעות</a>
@@ -539,6 +554,20 @@
 
       </div>
 
+    </section>
+
+    <section class="shop-promo-section" aria-labelledby="hoodie-launch-title">
+      <div class="wrap shop-promo">
+        <div>
+          <div class="eyebrow">מחיר השקה • ל־10 היחידות הראשונות</div>
+          <h2 id="hoodie-launch-title">הקפוצ׳ון של Lucky Roll13</h2>
+          <p>מחיר השקה של <strong><bdi dir="ltr">240 ₪</bdi></strong> לקפוצ׳ון, ל־10 היחידות הראשונות בלבד.</p>
+          <a class="btn" href="/shop/">לעמוד הקפוצ׳ונים</a>
+        </div>
+        <a class="shop-promo-image" href="/shop/" tabindex="-1" aria-hidden="true">
+          <img src="/assets/images/luckyroll13-hoodie-launch.webp" alt="קפוצ׳ון Lucky Roll13 שחור עם הדפס צבעוני בחזית ובגב ותווית המותג" width="1448" height="1086" loading="lazy" decoding="async">
+        </a>
+      </div>
     </section>
 
 
@@ -1300,7 +1329,7 @@
   ====================================================== -->
 
   <footer class="footer"><div class="wrap footer-row">
-  <div><strong>Lucky Roll13</strong><br>אימונים לילדים ולבוגרים בקריית מוצקין והקריות<br><a href="https://www.facebook.com/luckyRoll13/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/luckyroll13_boxing_jiujitsu/" target="_blank" rel="noopener">Instagram</a></div>
+  <div><strong>Lucky Roll13</strong><br>אימונים לילדים ולבוגרים בקריית מוצקין והקריות<br><a href="https://www.facebook.com/luckyRoll13/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/luckyroll13_boxing_jiujitsu/" target="_blank" rel="noopener">Instagram</a><br><a href="/shop/">קפוצ׳ונים</a></div>
   <div><strong><a href="/kiryat-motzkin/">נווה גנים, קריית מוצקין</a></strong><br>רחוב מנחם בגין 26, נווה גנים, קריית מוצקין, 2623175<br><a href="https://maps.google.com/?cid=8832126799717426719" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/ul?q=%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2026%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
   <div><strong><a href="/goshen-kiryat-motzkin/">מתנ״ס גושן, קריית מוצקין</a></strong><br>רחוב קק״ל 23א׳, קריית מוצקין — בתוך מתנ״ס גושן<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%9E%D7%AA%D7%A0%D7%B4%D7%A1%20%D7%92%D7%95%D7%A9%D7%9F%2C%20%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%A7%D7%A7%D7%B4%D7%9C%2023%D7%90%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/he/live-map/directions/%D7%9E%D7%AA%D7%A0%D7%A1-%D7%92%D7%95%D7%A9%D7%9F-%D7%A9%D7%93%D7%A8%D7%95%D7%AA-%D7%A7%D7%A7%D7%9C-23%D7%90-%D7%A7%D7%A8%D7%99%D7%99%D7%AA-%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F?to=place.w.23003464.229903571.154337" target="_blank" rel="noopener">Waze</a></div>
   <div><a href="tel:+972546420206"><bdi dir="ltr">054-642-0206</bdi></a><br><a href="mailto:just_shabi@luckyroll13.com"><bdi dir="ltr">just_shabi@luckyroll13.com</bdi></a><br><a href="/schedule/">מערכת שעות</a> · <a href="/contact/">צור קשר</a><br><a href="/accessibility/">הצהרת נגישות</a></div>
