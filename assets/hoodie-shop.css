@@ -1,0 +1,52 @@
+/* The hoodie page keeps the existing site navigation and uses the supplied image unchanged. */
+.hoodie-page { background: #07090b; }
+.hoodie-page [hidden] { display: none !important; }
+.hoodie-page .breadcrumbs { padding-top: 28px; }
+.shop-product { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.3fr); grid-template-areas: "intro visual" "purchase visual"; column-gap: clamp(24px, 4vw, 52px); row-gap: 24px; padding-block: 34px 58px; align-items: start; }
+.shop-intro { grid-area: intro; min-width: 0; }
+.shop-kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; color: #63d2ff; font-size: .9375rem; font-weight: 800; }
+.shop-kicker-mark { display: inline-block; width: 5px; height: 21px; border-radius: 2px; background: #00aeea; }
+.shop-intro h1 { margin: 0 0 22px; font-size: clamp(2.35rem, 4.3vw, 3.65rem); line-height: 1.08; letter-spacing: -.035em; }
+.shop-intro h1 span { display: inline-block; }
+.shop-tagline { margin: 0 0 12px; color: #f6f7f8; font-size: 1.375rem; font-weight: 700; line-height: 1.45; }
+.shop-description { color: #b9c0c8; line-height: 1.75; margin: 0; font-size: 1rem; max-width: 39ch; }
+.shop-visual { grid-area: visual; margin: 0; min-width: 0; align-self: start; }
+.shop-image-link { display: block; border: 1px solid #30353a; border-radius: 22px; overflow: hidden; background: #fff; }
+.shop-image-link img { display: block; width: 100%; height: auto; }
+.shop-image-link:focus-visible, .shop-paybox:focus-visible, .shop-help:focus-visible { outline: 3px solid #f5b800; outline-offset: 5px; }
+.shop-visual figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; color: #aeb8c0; font-size: .875rem; margin-top: 12px; }
+.shop-purchase { grid-area: purchase; min-width: 0; border-top: 1px solid #30353a; padding-top: 24px; }
+.shop-price-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.shop-price-label { color: #b9c0c8; font-size: .9375rem; margin: 0 0 3px; }
+.shop-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; line-height: 1; margin: 0; }
+.shop-price strong { font-size: 3.5rem; font-weight: 900; letter-spacing: -.05em; }
+.shop-price bdi > span { font-size: 1.75rem; }
+.shop-price-unit { color: #b9c0c8; font-size: .9375rem; }
+.shop-limit { padding-inline-start: 18px; border-inline-start: 1px solid #30353a; max-width: 120px; flex: 0 0 106px; }
+.shop-limit strong { display: block; color: #63d2ff; font-size: 1.875rem; line-height: 1.1; font-weight: 800; }
+.shop-limit span { display: block; color: #b9c0c8; font-size: .875rem; line-height: 1.4; margin-top: 5px; }
+.shop-offer-note { color: #e8edf0; font-size: .9375rem; margin: 20px 0; }
+.shop-paybox { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 16px 20px; border: 1px solid #00aeea; border-radius: 10px; background: #00aeea; color: #02131b; font: inherit; font-size: 1.125rem; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.shop-paybox:hover { background: #54cfff; border-color: #54cfff; }
+.shop-paybox:disabled { cursor: not-allowed; color: #c9d1d9; background: #25313b; border-color: #3e4d59; }
+.shop-payment-note { color: #b9c0c8; text-align: center; font-size: .875rem; margin: 10px 0 18px; line-height: 1.5; }
+.shop-help { display: block; color: #cbdde8; font-size: .9375rem; text-align: center; text-underline-offset: 5px; line-height: 1.6; padding: 6px 0; }
+.shop-help:hover { color: #63d2ff; }
+.shop-community { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-top: 1px solid #30353a; padding-block: 28px 40px; }
+.shop-community p:first-child { font-size: clamp(1rem, 2vw, 1.375rem); font-weight: 900; letter-spacing: .055em; margin: 0; }
+.shop-community p:last-child { color: #b9c0c8; font-size: 1rem; margin: 0; }
+.hoodie-page .footer { padding-bottom: 34px; }
+@media (min-width: 1000px) { .shop-visual { position: sticky; top: 112px; } }
+@media (max-width: 760px) {
+ .hoodie-page .breadcrumbs { padding-top: 20px; font-size: .875rem; }
+ .shop-product { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "visual" "purchase"; row-gap: 25px; padding-block: 25px 38px; }
+ .shop-kicker { margin-bottom: 15px; }
+ .shop-intro h1 { font-size: clamp(2.375rem, 9.7vw, 3.5rem); margin-bottom: 15px; }
+ .shop-tagline { font-size: 1.1875rem; margin-bottom: 8px; }
+ .shop-description { max-width: 45ch; }
+ .shop-image-link { border-radius: 14px; }
+ .shop-purchase { padding-top: 20px; }
+ .shop-visual figcaption { font-size: .875rem; }
+ .shop-community { gap: 8px; padding-block: 24px 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .shop-paybox { transition: none; } }

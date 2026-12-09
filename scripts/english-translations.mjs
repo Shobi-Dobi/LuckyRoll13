@@ -158,6 +158,11 @@ export const commonTranslations = {
 
 export const pageTranslations = {
   home: {
+    "מחיר השקה • ל־10 היחידות הראשונות": "LAUNCH OFFER • FIRST 10 UNITS",
+    "הקפוצ׳ון של Lucky Roll13": "The Lucky Roll13 hoodie",
+    "מחיר השקה של <strong><bdi dir=\"ltr\">240 ₪</bdi></strong> לקפוצ׳ון, ל־10 היחידות הראשונות בלבד.": "Launch price: <strong><bdi dir=\"ltr\">240 ₪</bdi></strong> per hoodie, limited to the first 10 units.",
+    "לעמוד הקפוצ׳ונים": "View hoodies (Hebrew)",
+    "קפוצ׳ון Lucky Roll13 שחור עם הדפס צבעוני בחזית ובגב ותווית המותג": "Black Lucky Roll13 hoodie with colorful front and back artwork and a brand label",
     'בקרוב': 'Opening soon',
     'סניף חדש במתחם גשם SQUARE': 'New location at Geshem SQUARE',
     'שושנה דמארי 4, קריית מוצקין, קומה 2, יחידה 54.': '4 Shoshana Damari Street, Kiryat Motzkin, second floor, unit 54.',

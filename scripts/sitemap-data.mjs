@@ -20,7 +20,8 @@ export const sitemapLastModifiedByRoute = Object.freeze({
   schedule: '2026-11-30',
   contact: '2026-11-30',
   accessibility: '2026-11-17',
-  guide: '2026-11-17'
+  guide: '2026-11-17',
+  shop: '2026-12-09'
 });
 
 function escapeXml(value) {
@@ -33,7 +34,7 @@ function escapeXml(value) {
 }
 
 export function renderSitemap(routes) {
-  const entries = ['he', 'en'].flatMap((language) => routes.map((route) => {
+  const entries = ['he', 'en'].flatMap((language) => routes.filter((route) => route[language]).map((route) => {
     const lastModified = sitemapLastModifiedByRoute[route.key];
     if (!lastModified) throw new Error(`Missing sitemap revision date for route: ${route.key}`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(lastModified)) throw new Error(`Invalid sitemap revision date for route: ${route.key}`);
