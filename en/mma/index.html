@@ -105,9 +105,36 @@
       margin-top: 0;
     }
 
+    .mma-event-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .mma-event-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
     @media (max-width: 800px) {
       .mma-points {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .mma-event-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mma-event-gallery img:first-child {
+        grid-column: span 2;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: center 52%;
       }
     }
   </style>
@@ -447,7 +474,7 @@
 
         <h2>Who teaches the MMA classes?</h2>
 
-        <p><a href="/en/about/#shabi-mma">Shabi Shilon</a>, founder of Lucky Roll13 and an IMMAF-certified MMA official, teaches the classes. The school is a recognized member club of the Israeli MMA Federation (ISRMMAF).</p>
+        <p><a href="/en/about/#shabi-mma">Shabi Shilon</a>, founder of Lucky Roll13 and an IMMAF-certified MMA judge, teaches the classes. The school is a member of the <a href="https://isrmmaf.co.il/about/">Israeli MMA Federation (ISRMMAF)</a>.</p>
 
         <h2>
           Want to see if it is right for you?
@@ -469,6 +496,17 @@
 
         </div>
 
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mma-event-photos-title">
+      <div class="wrap content">
+        <h2 id="mma-event-photos-title">Photos from an MMA event</h2>
+        <div class="mma-event-gallery">
+          <img src="/assets/images/mma-event-team-colors-720.webp" srcset="/assets/images/mma-event-team-colors-360.webp 360w, /assets/images/mma-event-team-colors-720.webp 720w" sizes="(max-width: 540px) 92vw, 260px" width="720" height="900" alt="A competitor in a Lucky Roll13 shirt, seen from behind in the MMA cage" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-celebration-720.webp" srcset="/assets/images/mma-event-celebration-360.webp 360w, /assets/images/mma-event-celebration-720.webp 720w" sizes="(max-width: 540px) 46vw, 260px" width="720" height="900" alt="A young Lucky Roll13 competitor raises his arms in the cage" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-ready-on-the-mat-720.webp" srcset="/assets/images/mma-event-ready-on-the-mat-360.webp 360w, /assets/images/mma-event-ready-on-the-mat-720.webp 720w" sizes="(max-width: 540px) 46vw, 260px" width="720" height="900" alt="Young competitors wearing gloves in an MMA cage" loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
 
