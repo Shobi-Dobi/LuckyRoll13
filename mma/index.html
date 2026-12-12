@@ -105,9 +105,36 @@
       margin-top: 0;
     }
 
+    .mma-event-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .mma-event-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
     @media (max-width: 800px) {
       .mma-points {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .mma-event-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mma-event-gallery img:first-child {
+        grid-column: span 2;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: center 52%;
       }
     }
   </style>
@@ -445,6 +472,9 @@
         <p><a href="/schedule/">מערכת השעות המלאה לשני הסניפים</a></p>
         <p><a class="btn" href="/goshen-kiryat-motzkin/#kids-mma">לתיאום ניסיון ב־MMA בגושן</a></p>
 
+        <h2>מי מלמד את אימוני ה־MMA?</h2>
+        <p>את האימונים מלמד <a href="/about/">שבי שילון</a>, מייסד Lucky Roll13 ושופט MMA מוסמך מטעם IMMAF. בית הספר חבר באיגוד ה־MMA הישראלי <a href="https://isrmmaf.co.il/about/">(ISRMMAF)</a>.</p>
+
         <h2>
           רוצים לבדוק התאמה?
         </h2>
@@ -465,6 +495,17 @@
 
         </div>
 
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="mma-event-photos-title">
+      <div class="wrap content">
+        <h2 id="mma-event-photos-title">רגעים מאירוע MMA</h2>
+        <div class="mma-event-gallery">
+          <img src="/assets/images/mma-event-team-colors-720.webp" srcset="/assets/images/mma-event-team-colors-360.webp 360w, /assets/images/mma-event-team-colors-720.webp 720w" sizes="(max-width: 540px) 92vw, 260px" width="720" height="900" alt="מתחרה בחולצת Lucky Roll13 מצולם מאחור בזירת MMA" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-celebration-720.webp" srcset="/assets/images/mma-event-celebration-360.webp 360w, /assets/images/mma-event-celebration-720.webp 720w" sizes="(max-width: 540px) 46vw, 260px" width="720" height="900" alt="מתחרה צעיר של Lucky Roll13 מרים ידיים בזירה" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-ready-on-the-mat-720.webp" srcset="/assets/images/mma-event-ready-on-the-mat-360.webp 360w, /assets/images/mma-event-ready-on-the-mat-720.webp 720w" sizes="(max-width: 540px) 46vw, 260px" width="720" height="900" alt="מתחרים צעירים עם כפפות בזירת MMA" loading="lazy" decoding="async">
+        </div>
       </div>
     </section>
 
