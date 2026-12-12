@@ -17,7 +17,6 @@ const pageCopy = {
       h1: 'מערכת שעות אימוני אומנויות לחימה בקריית מוצקין',
       eyebrow: 'LUCKY ROLL13 · מערכת שעות',
       intro: 'ב־Lucky Roll13 מתקיימים אימוני ילדים ובוגרים, ג׳יו־ג׳יטסו ברזילאי (BJJ), אגרוף ו־MMA. כאן תמצאו את מערכת השעות באולם בגין בנווה גנים, מנחם בגין 26, ובמתנ״ס גושן, קק״ל 23א׳. שני הסניפים בקריית מוצקין.',
-      photoAlt: 'מאמן משוחח עם מתאמנת על המזרן באימון ג׳יו־ג׳יטסו',
       breadcrumb: 'מערכת שעות',
       lastUpdatedLabel: 'עודכן לאחרונה',
       tableCaption: (name) => `מערכת שעות האימונים ב${name}`,
@@ -36,7 +35,6 @@ const pageCopy = {
       h1: 'Martial Arts Training Schedule in Kiryat Motzkin',
       eyebrow: 'LUCKY ROLL13 · TRAINING SCHEDULE',
       intro: 'Lucky Roll13 offers Brazilian Jiu-Jitsu (BJJ), boxing and MMA for children and adults. Find the timetable for Begin Hall in Neve Ganim at 26 Menachem Begin St. and Matnas Goshen at 23A KKL St., both in Kiryat Motzkin.',
-      photoAlt: 'A coach speaks with a student on the mat during Brazilian Jiu-Jitsu training',
       breadcrumb: 'Training Schedule',
       lastUpdatedLabel: 'Last updated',
       tableCaption: (name) => `Training schedule in ${name}`,
@@ -398,7 +396,7 @@ function renderHead(pageKey, language, copy, graph, assetVersions) {
   <meta name="twitter:description" content="${escapeHtml(copy.description)}">
   <meta name="twitter:image" content="${shareImage}">
   <link rel="icon" href="/assets/logo.png">
-  <link rel="stylesheet" href="/assets/style.css?v=${assetVersions.style}">
+  <link rel="stylesheet" href="/assets/style.css?v=${assetVersions.style}">${pageKey === 'schedule' ? '\n  <link rel="stylesheet" href="/assets/schedule.css">' : ''}
   ${schemaScript(graph)}
   <script defer src="/assets/tracking.js?v=${assetVersions.tracking}"></script>
   <script defer src="/assets/site.js?v=${assetVersions.script}"></script>
@@ -413,19 +411,14 @@ function renderSchedulePage(language) {
     return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${anchor}"><h2 id="${anchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}</article>`;
   }).join('\n');
   return `<main id="main">
-  <section class="page-hero">
+  <section class="page-hero schedule-hero">
     <div class="wrap">
       ${renderBreadcrumbs('schedule', language)}
-      <div class="split">
-        <div>
-          <div class="eyebrow">${copy.eyebrow}</div>
-          <h1>${copy.h1}</h1>
-          <p class="lead">${copy.intro}</p>
-          <p class="schedule-updated">${copy.lastUpdatedLabel}: <time datetime="${scheduleLastUpdated.iso}">${localized(scheduleLastUpdated, language)}</time></p>
-          <div class="actions"><a class="btn" data-trial-cta href="${whatsappUrl(copy.whatsapp)}">${copy.cta}</a></div>
-        </div>
-        <img src="/assets/images/schedule-bjj-coaching.webp" alt="${escapeHtml(copy.photoAlt)}" width="585" height="438" decoding="async">
-      </div>
+      <div class="eyebrow">${copy.eyebrow}</div>
+      <h1>${copy.h1}</h1>
+      <p class="lead">${copy.intro}</p>
+      <p class="schedule-updated">${copy.lastUpdatedLabel}: <time datetime="${scheduleLastUpdated.iso}">${localized(scheduleLastUpdated, language)}</time></p>
+      <div class="actions"><a class="btn" data-trial-cta href="${whatsappUrl(copy.whatsapp)}">${copy.cta}</a></div>
     </div>
   </section>
   <section class="section"><div class="wrap schedule-locations">${locationSections}</div></section>
