@@ -17,6 +17,7 @@ const pageCopy = {
       h1: 'מערכת שעות אימוני אומנויות לחימה בקריית מוצקין',
       eyebrow: 'LUCKY ROLL13 · מערכת שעות',
       intro: 'ב־Lucky Roll13 מתקיימים אימוני ילדים ובוגרים, ג׳יו־ג׳יטסו ברזילאי (BJJ), אגרוף ו־MMA. כאן תמצאו את מערכת השעות באולם בגין בנווה גנים, מנחם בגין 26, ובמתנ״ס גושן, קק״ל 23א׳. שני הסניפים בקריית מוצקין.',
+      photoAlt: 'מאמן משוחח עם מתאמנת על המזרן באימון ג׳יו־ג׳יטסו',
       breadcrumb: 'מערכת שעות',
       lastUpdatedLabel: 'עודכן לאחרונה',
       tableCaption: (name) => `מערכת שעות האימונים ב${name}`,
@@ -35,6 +36,7 @@ const pageCopy = {
       h1: 'Martial Arts Training Schedule in Kiryat Motzkin',
       eyebrow: 'LUCKY ROLL13 · TRAINING SCHEDULE',
       intro: 'Lucky Roll13 offers Brazilian Jiu-Jitsu (BJJ), boxing and MMA for children and adults. Find the timetable for Begin Hall in Neve Ganim at 26 Menachem Begin St. and Matnas Goshen at 23A KKL St., both in Kiryat Motzkin.',
+      photoAlt: 'A coach speaks with a student on the mat during Brazilian Jiu-Jitsu training',
       breadcrumb: 'Training Schedule',
       lastUpdatedLabel: 'Last updated',
       tableCaption: (name) => `Training schedule in ${name}`,
@@ -50,106 +52,192 @@ const pageCopy = {
   },
   goshen: {
     he: {
-      title: 'ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין | Lucky Roll13',
-      description: 'אימוני MMA וג׳יו־ג׳יטסו לילדים בגילאי 8–14 וג׳יו־ג׳יטסו לבוגרים במתנ״ס גושן, קק״ל 23א׳, קריית מוצקין. קבוצות בימי שני וחמישי.',
-      h1: 'ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין',
-      eyebrow: 'LUCKY ROLL13 · סניף גושן',
-      intro: 'סניף Lucky Roll13 פועל בתוך מתנ״ס גושן, ברחוב קק״ל 23א׳ בקריית מוצקין. בימי שני וחמישי מתקיימים אימוני MMA וג׳יו־ג׳יטסו (BJJ) לילדים בגילאי 8–14, ואימון ג׳יו־ג׳יטסו לבוגרים.',
-      breadcrumb: 'סניף גושן, קריית מוצקין',
-      localIntro: 'הקבוצות במתנ״ס גושן פתוחות למתאמנים מקריית מוצקין והקריות. אפשר לבחור בין קבוצת MMA וקבוצת ג׳יו־ג׳יטסו לילדים, ולבוגרים יש קבוצת ג׳יו־ג׳יטסו נפרדת.',
-      servicesTitle: 'קבוצות האימון בסניף גושן',
+      title: "ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין | Lucky Roll13",
+      description: "חוגי ג׳יו־ג׳יטסו ו־MMA לילדים בגילי 8–14 וג׳יו־ג׳יטסו לבוגרים עם שבי שילון במתנ״ס גושן בקריית מוצקין. ימי שני וחמישי, קק״ל 23א׳. בחרו קבוצה ותאמו אימון ניסיון.",
+      h1: "ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין",
+      eyebrow: "ימי שני וחמישי · קק״ל 23א׳",
+      intro: "ילדות וילדים בגילי 8–14 יכולים להתנסות ב־MMA או בג׳יו־ג׳יטסו ברזילאי. לבוגרים יש קבוצת ג׳יו־ג׳יטסו נפרדת. גם מי שעולה על המזרן בפעם הראשונה מוזמן להצטרף.",
+      breadcrumb: "סניף גושן, קריית מוצקין",
+      localIntro: "כל הקבוצות מתאמנות בימי שני וחמישי. בחרו קבוצה כדי לתאם אימון ניסיון עם שבי בוואטסאפ.",
+      servicesTitle: "איזו קבוצה מתאימה לכם?",
       services: [
         {
-          title: 'MMA לילדים בגילאי 8–14',
-          text: 'אימון MMA לילדים ולנוער בימי שני וחמישי, 17:00–17:45.',
-          href: '/mma/',
-          linkLabel: 'מידע על אימוני MMA לילדים'
+          id: "kids-mma",
+          title: "MMA לילדים בגילי 8–14",
+          text: "מתרגלים תנועה, שיווי משקל ומעבר מעמידה לקרקע. לומדים לעבוד עם בן או בת זוג ולשלוט בקצב ובעוצמה.",
+          href: "/mma/",
+          linkLabel: "על אימוני MMA",
+          cta: "לתיאום ניסיון ב־MMA",
+          whatsapp: "היי שבי, אשמח לתאם אימון ניסיון במתנ״ס גושן בקבוצת MMA לילדים בשעה {start}. מתי אפשר להגיע ומה עלות הניסיון?"
         },
         {
-          title: 'ג׳יו־ג׳יטסו לילדים בגילאי 8–14',
-          text: 'אימון ג׳יו־ג׳יטסו לילדים ולנוער בימי שני וחמישי, 17:45–18:30.',
-          href: '/kids/',
-          linkLabel: 'מידע על אימוני ילדים ונוער'
+          id: "kids-bjj",
+          title: "ג׳יו־ג׳יטסו לילדים בגילי 8–14",
+          text: "איך יוצאים מאחיזה בלי להסתמך על כוח? הילדים לומדים להתמקם, ליצור מרווח ולנסות שוב. האימון מתקיים ללא אגרופים ובעיטות.",
+          href: "/kids/",
+          linkLabel: "על אימוני ילדים",
+          cta: "לתיאום ניסיון לילדים",
+          whatsapp: "היי שבי, אשמח לתאם אימון ניסיון במתנ״ס גושן בקבוצת ג׳יו־ג׳יטסו לילדים בשעה {start}. מתי אפשר להגיע ומה עלות הניסיון?"
         },
         {
-          title: 'קבוצת בוגרים',
-          text: 'אימון ג׳יו־ג׳יטסו לבוגרים בימי שני וחמישי, בין 18:30 ל־19:30, במסגרת מקצועית ובשעה קבועה.',
-          href: '/bjj/',
-          linkLabel: 'מידע על אימוני ג׳יו־ג׳יטסו'
+          id: "adults",
+          title: "ג׳יו־ג׳יטסו לבוגרים",
+          text: "לומדים טכניקה, מתרגלים בזוגות ובודקים מה עובד כשבן הזוג מתנגד בהדרגה. אפשר להתחיל גם בלי רקע באומנויות לחימה.",
+          href: "/bjj/",
+          linkLabel: "על ג׳יו־ג׳יטסו ברזילאי",
+          cta: "לתיאום ניסיון לבוגרים",
+          whatsapp: "היי שבי, אשמח לתאם אימון ניסיון במתנ״ס גושן בקבוצת ג׳יו־ג׳יטסו לבוגרים בשעה {start}. מתי אפשר להגיע ומה עלות הניסיון?"
         }
       ],
-      addressTitle: 'איך מגיעים לסניף גושן?',
-      addressLabel: 'כתובת',
-      directions: 'ניווט ב־Google Maps',
-      waze: 'ניווט ב־Waze',
-      scheduleTitle: 'מערכת השעות בסניף גושן',
-      scheduleLink: 'למערכת השעות המלאה',
-      tableCaption: 'מערכת שעות האימונים של Lucky Roll13 במתנ״ס גושן',
-      columns: ['ימים', 'שעה', 'אימון', 'קבוצה'],
-      ctaTitle: 'רוצים להגיע לאימון ניסיון?',
-      ctaText: 'כתבו לנו את גיל המתאמן או המתאמנת, ונעזור לבחור את קבוצת גושן המתאימה לפני ההגעה.',
-      cta: 'לתיאום אימון ניסיון',
-      whatsapp: 'היי Lucky Roll13, אשמח לתאם אימון ניסיון בסניף גושן בקריית מוצקין.',
-      faqTitle: 'שאלות נפוצות על סניף גושן',
-      faqEyebrow: 'שאלות נפוצות',
+      addressTitle: "איך מגיעים לסניף גושן?",
+      addressLabel: "כתובת",
+      directions: "ניווט ב־Google Maps",
+      waze: "ניווט ב־Waze",
+      scheduleTitle: "מערכת השעות בסניף גושן",
+      scheduleLink: "למערכת השעות המלאה",
+      tableCaption: "מערכת שעות האימונים של Lucky Roll13 במתנ״ס גושן",
+      columns: [
+        "ימים",
+        "שעה",
+        "אימון",
+        "קבוצה"
+      ],
+      ctaTitle: "רוצים להגיע לאימון ניסיון?",
+      ctaText: "כתבו לנו את גיל המתאמן או המתאמנת, ונעזור לבחור את קבוצת גושן המתאימה לפני ההגעה.",
+      cta: "לתיאום אימון ניסיון",
+      whatsapp: "היי Lucky Roll13, אשמח לתאם אימון ניסיון בסניף גושן בקריית מוצקין.",
+      faqTitle: "שאלות נפוצות על סניף גושן",
+      faqEyebrow: "שאלות נפוצות",
       faq: [
-        ['איפה נמצא סניף גושן של Lucky Roll13?', 'הסניף נמצא ברחוב קק״ל 23א׳, קריית מוצקין, בתוך מתנ״ס גושן.'],
-        ['באילו ימים מתקיימים האימונים בסניף גושן?', 'האימונים מתקיימים בימי שני וחמישי.'],
-        ['מהן שעות אימוני הילדים בגושן?', 'בימי שני וחמישי, קבוצת MMA לגילאי 8–14 מתאמנת בשעה 17:00–17:45 וקבוצת ג׳יו־ג׳יטסו לגילאי 8–14 מתאמנת בשעה 17:45–18:30.'],
-        ['מתי מתקיים אימון הג׳יו־ג׳יטסו לבוגרים?', 'אימון הג׳יו־ג׳יטסו לבוגרים מתקיים בימי שני וחמישי בשעה 18:30–19:30.'],
-        ['איך מתאמים אימון ניסיון?', 'אפשר לשלוח הודעת WhatsApp או להתקשר ל־054-642-0206. נתאים את הקבוצה לפי גיל וניסיון.']
-      ]
+        [
+          "איך בוחרים בין MMA לג׳יו־ג׳יטסו לילדים?",
+          "ב־MMA משלבים עבודה בעמידה ועל הקרקע. בג׳יו־ג׳יטסו הדגש הוא על אחיזות, יציאה מהן ושליטה בתנועה, ללא אגרופים ובעיטות. אפשר להתייעץ עם שבי לפני שמחליטים."
+        ],
+        [
+          "מה קורה באימון הראשון בגושן?",
+          "מכירים את הקבוצה ואת כללי הבטיחות, צופים בהדגמה ומתרגלים בקצב אישי. אין צורך בניסיון קודם. בתיאום מראש אפשר לברר מה להביא ומה עלות אימון הניסיון."
+        ],
+        [
+          "איפה נמצא סניף גושן של Lucky Roll13?",
+          "הסניף נמצא ברחוב קק״ל 23א׳, קריית מוצקין, בתוך מתנ״ס גושן."
+        ],
+        [
+          "באילו ימים מתקיימים האימונים בסניף גושן?",
+          "האימונים מתקיימים בימי שני וחמישי."
+        ],
+        [
+          "מהן שעות אימוני הילדים בגושן?",
+          "בימי שני וחמישי, קבוצת MMA לגילאי 8–14 מתאמנת בשעה 17:00–17:45 וקבוצת ג׳יו־ג׳יטסו לגילאי 8–14 מתאמנת בשעה 17:45–18:30."
+        ],
+        [
+          "מתי מתקיים אימון הג׳יו־ג׳יטסו לבוגרים?",
+          "אימון הג׳יו־ג׳יטסו לבוגרים מתקיים בימי שני וחמישי בשעה 18:30–19:30."
+        ],
+        [
+          "איך מתאמים אימון ניסיון?",
+          "אפשר לשלוח הודעת WhatsApp או להתקשר ל־054-642-0206. נתאים את הקבוצה לפי גיל וניסיון."
+        ]
+      ],
+      aboutLabel: "הכירו את המאמן שבי שילון",
+      photoAlt: "מתאמנת בחליפה לבנה באימון ג׳יו־ג׳יטסו של Lucky Roll13",
+      groupLabel: "בחירת קבוצה ואימון ניסיון",
+      navLabel: "ניווט למתנ״ס",
+      pdfLabel: "לוח שעות להדפסה (PDF)",
+      jpgLabel: "הורדת העלון לשיתוף (JPG)"
     },
     en: {
-      title: 'BJJ & MMA at Matnas Goshen, Kiryat Motzkin | Lucky Roll13',
-      description: 'Kids’ MMA and BJJ for ages 8–14 and adult BJJ at Matnas Goshen, 23A KKL St., Kiryat Motzkin. Classes on Mondays and Thursdays.',
-      h1: 'Brazilian Jiu-Jitsu and MMA at Matnas Goshen, Kiryat Motzkin',
-      eyebrow: 'LUCKY ROLL13 · GOSHEN LOCATION',
-      intro: 'Lucky Roll13 trains inside Matnas Goshen at 23A KKL St., Kiryat Motzkin. On Mondays and Thursdays, there are MMA and Brazilian Jiu-Jitsu (BJJ) classes for ages 8–14 and a BJJ class for adults.',
-      breadcrumb: 'Goshen location, Kiryat Motzkin',
-      localIntro: 'The Goshen classes serve Kiryat Motzkin and the Krayot. Children can choose MMA or BJJ, and adults have a separate Brazilian Jiu-Jitsu group.',
-      servicesTitle: 'Training groups at Goshen',
+      title: "BJJ & MMA at Matnas Goshen, Kiryat Motzkin | Lucky Roll13",
+      description: "Kids’ MMA and Brazilian Jiu-Jitsu for ages 8–14 and adult BJJ with Shabi Shilon at Goshen Community Center, Kiryat Motzkin. Choose a Monday or Thursday trial.",
+      h1: "Brazilian Jiu-Jitsu and MMA at Matnas Goshen, Kiryat Motzkin",
+      eyebrow: "Mondays and Thursdays · 23A KKL St.",
+      intro: "Children aged 8–14 can try MMA or Brazilian Jiu-Jitsu. Adults train in a separate BJJ group. First time on the mat? Beginners are welcome.",
+      breadcrumb: "Goshen location, Kiryat Motzkin",
+      localIntro: "All groups train on Mondays and Thursdays. Pick a class to arrange a trial with Shabi on WhatsApp.",
+      servicesTitle: "Which class is right for you?",
       services: [
         {
-          title: 'Kids’ MMA, ages 8–14',
-          text: 'MMA for children and young teens on Mondays and Thursdays, 17:00–17:45.',
-          href: '/en/mma/',
-          linkLabel: 'Learn about kids’ MMA'
+          id: "kids-mma",
+          title: "Kids’ MMA, ages 8–14",
+          text: "Practise footwork, balance and the transition from standing to the mat. Children learn to adjust their pace and intensity to their partner.",
+          href: "/en/mma/",
+          linkLabel: "About MMA",
+          cta: "Try kids’ MMA",
+          whatsapp: "Hi Shabi, I would like to try Kids’ MMA, ages 8–14 at Goshen at {start}. Which day is available and what is the trial fee?"
         },
         {
-          title: 'Kids’ Brazilian Jiu-Jitsu, ages 8–14',
-          text: 'Brazilian Jiu-Jitsu for children and young teens on Mondays and Thursdays, 17:45–18:30.',
-          href: '/en/kids/',
-          linkLabel: 'Kids and youth training information'
+          id: "kids-bjj",
+          title: "Kids’ BJJ, ages 8–14",
+          text: "How do you get out of a hold without relying on strength? Children learn to change position and make space. There are no punches or kicks in BJJ.",
+          href: "/en/kids/",
+          linkLabel: "About kids’ classes",
+          cta: "Try kids’ BJJ",
+          whatsapp: "Hi Shabi, I would like to try Kids’ BJJ, ages 8–14 at Goshen at {start}. Which day is available and what is the trial fee?"
         },
         {
-          title: 'Adults group',
-          text: 'Brazilian Jiu-Jitsu training for adults on Mondays and Thursdays from 18:30 to 19:30 in a professional group at a fixed time.',
-          href: '/en/bjj/',
-          linkLabel: 'Brazilian Jiu-Jitsu training information'
+          id: "adults",
+          title: "Brazilian Jiu-Jitsu for adults",
+          text: "Learn a technique, practise it with a partner and try it against gradually increasing resistance. Beginners are welcome.",
+          href: "/en/bjj/",
+          linkLabel: "About Brazilian Jiu-Jitsu",
+          cta: "Try adult BJJ",
+          whatsapp: "Hi Shabi, I would like to try Brazilian Jiu-Jitsu for adults at Goshen at {start}. Which day is available and what is the trial fee?"
         }
       ],
-      addressTitle: 'How to reach the Goshen location',
-      addressLabel: 'Address',
-      directions: 'Directions in Google Maps',
-      waze: 'Directions in Waze',
-      scheduleTitle: 'Goshen training schedule',
-      scheduleLink: 'View the full training schedule',
-      tableCaption: 'Lucky Roll13 training schedule at Matnas Goshen',
-      columns: ['Days', 'Time', 'Training', 'Group'],
-      ctaTitle: 'Want to try a class?',
-      ctaText: 'Tell us the participant’s age, and we will help you choose the right Goshen group before you arrive.',
-      cta: 'Book a trial class',
-      whatsapp: 'Hi Lucky Roll13, I would like to book a trial class at the Goshen location in Kiryat Motzkin.',
-      faqTitle: 'Frequently asked questions about the Goshen location',
-      faqEyebrow: 'Frequently Asked Questions',
+      addressTitle: "How to reach the Goshen location",
+      addressLabel: "Address",
+      directions: "Directions in Google Maps",
+      waze: "Directions in Waze",
+      scheduleTitle: "Goshen training schedule",
+      scheduleLink: "View the full training schedule",
+      tableCaption: "Lucky Roll13 training schedule at Matnas Goshen",
+      columns: [
+        "Days",
+        "Time",
+        "Training",
+        "Group"
+      ],
+      ctaTitle: "Want to try a class?",
+      ctaText: "Tell us the participant’s age, and we will help you choose the right Goshen group before you arrive.",
+      cta: "Book a trial class",
+      whatsapp: "Hi Lucky Roll13, I would like to book a trial class at the Goshen location in Kiryat Motzkin.",
+      faqTitle: "Frequently asked questions about the Goshen location",
+      faqEyebrow: "Frequently Asked Questions",
       faq: [
-        ['Where is the Lucky Roll13 Goshen location?', 'The location is at 23A KKL St., Kiryat Motzkin, inside Matnas Goshen.'],
-        ['Which days are classes held at Goshen?', 'Classes are held on Mondays and Thursdays.'],
-        ['What are the kids’ class times at Goshen?', 'On Mondays and Thursdays, MMA for ages 8–14 runs from 17:00–17:45 and Brazilian Jiu-Jitsu for ages 8–14 runs from 17:45–18:30.'],
-        ['When is the adults Brazilian Jiu-Jitsu class?', 'The adults Brazilian Jiu-Jitsu class is held on Mondays and Thursdays from 18:30–19:30.'],
-        ['How do I book a trial class?', 'Send us a WhatsApp message or call 054-642-0206. We will recommend a group based on age and experience.']
-      ]
+        [
+          "How do I choose between MMA and BJJ for my child?",
+          "MMA combines standing and ground work. BJJ focuses on positioning, holds and escapes without punches or kicks. Ask Shabi for help choosing a class."
+        ],
+        [
+          "What happens at the first class in Goshen?",
+          "Meet the group, learn the safety rules and practise at your own pace after a demonstration. No experience is needed. Ask what to bring and confirm the trial fee when booking."
+        ],
+        [
+          "Where is the Lucky Roll13 Goshen location?",
+          "The location is at 23A KKL St., Kiryat Motzkin, inside Matnas Goshen."
+        ],
+        [
+          "Which days are classes held at Goshen?",
+          "Classes are held on Mondays and Thursdays."
+        ],
+        [
+          "What are the kids’ class times at Goshen?",
+          "On Mondays and Thursdays, MMA for ages 8–14 runs from 17:00–17:45 and Brazilian Jiu-Jitsu for ages 8–14 runs from 17:45–18:30."
+        ],
+        [
+          "When is the adults Brazilian Jiu-Jitsu class?",
+          "The adults Brazilian Jiu-Jitsu class is held on Mondays and Thursdays from 18:30–19:30."
+        ],
+        [
+          "How do I book a trial class?",
+          "Send us a WhatsApp message or call 054-642-0206. We will recommend a group based on age and experience."
+        ]
+      ],
+      aboutLabel: "Meet your coach, Shabi Shilon",
+      photoAlt: "A student wearing a white gi at a Lucky Roll13 Jiu-Jitsu class",
+      groupLabel: "Choose a trial class",
+      navLabel: "Get directions",
+      pdfLabel: "Print the timetable (PDF, Hebrew)",
+      jpgLabel: "Download the flyer (JPG, Hebrew)"
     }
   }
 };
@@ -357,13 +445,38 @@ function goshenServiceSchemas(language) {
       '@id': `${pageUrl}#${session.id}`,
       name: english ? `${training} – ${audience} at Matnas Goshen` : `${training} – ${audience} במתנ״ס גושן`,
       serviceType: training,
-      url: pageUrl,
-      provider: { '@id': business.schemaId },
+      url: `${pageUrl}#${session.id}`,
+      description: pageCopy.goshen[language].services.find((service) => service.id === session.id).text,
+      provider: { '@id': location.schemaId },
       areaServed: { '@id': location.schemaId },
       audience: { '@type': 'Audience', audienceType: audience }
     };
   }));
 }
+
+const goshenStyles = `\n  <style>
+    .goshen-hero {padding:22px 0 44px}
+    .goshen-intro {display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,4vw,54px);align-items:center;margin-top:22px}
+    .goshen-intro h1 {font-size:clamp(36px,4vw,56px);line-height:1.12;text-wrap:balance}
+    .goshen-intro img {display:block;width:100%;height:auto;border-radius:16px}
+    .goshen-intro .lead {margin:0 0 12px;color:#e2e8ef}
+    .goshen-intro .actions {margin-top:18px}
+    .goshen-choices {padding:46px 0 26px;scroll-margin-top:76px}
+    .goshen-choices .location-service {display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:88px;min-width:0}
+    .goshen-choices h3 {font-size:22px;line-height:1.24;margin-bottom:6px}
+    .goshen-choices .time {color:#46ccff;font-weight:bold;font-size:22px}
+    .goshen-choices p {margin:8px 0 18px}
+    .goshen-choices .learn {margin-top:auto;text-underline-offset:4px;padding-bottom:16px}
+    .goshen-choices .btn {align-self:stretch;font-size:16px;padding:12px 10px;text-align:center}
+    .goshen-choices ~ .section {padding-block:36px}
+    .goshen-choices ~ .section h2 {margin-top:0}
+    .goshen-files {display:flex;gap:18px 26px;flex-wrap:wrap;margin-top:20px;text-underline-offset:4px}
+    @media(max-width:920px){.goshen-intro,.goshen-choices .location-services {grid-template-columns:1fr}
+      .goshen-intro img {max-height:320px;object-fit:cover;object-position:center 42%}
+      .goshen-hero {padding:0 0 24px}.goshen-choices{padding-top:30px}
+      .goshen-choices .location-service{padding:20px}
+      .goshen-choices ~ .section{padding-block:24px}}
+  </style>`;
 
 function renderHead(pageKey, language, copy, graph, assetVersions) {
   const english = language === 'en';
@@ -371,7 +484,7 @@ function renderHead(pageKey, language, copy, graph, assetVersions) {
   const enPath = generatedPagePath(pageKey, 'en');
   const canonicalPath = english ? enPath : hePath;
   const canonicalUrl = productionOrigin + canonicalPath;
-  const shareImage = `${productionOrigin}/assets/images/hero.webp`;
+  const shareImage = productionOrigin + (pageKey === 'goshen' ? '/assets/images/community-1200.webp' : '/assets/images/hero.webp');
   return `<head>
   <script>document.documentElement.classList.add('js-enabled');</script>
   <meta charset="utf-8">
@@ -397,7 +510,7 @@ function renderHead(pageKey, language, copy, graph, assetVersions) {
   <meta name="twitter:image" content="${shareImage}">
   <link rel="icon" href="/assets/logo.png">
   <link rel="stylesheet" href="/assets/style.css?v=${assetVersions.style}">${pageKey === 'schedule' ? '\n  <link rel="stylesheet" href="/assets/schedule.css">' : ''}
-  ${schemaScript(graph)}
+  ${schemaScript(graph)}${pageKey === 'goshen' ? goshenStyles : ''}
   <script defer src="/assets/tracking.js?v=${assetVersions.tracking}"></script>
   <script defer src="/assets/site.js?v=${assetVersions.script}"></script>
 </head>`;
@@ -429,17 +542,60 @@ function renderSchedulePage(language) {
 function renderGoshenPage(language) {
   const copy = pageCopy.goshen[language];
   const location = locations.goshenKiryatMotzkin;
-  const schedulePath = `${language === 'en' ? '/en/schedule/' : '/schedule/'}#schedule-goshenKiryatMotzkin`;
-  const services = copy.services.map((service) => `<article class="location-service"><h3>${service.title}</h3><p>${service.text}</p><a href="${service.href}">${service.linkLabel}</a></article>`).join('');
+  const base = language === 'en' ? '/en/' : '/';
+  const schedulePath = `${base}schedule/#schedule-goshenKiryatMotzkin`;
+  const services = location.dayGroups.flatMap((group) => group.sessions.map(({ id, time }) => {
+    const service = copy.services.find((item) => item.id === id);
+    const message = service.whatsapp.replace('{start}', time.split('–')[0]);
+    return `<article class="location-service" id="${id}">
+          <h3>${service.title}</h3>
+          <bdi dir="ltr" class="time">${time}</bdi>
+          <p>${service.text}</p>
+          <a class="learn" href="${service.href}">${service.linkLabel}</a>
+          <a class="btn" data-trial-cta href="${whatsappUrl(message)}">${service.cta}</a>
+        </article>`;
+  })).join('\n        ');
   const faqs = copy.faq.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('');
-  return `<main id="main">
-  <section class="page-hero"><div class="wrap">${renderBreadcrumbs('goshen', language)}<div class="eyebrow">${copy.eyebrow}</div><h1>${copy.h1}</h1><p class="lead">${copy.intro}</p><div class="actions"><a class="btn" data-trial-cta href="${whatsappUrl(copy.whatsapp)}">${copy.cta}</a><a class="btn alt" href="${schedulePath}">${copy.scheduleLink}</a></div></div></section>
-  <section class="section"><div class="wrap content"><p class="lead">${copy.localIntro}</p><h2>${copy.servicesTitle}</h2><div class="grid location-services">${services}</div></div></section>
-  <section class="section"><div class="wrap contact"><h2>${copy.addressTitle}</h2><p><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</p><div class="actions"><a class="btn" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="tel:${business.schemaPhone}"><bdi dir="ltr">${business.displayPhone}</bdi></a></div></div></section>
-  <section class="section" aria-labelledby="goshen-schedule-title"><div class="wrap"><div class="schedule-location schedule-location--goshen"><h2 id="goshen-schedule-title">${copy.scheduleTitle}</h2>${renderScheduleTable(location, language, copy.tableCaption, copy.columns)}<div class="actions"><a class="btn alt" href="${schedulePath}">${copy.scheduleLink}</a></div></div></div></section>
-  <section class="section"><div class="wrap contact"><h2>${copy.ctaTitle}</h2><p>${copy.ctaText}</p><div class="actions"><a class="btn" data-trial-cta href="${whatsappUrl(copy.whatsapp)}">${copy.cta}</a><a class="btn alt" href="tel:${business.schemaPhone}"><bdi dir="ltr">${business.displayPhone}</bdi></a></div></div></section>
+  const main = `<main id="main">
+  <section class="page-hero goshen-hero">
+    <div class="wrap">
+      ${renderBreadcrumbs('goshen', language)}
+      <div class="goshen-intro">
+        <div>
+          <div class="eyebrow">${copy.eyebrow}</div>
+          <h1>${copy.h1}</h1>
+          <p class="lead">${copy.intro}</p>
+          <a href="${base}about/">${copy.aboutLabel}</a>
+          <div class="actions">
+            <a class="btn" href="#groups">${copy.groupLabel}</a>
+            <a class="btn alt" href="#directions">${copy.navLabel}</a>
+          </div>
+        </div>
+        <img src="/assets/images/community-1200.webp" srcset="/assets/images/community-720.webp 720w, /assets/images/community-1200.webp 1200w" sizes="(max-width:920px) 96vw, 520px" width="1200" height="800" fetchpriority="high" alt="${copy.photoAlt}">
+      </div>
+    </div>
+  </section>
+  <section class="section goshen-choices" id="groups" aria-labelledby="choose-title">
+    <div class="wrap">
+      <h2 id="choose-title">${copy.servicesTitle}</h2>
+      <p class="lead">${copy.localIntro}</p>
+      <div class="grid location-services">
+        ${services}
+      </div>
+    </div>
+  </section>
+  <section class="section" id="directions" style="scroll-margin-top:80px"><div class="wrap contact"><h2>${copy.addressTitle}</h2><p><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</p><div class="actions"><a class="btn" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="tel:${business.schemaPhone}"><bdi dir="ltr">${business.displayPhone}</bdi></a></div></div></section>
+  <section class="section" aria-labelledby="goshen-schedule-title"><div class="wrap"><div class="schedule-location schedule-location--goshen"><h2 id="goshen-schedule-title">${copy.scheduleTitle}</h2>${renderScheduleTable(location, language, copy.tableCaption, copy.columns)}<div class="actions"><a class="btn alt" href="${schedulePath}">${copy.scheduleLink}</a></div><div class="goshen-files">
+        <a href="/assets/goshen/LuckyRoll13-Goshen.pdf" download>${copy.pdfLabel}</a>
+        <a href="/assets/goshen/LuckyRoll13-Goshen.jpg" download>${copy.jpgLabel}</a>
+      </div></div></div></section>
   <section class="section faq" aria-labelledby="goshen-faq-title"><div class="wrap content"><div class="eyebrow">${copy.faqEyebrow}</div><h2 id="goshen-faq-title">${copy.faqTitle}</h2>${faqs}</div></section>
+  <section class="section"><div class="wrap contact"><h2>${copy.ctaTitle}</h2><p>${copy.ctaText}</p><div class="actions"><a class="btn" data-trial-cta href="${whatsappUrl(copy.whatsapp)}">${copy.cta}</a><a class="btn alt" href="tel:${business.schemaPhone}"><bdi dir="ltr">${business.displayPhone}</bdi></a></div></div></section>
 </main>`;
+  if (language !== 'he') return main;
+  // Isolate number ranges in Hebrew text, leaving existing time cells and attributes intact.
+  return main.replace(/<bdi\b[^>]*>[\s\S]*?<\/bdi>|<[^>]+>|[^<]+/g, (part) =>
+    part.startsWith('<') ? part : part.replace(/\b(?:\d\d:\d\d|\d{1,2})–(?:\d\d:\d\d|\d{1,2})\b/g, '<bdi dir="ltr">$&</bdi>'));
 }
 
 export function renderSharedFooter(language) {
@@ -461,7 +617,7 @@ export function renderGeneratedPage(pageKey, language, { header, footer, assetVe
   const copy = pageCopy[pageKey][language];
   const graph = pageKey === 'schedule'
     ? [businessSchema(language), goshenActivityLocationSchema(language), webPageSchema(pageKey, language, copy), breadcrumbSchema(pageKey, language, copy), scheduleItemList(language)]
-    : [businessSchema(language), goshenActivityLocationSchema(language), ...goshenServiceSchemas(language), webPageSchema(pageKey, language, copy), breadcrumbSchema(pageKey, language, copy), faqSchema(language, copy.faq)];
+    : [businessSchema(language), { ...goshenActivityLocationSchema(language), image: productionOrigin + '/assets/images/community-1200.webp', description: copy.description }, ...goshenServiceSchemas(language), webPageSchema(pageKey, language, copy), breadcrumbSchema(pageKey, language, copy), faqSchema(language, copy.faq)];
   const main = pageKey === 'schedule' ? renderSchedulePage(language) : renderGoshenPage(language);
   const mobileLabel = language === 'en' ? 'Send us a WhatsApp message' : 'שלחו הודעה ב־WhatsApp';
   return `<!doctype html>
