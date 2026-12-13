@@ -6,11 +6,11 @@ const sitemapOrigin = 'https://luckyroll13.com';
 export const sitemapLastModifiedByRoute = Object.freeze({
   home: '2026-12-12',
   boxing: '2026-12-01',
-  'women-boxing': '2026-11-17',
+  'women-boxing': '2026-12-13',
   bjj: '2026-12-01',
   kids: '2026-11-30',
   mma: '2026-12-13',
-  adults: '2026-11-17',
+  adults: '2026-12-13',
   about: '2026-12-12',
   collaborations: '2026-11-21',
   events: '2026-11-17',
