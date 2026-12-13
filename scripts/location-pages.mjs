@@ -276,7 +276,7 @@ function renderBreadcrumbs(pageKey, language) {
 const servicePaths = {
   bjj: { he: '/bjj/', en: '/en/bjj/' },
   boxing: { he: '/boxing/', en: '/en/boxing/' },
-  'women-boxing': { he: '/women-boxing/', en: '/en/women-boxing/' },
+  adults: { he: '/adults/', en: '/en/adults/' },
   mma: { he: '/mma/', en: '/en/mma/' }
 };
 

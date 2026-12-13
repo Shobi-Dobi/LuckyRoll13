@@ -1,7 +1,7 @@
 export const scheduleLastUpdated = {
-  iso: '2026-11-30',
-  he: '30 בנובמבר 2026',
-  en: 'November 30, 2026'
+  iso: '2026-12-13',
+  he: '13 בדצמבר 2026',
+  en: 'December 13, 2026'
 };
 
 export const business = {
@@ -103,10 +103,10 @@ export const locations = {
         label: { he: 'שישי', en: 'Friday' },
         sessions: [
           {
-            time: '09:00–10:00',
-            service: 'women-boxing',
-            training: { he: 'אגרוף לנשים', en: "Women's Boxing" },
-            audience: { he: 'לנשים בלבד', en: 'Women only' }
+            time: '08:00–12:00',
+            service: 'adults',
+            training: { he: 'אימונים אישיים בסטודיו בנווה גנים', en: 'Personal training in the studio in Neve Ganim' },
+            audience: { he: 'בתיאום מראש', en: 'By appointment' }
           },
           {
             time: '10:00–12:00',
