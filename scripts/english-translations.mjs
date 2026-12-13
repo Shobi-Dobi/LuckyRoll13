@@ -42,6 +42,7 @@ export const commonTranslations = {
   'אימון ניסיון': 'Trial class',
   'התקשרו': 'Call us',
   'התקשרו אלינו': 'Call us',
+  'התקשרו לשבי': 'Call Shabi',
   'התקשרו עכשיו': 'Call now',
   'קריות ונשר': 'Krayot and Nesher',
   'בקריות ובנשר': 'in Krayot and Nesher',

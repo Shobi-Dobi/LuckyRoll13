@@ -728,10 +728,20 @@ for (const { file, language, pageUrl } of goshenPageChecks) {
   if (locationSchema?.hasMap !== locations.goshenKiryatMotzkin.mapUrl || !locationSchema?.containedInPlace?.name || locationSchema?.containedInPlace?.url !== locations.goshenKiryatMotzkin.containedInPlace.url) fail(`${file}: Goshen map or authoritative containing community center is missing`);
   if (openingHours?.['@type'] !== 'OpeningHoursSpecification' || JSON.stringify(openingHours?.dayOfWeek) !== JSON.stringify(expectedDays) || openingHours?.opens !== '17:00' || openingHours?.closes !== '19:30') fail(`${file}: Goshen opening hours must be Monday and Thursday 17:00–19:30`);
   if (schemas.some((schema) => schema['@id'] === locations.goshenKiryatMotzkin.schemaId && schema['@type'] === 'Place')) fail(`${file}: obsolete Goshen Place entity remains`);
-  if (services.length !== 3 || services.some((service) => service.provider?.['@id'] !== businessData.schemaId || service.url !== pageUrl)) fail(`${file}: Goshen services are not linked to the business and place`);
+  const locationId = locations.goshenKiryatMotzkin.schemaId;
+  const classIds = locations.goshenKiryatMotzkin.dayGroups.flatMap((group) => group.sessions.map((session) => session.id));
+  if (services.length !== classIds.length || classIds.some((id) => {
+    const classUrl = `${pageUrl}#${id}`;
+    const service = services.find((item) => item['@id'] === classUrl);
+    return service?.provider?.['@id'] !== locationId || service.url !== classUrl ||
+      !mainMarkup.includes(`id="${id}"`) || !Array.isArray(service.availableChannel) ||
+      !service.availableChannel.some((channel) => channel['@type'] === 'ServiceChannel' && channel.serviceLocation?.['@id'] === locationId);
+  })) fail(`${file}: Goshen services must point to their class and identify the Goshen provider and location`);
   const mma = services.filter((service) => service.serviceType === 'MMA');
   const bjj = services.filter((service) => /BJJ|Brazilian Jiu-Jitsu|ג׳יו־ג׳יטסו/i.test(service.serviceType || ''));
-  if (mma.length !== 1 || !mma[0].audience?.audienceType?.includes('8–14') || bjj.length !== 2 || !bjj.some((service) => service.audience?.audienceType?.includes('8–14'))) fail(`${file}: Goshen Service schema must match the new MMA and BJJ groups`);
+  const isYouthClass = (service) => service.audience?.['@type'] === 'PeopleAudience' &&
+    service.audience.suggestedMinAge === 8 && service.audience.suggestedMaxAge === 14;
+  if (mma.length !== 1 || !isYouthClass(mma[0]) || bjj.length !== 2 || bjj.filter(isYouthClass).length !== 1) fail(`${file}: Goshen Service schema must match the MMA and BJJ groups for ages 8–14 and the adult BJJ group`);
   if (JSON.stringify(visibleFaqPairs(html)) !== JSON.stringify(schemaFaqPairs)) fail(`${file}: visible FAQ and FAQ schema do not match exactly`);
   if (!mainMarkup.includes('data-trial-cta')) fail(`${file}: trial CTA is not instrumented`);
 }
