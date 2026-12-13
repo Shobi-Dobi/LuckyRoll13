@@ -194,7 +194,7 @@ function sourceTextFiles(directory) {
 function visibleFaqPairs(pageHtml) {
   const html = pageHtml.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] || '';
   const detailPairs = [...html.matchAll(/<details\b[^>]*>[\s\S]*?<summary>([\s\S]*?)<\/summary>[\s\S]*?<p>([\s\S]*?)<\/p>[\s\S]*?<\/details>/gi)]
-    .map((match) => [plainText(match[1]), plainText(match[2])]);
+    .map((match) => [plainText(match[1]), plainText(match[2].replace(/<\/?bdi\b[^>]*>/gi, ''))]);
 
   if (detailPairs.length) return detailPairs;
 

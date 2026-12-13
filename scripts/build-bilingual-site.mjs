@@ -306,7 +306,7 @@ function addLanguageSeo(html, route, language) {
   html = html.replace(/\/assets\/events\.js(?:\?v=[^"']*)?/g, `/assets/events.js?v=${eventAssetVersion}`);
   html = html.replace(/\/assets\/tracking\.js(?:\?v=[^"']*)?/g, `/assets/tracking.js?v=${trackingAssetVersion}`);
   html = html.replace(
-    /<a\b(?![^>]*\bdata-trial-cta\b)([^>]*)>(\s*[^<]*(?:אימון ניסיון|trial class)[^<]*\s*)<\/a>/gi,
+    /<a\b(?![^>]*\b(?:data-trial-cta|data-location-choice)\b)([^>]*)>(\s*[^<]*(?:אימון ניסיון|trial class)[^<]*\s*)<\/a>/gi,
     '<a data-trial-cta$1>$2</a>'
   );
   html = html.replace(
@@ -373,8 +373,12 @@ function translateEnglish(html, route) {
   html = html.replace(/"item"\s*:\s*"https:\/\/luckyroll13\.com\/"/g, '"item":"https://luckyroll13.com/en/"');
   html = html.replace(/"inLanguage"\s*:\s*"he-IL"/g, '"inLanguage":"en-US"');
 
-  const whatsappMessage = encodeURIComponent(pageTranslations.whatsapp[route.key] || 'Hi Lucky Roll13, I would like more information.').replace(/'/g, '%27');
-  html = html.replace(/href="https:\/\/wa\.me\/972546420206\?text=[^"]*"/g, `href="https://wa.me/972546420206?text=${whatsappMessage}"`);
+  html = html.replace(/(<a\b[^>]*\bhref="https:\/\/wa\.me\/972546420206\?text=)[^"]*("[^>]*>)/g, (_, before, after) => {
+    const trialKey = (before + after).match(/\bdata-trial-cta="([^"]*)"/)?.[1];
+    const message = pageTranslations.whatsapp[trialKey] || pageTranslations.whatsapp[route.key] || 'Hi Lucky Roll13, I would like more information.';
+    const encodedMessage = encodeURIComponent(message).replace(/'/g, '%27');
+    return `${before}${encodedMessage}${after}`;
+  });
 
   html = html.replace(
     /(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,

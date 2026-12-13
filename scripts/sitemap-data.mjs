@@ -15,7 +15,7 @@ export const sitemapLastModifiedByRoute = Object.freeze({
   collaborations: '2026-11-21',
   events: '2026-11-17',
   'javier-zaruski-seminar': '2026-11-17',
-  'kiryat-motzkin': '2026-11-17',
+  'kiryat-motzkin': '2026-12-13',
   goshen: '2026-12-13',
   schedule: '2026-11-30',
   contact: '2026-11-30',
