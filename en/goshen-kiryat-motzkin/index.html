@@ -135,12 +135,22 @@
       "provider": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
+      "availableChannel": [
+        {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
+          }
+        }
+      ],
       "areaServed": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
       "audience": {
-        "@type": "Audience",
-        "audienceType": "Children ages 8–14"
+        "@type": "PeopleAudience",
+        "audienceType": "Children ages 8–14",
+        "suggestedMinAge": 8,
+        "suggestedMaxAge": 14
       },
       "description": "Build confidence and learn self-defense fundamentals through movement games, balance and partner practice. Children learn at a gradual pace, set boundaries and look out for each other."
     },
@@ -153,12 +163,22 @@
       "provider": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
+      "availableChannel": [
+        {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
+          }
+        }
+      ],
       "areaServed": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
       "audience": {
-        "@type": "Audience",
-        "audienceType": "Children ages 8–14"
+        "@type": "PeopleAudience",
+        "audienceType": "Children ages 8–14",
+        "suggestedMinAge": 8,
+        "suggestedMaxAge": 14
       },
       "description": "How do you get out of a hold without relying on strength? Children learn to change position and make space. There are no punches or kicks in BJJ."
     },
@@ -171,6 +191,14 @@
       "provider": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
+      "availableChannel": [
+        {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
+          }
+        }
+      ],
       "areaServed": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
@@ -293,6 +321,7 @@
     .goshen-choices p {margin:8px 0 18px}
     .goshen-choices .learn {margin-top:auto;text-underline-offset:4px;padding-bottom:16px}
     .goshen-choices .btn {align-self:stretch;font-size:16px;padding:12px 10px;text-align:center}
+    .goshen-choices .btn + .btn {margin-top:8px}
     .goshen-choices ~ .section {padding-block:36px}
     .goshen-choices ~ .section h2 {margin-top:0}
     .goshen-files {display:flex;gap:18px 26px;flex-wrap:wrap;margin-top:20px;text-underline-offset:4px}
@@ -367,7 +396,7 @@
           <p class="lead">Children aged 8–14 can try MMA or Brazilian Jiu-Jitsu. Adults train in a separate BJJ group. First time on the mat? Beginners are welcome.</p>
           <a href="/en/about/">Meet your coach, Shabi Shilon</a>
           <div class="actions">
-            <a class="btn" href="#groups">Choose a trial class</a>
+            <a class="btn" data-location-choice href="#groups">Choose a trial class</a>
             <a class="btn alt" href="#directions">Get directions</a>
           </div>
         </div>
@@ -386,6 +415,7 @@
           <p>Build confidence and learn self-defense fundamentals through movement games, balance and partner practice. Children learn at a gradual pace, set boundaries and look out for each other.</p>
           <a class="learn" href="/en/mma/">About MMA</a>
           <a class="btn" data-trial-cta href="https://wa.me/972546420206?text=Hi%20Shabi%2C%20I%20would%20like%20to%20try%20Kids%E2%80%99%20MMA%2C%20ages%208%E2%80%9314%20at%20Goshen%20at%2017%3A00.%20Which%20day%20is%20available%20and%20what%20is%20the%20trial%20fee%3F">Try kids’ MMA</a>
+          <a class="btn alt" href="tel:+972546420206">Call Shabi · <bdi dir="ltr">054-642-0206</bdi></a>
         </article>
         <article class="location-service" id="kids-bjj">
           <h3>Kids’ BJJ, ages 8–14</h3>

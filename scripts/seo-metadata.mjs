@@ -208,7 +208,7 @@ export const pageMetadataOverrides = {
     },
     en: {
       title: 'Martial Arts in Neve Ganim, Kiryat Motzkin | Lucky Roll13',
-      description: "Visit Lucky Roll13 at 26 Menachem Begin St., Neve Ganim, Kiryat Motzkin for Boxing, BJJ, kids' MMA, Women's Boxing and personal training."
+      description: 'MMA for ages 8–14 on Tuesdays and Fridays at Begin Hall, 26 Menachem Begin St., Kiryat Motzkin. The branch also offers boxing and Brazilian Jiu-Jitsu.'
     }
   },
   goshen: {

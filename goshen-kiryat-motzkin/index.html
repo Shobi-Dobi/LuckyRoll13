@@ -135,12 +135,22 @@
       "provider": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
+      "availableChannel": [
+        {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
+          }
+        }
+      ],
       "areaServed": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
       "audience": {
-        "@type": "Audience",
-        "audienceType": "ילדים בגילאי 8–14"
+        "@type": "PeopleAudience",
+        "audienceType": "ילדים בגילאי 8–14",
+        "suggestedMinAge": 8,
+        "suggestedMaxAge": 14
       },
       "description": "בונים ביטחון עצמי ולומדים יסודות של הגנה עצמית דרך משחקי תנועה, שיווי משקל ותרגול בזוגות. מתחילים בהדרגה ולומדים להציב גבולות ולשמור זה על זה."
     },
@@ -153,12 +163,22 @@
       "provider": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
+      "availableChannel": [
+        {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
+          }
+        }
+      ],
       "areaServed": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
       "audience": {
-        "@type": "Audience",
-        "audienceType": "ילדים בגילאי 8–14"
+        "@type": "PeopleAudience",
+        "audienceType": "ילדים בגילאי 8–14",
+        "suggestedMinAge": 8,
+        "suggestedMaxAge": 14
       },
       "description": "איך יוצאים מאחיזה בלי להסתמך על כוח? הילדים לומדים להתמקם, ליצור מרווח ולנסות שוב. האימון מתקיים ללא אגרופים ובעיטות."
     },
@@ -171,6 +191,14 @@
       "provider": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
+      "availableChannel": [
+        {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
+          }
+        }
+      ],
       "areaServed": {
         "@id": "https://luckyroll13.com/#goshen-kiryat-motzkin"
       },
@@ -293,6 +321,7 @@
     .goshen-choices p {margin:8px 0 18px}
     .goshen-choices .learn {margin-top:auto;text-underline-offset:4px;padding-bottom:16px}
     .goshen-choices .btn {align-self:stretch;font-size:16px;padding:12px 10px;text-align:center}
+    .goshen-choices .btn + .btn {margin-top:8px}
     .goshen-choices ~ .section {padding-block:36px}
     .goshen-choices ~ .section h2 {margin-top:0}
     .goshen-files {display:flex;gap:18px 26px;flex-wrap:wrap;margin-top:20px;text-underline-offset:4px}
@@ -367,7 +396,7 @@
           <p class="lead">ילדות וילדים בגילי <bdi dir="ltr">8–14</bdi> יכולים להתנסות ב־MMA או בג׳יו־ג׳יטסו ברזילאי. לבוגרים יש קבוצת ג׳יו־ג׳יטסו נפרדת. גם מי שעולה על המזרן בפעם הראשונה מוזמן להצטרף.</p>
           <a href="/about/">הכירו את המאמן שבי שילון</a>
           <div class="actions">
-            <a class="btn" href="#groups">בחירת קבוצה ואימון ניסיון</a>
+            <a class="btn" data-location-choice href="#groups">בחירת קבוצה ואימון ניסיון</a>
             <a class="btn alt" href="#directions">ניווט למתנ״ס</a>
           </div>
         </div>
@@ -386,6 +415,7 @@
           <p>בונים ביטחון עצמי ולומדים יסודות של הגנה עצמית דרך משחקי תנועה, שיווי משקל ותרגול בזוגות. מתחילים בהדרגה ולומדים להציב גבולות ולשמור זה על זה.</p>
           <a class="learn" href="/mma/">על אימוני MMA</a>
           <a class="btn" data-trial-cta href="https://wa.me/972546420206?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%91%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%90%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%20%D7%91%D7%9E%D7%AA%D7%A0%D7%B4%D7%A1%20%D7%92%D7%95%D7%A9%D7%9F%20%D7%91%D7%A7%D7%91%D7%95%D7%A6%D7%AA%20MMA%20%D7%9C%D7%99%D7%9C%D7%93%D7%99%D7%9D%20%D7%91%D7%A9%D7%A2%D7%94%2017%3A00.%20%D7%9E%D7%AA%D7%99%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%9C%D7%94%D7%92%D7%99%D7%A2%20%D7%95%D7%9E%D7%94%20%D7%A2%D7%9C%D7%95%D7%AA%20%D7%94%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%3F">לתיאום ניסיון ב־MMA</a>
+          <a class="btn alt" href="tel:+972546420206">התקשרו לשבי · <bdi dir="ltr">054-642-0206</bdi></a>
         </article>
         <article class="location-service" id="kids-bjj">
           <h3>ג׳יו־ג׳יטסו לילדים בגילי <bdi dir="ltr">8–14</bdi></h3>

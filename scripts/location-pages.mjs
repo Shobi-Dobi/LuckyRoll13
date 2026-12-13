@@ -440,16 +440,22 @@ function goshenServiceSchemas(language) {
   return location.dayGroups.flatMap((group) => group.sessions.map((session) => {
     const training = localized(session.training, language);
     const audience = localized(session.audience, language);
+    const ageRange = audience.match(/(\d+)–(\d+)/);
     return {
       '@type': 'Service',
       '@id': `${pageUrl}#${session.id}`,
       name: english ? `${training} – ${audience} at Matnas Goshen` : `${training} – ${audience} במתנ״ס גושן`,
       serviceType: training,
       url: `${pageUrl}#${session.id}`,
-      description: pageCopy.goshen[language].services.find((service) => service.id === session.id).text,
       provider: { '@id': location.schemaId },
+      availableChannel: [
+        { '@type': 'ServiceChannel', serviceLocation: { '@id': location.schemaId } }
+      ],
       areaServed: { '@id': location.schemaId },
-      audience: { '@type': 'Audience', audienceType: audience }
+      audience: ageRange
+        ? { '@type': 'PeopleAudience', audienceType: audience, suggestedMinAge: Number(ageRange[1]), suggestedMaxAge: Number(ageRange[2]) }
+        : { '@type': 'Audience', audienceType: audience },
+      description: pageCopy.goshen[language].services.find((service) => service.id === session.id).text
     };
   }));
 }
@@ -468,6 +474,7 @@ const goshenStyles = `\n  <style>
     .goshen-choices p {margin:8px 0 18px}
     .goshen-choices .learn {margin-top:auto;text-underline-offset:4px;padding-bottom:16px}
     .goshen-choices .btn {align-self:stretch;font-size:16px;padding:12px 10px;text-align:center}
+    .goshen-choices .btn + .btn {margin-top:8px}
     .goshen-choices ~ .section {padding-block:36px}
     .goshen-choices ~ .section h2 {margin-top:0}
     .goshen-files {display:flex;gap:18px 26px;flex-wrap:wrap;margin-top:20px;text-underline-offset:4px}
@@ -544,6 +551,8 @@ function renderGoshenPage(language) {
   const location = locations.goshenKiryatMotzkin;
   const base = language === 'en' ? '/en/' : '/';
   const schedulePath = `${base}schedule/#schedule-goshenKiryatMotzkin`;
+  const callLabel = language === 'en' ? 'Call Shabi' : 'התקשרו לשבי';
+  const callLink = `<a class="btn alt" href="tel:${business.schemaPhone}">${callLabel} · <bdi dir="ltr">${business.displayPhone}</bdi></a>`;
   const services = location.dayGroups.flatMap((group) => group.sessions.map(({ id, time }) => {
     const service = copy.services.find((item) => item.id === id);
     const message = service.whatsapp.replace('{start}', time.split('–')[0]);
@@ -552,7 +561,8 @@ function renderGoshenPage(language) {
           <bdi dir="ltr" class="time">${time}</bdi>
           <p>${service.text}</p>
           <a class="learn" href="${service.href}">${service.linkLabel}</a>
-          <a class="btn" data-trial-cta href="${whatsappUrl(message)}">${service.cta}</a>
+          <a class="btn" data-trial-cta href="${whatsappUrl(message)}">${service.cta}</a>${id === 'kids-mma' ? `
+          ${callLink}` : ''}
         </article>`;
   })).join('\n        ');
   const faqs = copy.faq.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join('');
@@ -567,7 +577,7 @@ function renderGoshenPage(language) {
           <p class="lead">${copy.intro}</p>
           <a href="${base}about/">${copy.aboutLabel}</a>
           <div class="actions">
-            <a class="btn" href="#groups">${copy.groupLabel}</a>
+            <a class="btn" data-location-choice href="#groups">${copy.groupLabel}</a>
             <a class="btn alt" href="#directions">${copy.navLabel}</a>
           </div>
         </div>
