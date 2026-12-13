@@ -235,7 +235,7 @@ if (!locations.kiryatMotzkin.containedInPlace?.name?.he?.includes('נווה גנ
 if (businessData.logo !== 'https://luckyroll13.com/assets/images/luckyroll13-header-logo-1200.webp') fail('central data: current rectangular logo URL is inconsistent');
 if (locations.goshenKiryatMotzkin.address.he !== expectedGoshenAddress.he || locations.goshenKiryatMotzkin.address.en !== expectedGoshenAddress.en) fail('central data: Goshen address does not match the approved source of truth');
 if (locations.goshenKiryatMotzkin.schemaType !== 'SportsActivityLocation') fail('central data: Goshen must be represented as a SportsActivityLocation');
-if (scheduleLastUpdated.iso !== '2026-11-30') fail('central data: lastUpdated must reflect the November 30 timetable');
+if (scheduleLastUpdated.iso !== '2026-12-13') fail('central data: lastUpdated must reflect the December 13 timetable');
 for (const [day, sessions, time] of [['Tuesday', tuesdaySessions, '14:30–15:30'], ['Friday', fridaySessions, '12:00–13:00']]) {
   const mma = sessions.filter((session) => session.service === 'mma');
   if (mma.length !== 1 || mma[0].time !== time || mma[0].audience.he !== 'גילאי 8–14') fail(`central data: ${day} MMA at Begin Hall must be ${time} for ages 8–14`);
@@ -252,7 +252,12 @@ for (const [day, sessions] of [['sunday', sundaySessions], ['wednesday', wednesd
     if (!sessions.some((session) => session.time === time && session.service === service && session.audience.he === audience)) fail(`central data: ${day} ${service} ${time} for ${audience} is missing`);
   }
 }
-if (!fridaySessions.some((session) => session.time === '09:00–10:00' && session.training.he === 'אגרוף לנשים' && session.training.en === "Women's Boxing" && session.audience.he === 'לנשים בלבד')) fail('central data: Friday women-only boxing 09:00–10:00 is missing');
+if (fridaySessions.some((session) => session.service === 'women-boxing')) fail('central data: the inactive Friday women-only boxing class is still listed');
+if (!fridaySessions.some((session) => session.time === '08:00–12:00' && session.service === 'adults' &&
+  session.training.he === 'אימונים אישיים בסטודיו בנווה גנים' && session.training.en === 'Personal training in the studio in Neve Ganim' &&
+  session.audience.he === 'בתיאום מראש' && session.audience.en === 'By appointment')) {
+  fail('central data: Friday personal training must be listed from 08:00 to 12:00 in the Neve Ganim studio by appointment');
+}
 if (!fridaySessions.some((session) => session.time === '10:00–12:00' && session.training.he === 'מזרן פתוח' && session.training.en === 'Open mat' && session.audience.he === 'פתוח לכולם' && session.audience.en === 'Open to everyone' && session.service === 'bjj')) fail('central data: Friday 10:00–12:00 open mat must be open to everyone at Neve Ganim');
 
 const titles = new Map();
@@ -802,20 +807,34 @@ if (countOccurrences(bjjMainText, approvedBjjSpellingParagraph) !== 0) fail('bjj
 for (const file of ['women-boxing/index.html', 'en/women-boxing/index.html']) {
   const html = readFileSync(resolve(root, file), 'utf8');
   const timeRanges = [...html.matchAll(/\b\d{2}:\d{2}–\d{2}:\d{2}\b/g)].map((match) => match[0]);
-  if (!timeRanges.includes('09:00–10:00') || timeRanges.some((time) => time !== '09:00–10:00')) fail(`${file}: women-only Boxing must show only the approved Friday 09:00–10:00 time`);
+  if (!timeRanges.includes('08:00–12:00') || timeRanges.some((time) => time !== '08:00–12:00')) fail(`${file}: personal Boxing must show the Friday 08:00–12:00 availability`);
   const socialImage = 'https://luckyroll13.com/assets/images/women-boxing-social-20261021.jpg';
   if (meta(html, 'property', 'og:image') !== socialImage || meta(html, 'name', 'twitter:image') !== socialImage) fail(`${file}: optimized women-boxing social image is missing`);
   if (meta(html, 'property', 'og:image:type') !== 'image/jpeg' || meta(html, 'property', 'og:image:width') !== '1200' || meta(html, 'property', 'og:image:height') !== '630') fail(`${file}: women-boxing social image dimensions or type are missing`);
-  const service = flattenSchemas(jsonLd(html, file)).find((schema) => schema['@type'] === 'Service');
+  const schemas = flattenSchemas(jsonLd(html, file));
+  const services = schemas.filter((schema) => schema['@type'] === 'Service');
+  const [service] = services;
   if (
+    services.length !== 1 ||
+    !service?.url?.endsWith('#personal-boxing-women') ||
     service?.hoursAvailable?.['@type'] !== 'OpeningHoursSpecification' ||
     service.hoursAvailable.dayOfWeek !== 'https://schema.org/Friday' ||
-    service.hoursAvailable.opens !== '09:00' ||
-    service.hoursAvailable.closes !== '10:00'
+    service.hoursAvailable.opens !== '08:00' ||
+    service.hoursAvailable.closes !== '12:00'
   ) {
-    fail(`${file}: women-only Boxing Service schema must publish Friday 09:00–10:00 availability`);
+    fail(`${file}: personal Boxing Service schema must publish Friday 08:00–12:00 availability`);
   }
-  const personalTrainingLink = file.startsWith('en/') ? '/en/adults/' : '/adults/';
+  const english = file.startsWith('en/');
+  const personalTrainingLink = english ? '/en/adults/' : '/adults/';
+  const appointment = english ? 'by appointment' : 'בתיאום מראש';
+  const studio = english ? 'Neve Ganim studio' : 'סטודיו בנווה גנים';
+  const personal = html.match(/<section\b[^>]*id="personal-boxing-women"[^>]*>[\s\S]*?<\/section>/i)?.[0] || '';
+  if (!personal.includes(appointment) || !personal.includes(studio) || !personal.includes('tel:+972546420206') || !personal.includes('data-whatsapp-template="women-personal-boxing"')) {
+    fail(`${file}: personal Boxing studio, booking instructions or contact actions are missing`);
+  }
+  const faq = schemas.find((schema) => schema['@type'] === 'FAQPage');
+  const faqPairs = faq?.mainEntity?.map((entry) => [entry.name, entry.acceptedAnswer?.text]) || [];
+  if (JSON.stringify(visibleFaqPairs(html)) !== JSON.stringify(faqPairs)) fail(`${file}: visible personal Boxing FAQ and structured data differ`);
   if (!html.includes('women-boxing-personal-training-1200.jpg') || !html.includes(`href="${personalTrainingLink}"`)) {
     fail(`${file}: women personal-training feature image or link is missing`);
   }
@@ -859,8 +878,8 @@ for (const file of ['index.html', 'contact/index.html', 'schedule/index.html', '
 }
 
 for (const { file, links } of [
-  { file: 'schedule/index.html', links: ['/bjj/', '/boxing/', '/women-boxing/', '/mma/'] },
-  { file: 'en/schedule/index.html', links: ['/en/bjj/', '/en/boxing/', '/en/women-boxing/', '/en/mma/'] },
+  { file: 'schedule/index.html', links: ['/bjj/', '/boxing/', '/adults/', '/mma/'] },
+  { file: 'en/schedule/index.html', links: ['/en/bjj/', '/en/boxing/', '/en/adults/', '/en/mma/'] },
   { file: 'goshen-kiryat-motzkin/index.html', links: ['/bjj/'] },
   { file: 'en/goshen-kiryat-motzkin/index.html', links: ['/en/bjj/'] }
 ]) {
@@ -873,9 +892,17 @@ for (const { file, links } of [
 
 for (const file of ['schedule/index.html', 'en/schedule/index.html']) {
   const html = readFileSync(resolve(root, file), 'utf8');
-  const womenPath = file.startsWith('en/') ? '/en/women-boxing/' : '/women-boxing/';
-  if (!new RegExp(`09:00–10:00[\\s\\S]*?href=["']${womenPath.replaceAll('/', '\\/')}["']`, 'i').test(html)) {
-    fail(`${file}: Friday women-only class is not linked to the women-boxing page`);
+  const english = file.startsWith('en/');
+  const personalPath = english ? '/en/adults/' : '/adults/';
+  const appointmentLabel = english ? 'By appointment' : 'בתיאום מראש';
+  const fridayLabel = english ? 'Friday' : 'שישי';
+  const rows = [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((match) => match[1]);
+  const personalRow = rows.find((row) => row.includes(`<th scope="row">${fridayLabel}</th>`) && row.includes('08:00–12:00'));
+  if (!personalRow?.includes(`href="${personalPath}"`) || !personalRow.includes(appointmentLabel)) {
+    fail(`${file}: Friday studio hours must link to personal training and say it is by appointment`);
+  }
+  if (rows.some((row) => row.includes(`<th scope="row">${fridayLabel}</th>`) && /09:00–10:00|\/women-boxing\//.test(row))) {
+    fail(`${file}: inactive Friday women-only class remains in a schedule row`);
   }
 }
 
@@ -909,7 +936,7 @@ for (const { file, canonicalUrl, language, serviceLinks } of guidePages) {
 
   if (!webpage || webpage.url !== canonicalUrl || webpage.inLanguage !== language) fail(`${file}: missing localized WebPage schema`);
   if (!article || article.inLanguage !== language || article.mainEntityOfPage?.['@id'] !== `${canonicalUrl}#webpage`) fail(`${file}: missing linked Article schema`);
-  if (article?.datePublished !== '2026-10-18' || article?.dateModified !== '2026-10-18') fail(`${file}: Article dates are not current`);
+  if (article?.datePublished !== '2026-10-18' || article?.dateModified !== sitemapLastModifiedByRoute.guide) fail(`${file}: Article dates are not current`);
   if (article?.author?.['@id'] !== 'https://luckyroll13.com/#business' || article?.publisher?.['@id'] !== 'https://luckyroll13.com/#business') fail(`${file}: Article does not reference the business as author and publisher`);
   if (!breadcrumbs || breadcrumbs.itemListElement?.length !== 2) fail(`${file}: missing two-level BreadcrumbList schema`);
   if (schemas.some((schema) => schema['@type'] === 'FAQPage')) fail(`${file}: deprecated FAQPage schema must not be used`);
