@@ -406,6 +406,20 @@ export const pageTranslations = {
   },
 
   'women-boxing': {
+    "אימון אגרוף אישי": "One-to-one Boxing",
+    "קבוצת אגרוף לנשים שרוצות ללמוד טכניקה, להיכנס לכושר ולהתקדם במסגרת מקצועית ותומכת. אין צורך בניסיון קודם. אפשר גם לקבוע אימון אגרוף אישי.": "A Women's Boxing group for learning technique, improving fitness, and progressing in a supportive setting. No experience needed. You can also book a one-to-one Boxing session.",
+    "אימוני אגרוף אישיים לנשים": "One-to-one Boxing for women",
+    "אגרוף אישי לנשים": "Personal Boxing for women",
+    "באימון אחד על אחד עם שבי שילון תוכלי ללמוד את יסודות האגרוף, לשפר את הטכניקה והתנועה ולחזק את הביטחון העצמי שלך.": "Train one-to-one with Shabi Shilon to learn Boxing fundamentals, improve your technique and movement, and build your confidence.",
+    "האימון מותאם לרמה ולמטרה שלך. אפשר להתחיל בלי ניסיון קודם, לעבוד על יכולת מסוימת או פשוט להתאמן בקצב שנוח לך. האימונים האישיים מתקיימים בתיאום מראש.": "Each session is tailored to your level and goals. You can start with no previous experience, work on a specific skill, or simply train at a pace that suits you. Sessions are by appointment.",
+    "אפשר לקבוע אימון אגרוף אישי?": "Can I book a one-to-one Boxing session?",
+    "כן. אפשר לתאם אימון אחד על אחד עם שבי שילון, לחיזוק הביטחון העצמי ולפיתוח היכולת האישית בקצב שלך.": "Yes. You can book one-to-one Boxing with Shabi Shilon to build confidence and develop your skills at your own pace.",
+    "אפשר לתאם אימון אחד על אחד עם שבי שילון, לחיזוק הביטחון העצמי ולפיתוח היכולת האישית בקצב שלך.": "Book one-to-one Boxing with Shabi Shilon to build confidence and develop your skills at your own pace.",
+    "איפה ומתי מתקיימת קבוצת האגרוף לנשים?": "Where and when does the Women's Boxing group meet?",
+    "קבוצת האגרוף מתאמנת ב־Lucky Roll13, מנחם בגין 26, קריית מוצקין, בימי שישי 09:00–10:00.": "The group trains at Lucky Roll13, 26 Menachem Begin St., Kiryat Motzkin, on Fridays, 09:00–10:00.",
+    "תאמי אימון אישי ב־WhatsApp": "Book a one-to-one session on WhatsApp",
+    "התקשרי לשבי": "Call Shabi",
+    "מידע נוסף על אימונים אישיים": "More about personal training",
     'שאלות נפוצות': 'Frequently asked questions',
     'אגרוף לנשים בקריית מוצקין והקריות | Lucky Roll13': "Women's Boxing in Kiryat Motzkin and Krayot | Lucky Roll13",
     'אגרוף לנשים בקריות | Lucky Roll13': "Women's Boxing in Krayot | Lucky Roll13",
@@ -732,6 +746,7 @@ export const pageTranslations = {
   },
 
   adults: {
+    "לנשים שמעדיפות אימון אחד על אחד, אפשר לתאם <a href=\"/women-boxing/#personal-boxing-women\">אימון אגרוף אישי לנשים</a> לחיזוק הביטחון העצמי ולפיתוח היכולת האישית.": "For women who prefer one-to-one coaching, <a href=\"/women-boxing/#personal-boxing-women\">personal Boxing sessions for women</a> can help you build confidence and develop your skills.",
     'אימונים אישיים באגרוף ו־BJJ בקריית מוצקין והקריות | Lucky Roll13': 'Personal Boxing &amp; BJJ in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימונים אישיים באגרוף וג׳יו־ג׳יטסו בקריית מוצקין והקריות, בהתאמה לרמה ולקצב האישי עם דגש על טכניקה, כושר והתקדמות.': 'Personal Boxing and BJJ training in Kiryat Motzkin and Krayot, tailored to your level and pace, with a focus on technique, fitness, and progress.',
     'אימונים אישיים באגרוף וג׳יו־ג׳יטסו בקריית מוצקין והקריות': 'Personal Boxing and BJJ Training in Kiryat Motzkin and Krayot',
@@ -1166,6 +1181,7 @@ export const pageTranslations = {
     home: 'Hi Lucky Roll13, I saw the website and would like more information about a trial class.',
     boxing: 'Hi Lucky Roll13, I saw the Boxing page and would like to book a trial class.',
     'women-boxing': "Hi Lucky Roll13, I would like information about the Women's Boxing group.",
+    'women-personal-boxing': "Hi Shabi, I would like information about one-to-one Boxing for women and to arrange a session.",
     bjj: 'Hi Lucky Roll13, I would like more information about BJJ training.',
     kids: 'Hi Lucky Roll13, I would like information about martial arts classes for my child.',
     mma: 'Hi Lucky Roll13, I would like information about the MMA group for Kids and Youth.',

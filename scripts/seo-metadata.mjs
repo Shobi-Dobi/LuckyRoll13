@@ -185,12 +185,12 @@ export const pageMetadataOverrides = {
   },
   'women-boxing': {
     he: {
-      title: 'אגרוף נשים בקריית מוצקין והקריות | Lucky Roll13',
-      description: 'קבוצת אגרוף נשים בקריית מוצקין, סניף נווה גנים, בימי שישי 09:00–10:00. אימון מקצועי ותומך שמתאים גם למתחילות ללא ניסיון.'
+      title: 'אגרוף לנשים בקריית מוצקין | אישי וקבוצתי | Lucky Roll13',
+      description: 'אגרוף לנשים בקריית מוצקין: אימונים אישיים לחיזוק הביטחון העצמי ופיתוח היכולת בקצב שלך, וקבוצה שבועית בימי שישי 09:00–10:00 בנווה גנים.'
     },
     en: {
-      title: "Women's Boxing in Kiryat Motzkin & Krayot | Lucky Roll13",
-      description: "Women's Boxing at the Neve Ganim location in Kiryat Motzkin, Fridays 09:00–10:00. Professional, supportive training suitable for complete beginners."
+      title: "Women's Boxing in Kiryat Motzkin | Personal & Group",
+      description: "Women's Boxing in Kiryat Motzkin: one-to-one sessions to build confidence and skills, plus a Friday group in Neve Ganim, 09:00–10:00."
     }
   },
   kids: {

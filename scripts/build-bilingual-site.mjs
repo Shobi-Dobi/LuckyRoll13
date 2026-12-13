@@ -374,8 +374,10 @@ function translateEnglish(html, route) {
   html = html.replace(/"inLanguage"\s*:\s*"he-IL"/g, '"inLanguage":"en-US"');
 
   html = html.replace(/(<a\b[^>]*\bhref="https:\/\/wa\.me\/972546420206\?text=)[^"]*("[^>]*>)/g, (_, before, after) => {
-    const trialKey = (before + after).match(/\bdata-trial-cta="([^"]*)"/)?.[1];
-    const message = pageTranslations.whatsapp[trialKey] || pageTranslations.whatsapp[route.key] || 'Hi Lucky Roll13, I would like more information.';
+    const linkMarkup = before + after;
+    const templateKey = linkMarkup.match(/\bdata-whatsapp-template="([^"]*)"/)?.[1]
+      || linkMarkup.match(/\bdata-trial-cta="([^"]*)"/)?.[1];
+    const message = pageTranslations.whatsapp[templateKey] || pageTranslations.whatsapp[route.key] || 'Hi Lucky Roll13, I would like more information.';
     const encodedMessage = encodeURIComponent(message).replace(/'/g, '%27');
     return `${before}${encodedMessage}${after}`;
   });
