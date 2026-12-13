@@ -661,6 +661,12 @@ export const pageTranslations = {
   },
 
   mma: {
+    'חוג MMA לילדים ולנוער בגילי 8–14 בקריית מוצקין. מתנ״ס גושן בימי שני וחמישי ואולם בגין בנווה גנים בימי שלישי ושישי. לתיאום אימון ניסיון.': 'Kids’ MMA for ages 8–14 in Kiryat Motzkin. Goshen on Mondays and Thursdays, Neve Ganim on Tuesdays and Fridays. Book a trial class.',
+    'חוג לגילי 8 עד 14 עם דגש על ביטחון עצמי, יסודות הגנה עצמית ותרגול בקצב שמתאים לילדים. אפשר להצטרף גם בלי ניסיון קודם.': 'MMA for ages 8 to 14, with an emphasis on confidence, self-defense fundamentals and practice at a pace that suits children. Beginners are welcome.',
+    'אימון ניסיון בגושן': 'Try a class at Goshen',
+    'שעות האימון בשני הסניפים': 'See both locations’ schedules',
+    'מתנ״ס גושן · שני וחמישי,': 'Goshen Community Center · Mondays and Thursdays,',
+    'שעות חוגי ה־MMA בקריית מוצקין': 'MMA class times in Kiryat Motzkin',
     'שאלות נפוצות': 'Frequently asked questions',
     'MMA לילדים בקריית מוצקין והקריות | Lucky Roll13': 'MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימוני MMA לילדים ונוער בגילאי 8–14 בקריית מוצקין, באולם בגין ובמתנ״ס גושן. בדקו את מערכת השעות ותאמו אימון ניסיון ב־Lucky Roll13.': 'MMA for ages 8–14 at Begin Hall and Goshen Community Center in Kiryat Motzkin. See the schedule and book a trial class at Lucky Roll13.',

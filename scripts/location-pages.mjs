@@ -53,7 +53,7 @@ const pageCopy = {
   goshen: {
     he: {
       title: "ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין | Lucky Roll13",
-      description: "חוגי ג׳יו־ג׳יטסו ו־MMA לילדים בגילי 8–14 וג׳יו־ג׳יטסו לבוגרים עם שבי שילון במתנ״ס גושן בקריית מוצקין. ימי שני וחמישי, קק״ל 23א׳. בחרו קבוצה ותאמו אימון ניסיון.",
+      description: "חוג MMA לילדים בגילי 8–14 במתנ״ס גושן בקריית מוצקין, שני וחמישי 17:00–17:45. במקום גם חוגי ג׳יו־ג׳יטסו לילדים ולבוגרים. לתיאום אימון ניסיון.",
       h1: "ג׳יו־ג׳יטסו ו־MMA במתנ״ס גושן, קריית מוצקין",
       eyebrow: "ימי שני וחמישי · קק״ל 23א׳",
       intro: "ילדות וילדים בגילי 8–14 יכולים להתנסות ב־MMA או בג׳יו־ג׳יטסו ברזילאי. לבוגרים יש קבוצת ג׳יו־ג׳יטסו נפרדת. גם מי שעולה על המזרן בפעם הראשונה מוזמן להצטרף.",
@@ -64,7 +64,7 @@ const pageCopy = {
         {
           id: "kids-mma",
           title: "MMA לילדים בגילי 8–14",
-          text: "מתרגלים תנועה, שיווי משקל ומעבר מעמידה לקרקע. לומדים לעבוד עם בן או בת זוג ולשלוט בקצב ובעוצמה.",
+          text: "בונים ביטחון עצמי ולומדים יסודות של הגנה עצמית דרך משחקי תנועה, שיווי משקל ותרגול בזוגות. מתחילים בהדרגה ולומדים להציב גבולות ולשמור זה על זה.",
           href: "/mma/",
           linkLabel: "על אימוני MMA",
           cta: "לתיאום ניסיון ב־MMA",
@@ -147,7 +147,7 @@ const pageCopy = {
     },
     en: {
       title: "BJJ & MMA at Matnas Goshen, Kiryat Motzkin | Lucky Roll13",
-      description: "Kids’ MMA and Brazilian Jiu-Jitsu for ages 8–14 and adult BJJ with Shabi Shilon at Goshen Community Center, Kiryat Motzkin. Choose a Monday or Thursday trial.",
+      description: "Kids’ MMA, ages 8–14, at Goshen Community Center in Kiryat Motzkin. Mondays and Thursdays, 17:00–17:45. Kids’ and adult BJJ also available. Book a trial.",
       h1: "Brazilian Jiu-Jitsu and MMA at Matnas Goshen, Kiryat Motzkin",
       eyebrow: "Mondays and Thursdays · 23A KKL St.",
       intro: "Children aged 8–14 can try MMA or Brazilian Jiu-Jitsu. Adults train in a separate BJJ group. First time on the mat? Beginners are welcome.",
@@ -158,7 +158,7 @@ const pageCopy = {
         {
           id: "kids-mma",
           title: "Kids’ MMA, ages 8–14",
-          text: "Practise footwork, balance and the transition from standing to the mat. Children learn to adjust their pace and intensity to their partner.",
+          text: "Build confidence and learn self-defense fundamentals through movement games, balance and partner practice. Children learn at a gradual pace, set boundaries and look out for each other.",
           href: "/en/mma/",
           linkLabel: "About MMA",
           cta: "Try kids’ MMA",
