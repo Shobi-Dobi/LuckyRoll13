@@ -204,7 +204,7 @@ export const pageMetadataOverrides = {
   },
   'kiryat-motzkin': {
     he: {
-      title: 'אומנויות לחימה בקריית מוצקין | Lucky Roll13'
+      title: 'אומנויות לחימה בנווה גנים, קריית מוצקין | Lucky Roll13'
     },
     en: {
       title: 'Martial Arts in Neve Ganim, Kiryat Motzkin | Lucky Roll13',

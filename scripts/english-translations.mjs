@@ -182,6 +182,8 @@ export const pageTranslations = {
     'אומנויות לחימה בקריית מוצקין והקריות': 'Martial Arts in Kiryat Motzkin and Krayot',
     'Lucky Roll13 – שני סניפים לאומנויות לחימה בקריית מוצקין: סניף נווה גנים במנחם בגין 26 וסניף מתנ״ס גושן בקק״ל 23א׳. אגרוף, ג׳יו־ג׳יטסו BJJ, MMA, קבוצות ילדים ואימונים אישיים.': "Lucky Roll13 offers Boxing, BJJ, kids' MMA and personal training at Neve Ganim and Matnas Goshen in Kiryat Motzkin, serving the Krayot.",
     'שני סניפים לאומנויות לחימה בקריית מוצקין: נווה גנים במנחם בגין 26 ומתנ״ס גושן בקק״ל 23א׳. אגרוף, ג׳יו־ג׳יטסו BJJ, MMA וקבוצות ילדים.': 'Two martial arts locations in Kiryat Motzkin: Neve Ganim at 26 Menachem Begin St. and Goshen Community Center at 23A KKL St. Boxing, Brazilian Jiu-Jitsu (BJJ), MMA, and kids groups.',
+    'אימוני אגרוף, ג׳יו־ג׳יטסו BJJ ו־MMA לאורך השבוע. קבוצות לילדים מגיל 5, לנוער ולבוגרים, ואימוני אגרוף אישיים לנשים.': 'Boxing, Brazilian Jiu-Jitsu (BJJ), and MMA throughout the week. Groups for children ages 5 and up, teens, and adults, plus one-to-one boxing for women.',
+    'התקשרו לשבי': 'Call Shabi',
     'לכל מסלולי האימון': 'Explore all training programs',
     'האימונים שלנו': 'Our training programs',
     'למצוא את אומנות הלחימה שמתאימה לכם': 'Find the martial art that suits you',
@@ -493,6 +495,8 @@ export const pageTranslations = {
   },
 
   bjj: {
+    'ג׳יו־ג׳יטסו לילדים בגושן': 'Kids’ BJJ at Goshen',
+    'ג׳יו־ג׳יטסו לבוגרים בגושן': 'Adult BJJ at Goshen',
     'ג׳יו־ג׳יטסו BJJ בקריית מוצקין והקריות | Lucky Roll13': 'BJJ in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימוני ג׳יו־ג׳יטסו ברזילאי BJJ בקריית מוצקין והקריות: Gi, No-Gi וגרפלינג למתחילים ולמתקדמים ב-Lucky Roll13.': 'Brazilian Jiu-Jitsu (BJJ) in Kiryat Motzkin and Krayot: Gi, No-Gi, and grappling for beginners and advanced students at Lucky Roll13.',
     'ג׳יו־ג׳יטסו BJJ בקריית מוצקין והקריות': 'Brazilian Jiu-Jitsu (BJJ) in Kiryat Motzkin and Krayot',
@@ -524,6 +528,7 @@ export const pageTranslations = {
     'אימוני BJJ בקריית מוצקין והקריות': 'BJJ training in Kiryat Motzkin and Krayot',
     'איפה מתקיימים האימונים?': 'Where do classes take place?',
     'אימוני ה־BJJ מתקיימים במועדון Lucky Roll13 ברחוב מנחם בגין 26, קריית מוצקין.': 'BJJ classes take place at Lucky Roll13, 26 Menachem Begin St., Kiryat Motzkin.',
+    'בסניף <a href="/goshen-kiryat-motzkin/">מתנ״ס גושן</a>, קק״ל 23א׳, קריית מוצקין, מתקיימים אימוני ג׳יו־ג׳יטסו לילדים ולבוגרים בימי שני וחמישי.': 'Brazilian Jiu-Jitsu classes for children and adults are held at <a href="/goshen-kiryat-motzkin/">Goshen Community Center</a>, 23A KKL St., Kiryat Motzkin, on Mondays and Thursdays.',
     'בסניף מתנ״ס גושן, קק״ל 23א׳, קריית מוצקין, מתקיימים אימוני ג׳יו־ג׳יטסו לילדים ולבוגרים בימי שני וחמישי.': 'Brazilian Jiu-Jitsu classes for children and adults are held at the Goshen Community Center location, 23A KKL St., Kiryat Motzkin, on Mondays and Thursdays.',
     'לפני ההגעה אפשר ליצור קשר כדי שנכוון אתכם לאימון המתאים לרמה ולניסיון שלכם.': 'Contact us before arriving and we will help you choose a class that fits your experience level.',
     'פרטי הסניף בקריית מוצקין': 'Kiryat Motzkin location details',
@@ -573,6 +578,19 @@ export const pageTranslations = {
   },
 
   kids: {
+    'ג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">5–7</bdi> בימי ראשון ורביעי <bdi dir="ltr">18:00–18:45</bdi>,': 'BJJ for ages 5–7 on Sundays and Wednesdays, 18:00–18:45,',
+    'ג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">8–14</bdi> בימים אלה <bdi dir="ltr">18:45–19:30</bdi>,': 'BJJ for ages 8–14 on the same days, 18:45–19:30,',
+    'ו־MMA לגילאי <bdi dir="ltr">8–14</bdi> ביום שלישי <bdi dir="ltr">14:30–15:30</bdi> וביום שישי <bdi dir="ltr">12:00–13:00</bdi>.': 'and MMA for ages 8–14 on Tuesdays 14:30–15:30 and Fridays 12:00–13:00.',
+    'MMA לגילאי <bdi dir="ltr">8–14</bdi> בימי שני וחמישי <bdi dir="ltr">17:00–17:45</bdi>,': 'MMA for ages 8–14 on Mondays and Thursdays, 17:00–17:45,',
+    'וג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">8–14</bdi> בימים אלה <bdi dir="ltr">17:45–18:30</bdi>.': 'and BJJ for ages 8–14 on the same days, 17:45–18:30.',
+    'בימי ראשון ורביעי <bdi dir="ltr">18:00–18:45</bdi>, ג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">8–14</bdi> בימים אלה <bdi dir="ltr">18:45–19:30</bdi>,': 'on Sundays and Wednesdays 18:00–18:45, BJJ for ages 8–14 meets on the same days 18:45–19:30,',
+    'ואימוני MMA לגילאי <bdi dir="ltr">8–14</bdi> ביום שלישי <bdi dir="ltr">14:30–15:30</bdi> וביום שישי <bdi dir="ltr">12:00–13:00</bdi>.': 'and MMA for ages 8–14 meets on Tuesdays 14:30–15:30 and Fridays 12:00–13:00.',
+    'אימוני MMA לגילאי <bdi dir="ltr">8–14</bdi> בשעה <bdi dir="ltr">17:00–17:45</bdi> וג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">8–14</bdi> בשעה <bdi dir="ltr">17:45–18:30</bdi>.': 'MMA for ages 8–14 from 17:00–17:45 and BJJ for ages 8–14 from 17:45–18:30.',
+    'אימוני MMA לגילאי <bdi dir="ltr">8–14</bdi> מתקיימים בשני הסניפים. ג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">5–7</bdi> ואגרוף לנערים מתקיימים באולם בגין.': 'MMA for ages 8–14 is available at both locations. BJJ for ages 5–7 and Youth Boxing take place at Begin Hall.',
+    ' מתקיימים אימוני ג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">5–7</bdi>': ' BJJ for ages 5–7 meets',
+    'אימוני MMA לגילי 8–14 בשני הסניפים בקריית מוצקין. ג׳יו־ג׳יטסו מגיל 5 באולם בגין ומגיל 8 במתנ״ס גושן.': 'MMA for ages 8–14 at both Kiryat Motzkin locations. Brazilian Jiu-Jitsu starts at age 5 at Begin Hall and age 8 at Goshen Community Center.',
+    'MMA לילדים במתנ״ס גושן': 'Kids’ MMA at Goshen',
+    'MMA לילדים בנווה גנים': 'Kids’ MMA in Neve Ganim',
     'אומנויות לחימה לילדים בקריית מוצקין והקריות | Lucky Roll13': 'Martial Arts for Kids in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימוני ג׳יו־ג׳יטסו ו־MMA לילדים בקריית מוצקין והקריות, בשני סניפים וקבוצות לפי גיל, עם דגש על ביטחון עצמי, משמעת, כושר וטכניקה.': "Kids' BJJ and MMA at two Kiryat Motzkin locations, Begin Hall in Neve Ganim and Matnas Goshen, with age-based groups serving the Krayot.",
     'אימוני ג׳יו־ג׳יטסו לילדים': 'BJJ classes for Kids',
@@ -1076,6 +1094,9 @@ export const pageTranslations = {
   },
 
   'kiryat-motzkin': {
+    'באולם בגין, מנחם בגין 26 בנווה גנים, יש ג׳יו־ג׳יטסו לילדים מגיל 5, לנוער ולבוגרים, ואגרוף לנוער ולבוגרים. קבוצת ה־MMA לגילי 8–14 מתאמנת בימי שלישי ושישי.': 'Begin Hall at 26 Menachem Begin St., Neve Ganim, offers Brazilian Jiu-Jitsu for children ages 5 and up, teens and adults, and boxing for teens and adults. The MMA group for ages 8–14 trains on Tuesdays and Fridays.',
+    'אומנויות לחימה בנווה גנים, קריית מוצקין | Lucky Roll13': 'Martial Arts in Neve Ganim, Kiryat Motzkin | Lucky Roll13',
+    'לקבוצת ה־MMA לילדים': 'Kids’ MMA group',
     "אימוני אגרוף אישיים לנשים בסטודיו בנווה גנים בימי שישי, <bdi dir=\"ltr\">08:00–12:00</bdi>, בתיאום מראש. האימונים מתאימים גם למתחילות.": "One-to-one Boxing for women at the Neve Ganim studio on Fridays, <bdi dir=\"ltr\">08:00–12:00</bdi>, by appointment. Beginners are welcome.",
     'לשעות האימון ←': 'View class times →',
     'סניף נווה גנים בקריית מוצקין | אגרוף, BJJ ו-MMA | Lucky Roll13': 'Martial Arts in Neve Ganim, Kiryat Motzkin | Lucky Roll13',
