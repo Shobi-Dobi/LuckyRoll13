@@ -276,7 +276,7 @@ function renderBreadcrumbs(pageKey, language) {
 const servicePaths = {
   bjj: { he: '/bjj/', en: '/en/bjj/' },
   boxing: { he: '/boxing/', en: '/en/boxing/' },
-  adults: { he: '/adults/', en: '/en/adults/' },
+  personalBoxing: { he: '/personal-boxing/', en: '/en/personal-boxing/' },
   mma: { he: '/mma/', en: '/en/mma/' }
 };
 
@@ -335,11 +335,6 @@ function servicePath(session, language) {
 function renderTrainingName(session, language) {
   const label = escapeHtml(localized(session.training, language));
   const path = servicePath(session, language);
-  if (session.service === 'adults' && path) {
-    const privatePath = language === 'en' ? '/en/personal-boxing/' : '/personal-boxing/';
-    const privateLabel = language === 'en' ? 'Private boxing with Shabi' : 'אגרוף אישי עם שבי';
-    return `<a href="${path}">${label}</a><br><a href="${privatePath}">${privateLabel}</a>`;
-  }
   return path ? `<a href="${path}">${label}</a>` : label;
 }
 
@@ -374,8 +369,12 @@ function scheduleItemList(language) {
             '@type': 'Thing',
             name: trainingName,
             ...(servicePath(session, language) ? { url: `${productionOrigin}${servicePath(session, language)}` } : {}),
-            description: `${localized(location.name, language)} — ${localized(location.address, language)}`,
-            location: { '@id': location.schemaId },
+            ...(session.service === 'personalBoxing' ? {
+              description: language === 'en' ? 'Neve Ganim studio in Kiryat Motzkin. Directions on booking.' : 'סטודיו בנווה גנים, קריית מוצקין. פרטי הגעה בתיאום מראש.'
+            } : {
+              description: `${localized(location.name, language)} — ${localized(location.address, language)}`,
+              location: { '@id': location.schemaId }
+            }),
             provider: { '@id': business.schemaId }
           }
         });

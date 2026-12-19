@@ -1,7 +1,7 @@
 export const scheduleLastUpdated = {
-  iso: '2026-12-13',
-  he: '13 בדצמבר 2026',
-  en: 'December 13, 2026'
+  iso: '2026-12-19',
+  he: '19 בדצמבר 2026',
+  en: 'December 19, 2026'
 };
 
 export const business = {
@@ -99,15 +99,21 @@ export const locations = {
         ]
       },
       {
+        days: ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday'],
+        label: { he: 'ראשון עד שישי', en: 'Sunday–Friday' },
+        sessions: [
+          {
+            time: '07:00–14:30',
+            service: 'personalBoxing',
+            training: { he: 'אגרוף אישי עם שבי בסטודיו בנווה גנים', en: 'Private boxing with Shabi at the Neve Ganim studio' },
+            audience: { he: 'בתיאום מראש, לפי זמינות', en: 'By appointment, subject to availability' }
+          }
+        ]
+      },
+      {
         days: ['friday'],
         label: { he: 'שישי', en: 'Friday' },
         sessions: [
-          {
-            time: '08:00–12:00',
-            service: 'adults',
-            training: { he: 'אימונים אישיים בסטודיו בנווה גנים', en: 'Personal training in the studio in Neve Ganim' },
-            audience: { he: 'בתיאום מראש', en: 'By appointment' }
-          },
           {
             time: '10:00–12:00',
             service: 'bjj',
