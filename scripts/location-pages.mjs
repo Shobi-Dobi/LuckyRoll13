@@ -335,6 +335,11 @@ function servicePath(session, language) {
 function renderTrainingName(session, language) {
   const label = escapeHtml(localized(session.training, language));
   const path = servicePath(session, language);
+  if (session.service === 'adults' && path) {
+    const privatePath = language === 'en' ? '/en/personal-boxing/' : '/personal-boxing/';
+    const privateLabel = language === 'en' ? 'Private boxing with Shabi' : 'אגרוף אישי עם שבי';
+    return `<a href="${path}">${label}</a><br><a href="${privatePath}">${privateLabel}</a>`;
+  }
   return path ? `<a href="${path}">${label}</a>` : label;
 }
 
