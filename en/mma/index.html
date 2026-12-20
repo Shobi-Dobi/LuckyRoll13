@@ -146,7 +146,7 @@
 
     .mma-event-gallery {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-top: 24px;
     }
@@ -160,8 +160,33 @@
       border-radius: 12px;
     }
 
+    .mma-coach .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(24px, 4vw, 62px);
+    }
+
+    .mma-coach img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .mma-coach p { font-size: 18px; color: #c6ccd2; }
+
     @media (max-width: 800px) {
-      .mma-points { grid-template-columns: 1fr; }
+      .mma-points, .mma-coach .wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .mma-event-gallery { grid-template-columns: 1fr 1fr; }
+      .mma-event-gallery img:last-child {
+        grid-column: span 2;
+        aspect-ratio: 4 / 3;
+        object-position: 50% 38%;
+      }
     }
   </style>
 
@@ -427,13 +452,14 @@
 
 
     <section class="section mma-coach" aria-labelledby="mma-coach-title">
-      <div class="wrap content">
+      <div class="wrap">
         <div>
           <div class="eyebrow">ISRMMAF · IMMAF</div>
           <h2 id="mma-coach-title">Shabi Shilon, Lucky Roll13 team coach</h2>
           <p>The <a href="https://isrmmaf.co.il/about/">Israeli MMA Federation (ISRMMAF)</a> recognizes <strong>Lucky Roll13</strong> as an official MMA school.</p>
           <p><a href="/en/about/#shabi-mma">Shabi Shilon</a>, the school’s founder, is an official judge for the Israeli federation and a certified MMA judge with the International Mixed Martial Arts Federation (IMMAF).</p>
         </div>
+        <img src="/assets/images/mma-shabi-shilon-check.webp" width="1200" height="800" alt="Shabi Shilon checks a competitor’s gloves before a bout" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -518,6 +544,8 @@
           <a class="btn alt" data-location-choice href="/en/kiryat-motzkin/#kids-mma">Try a class in Neve Ganim</a>
         </div>
 
+        <p><a href="/assets/images/mma-goshen-flyer.png" download>Download the Goshen MMA flyer in Hebrew</a> (PNG)</p>
+
         <h2>
           Want to see if it is right for you?
         </h2>
@@ -545,8 +573,9 @@
       <div class="wrap content">
         <h2 id="mma-event-photos-title">Team Lucky Roll13 in the MMA cage</h2>
         <div class="mma-event-gallery">
-          <img src="/assets/images/mma-event-ready-on-the-mat-720.webp" srcset="/assets/images/mma-event-ready-on-the-mat-360.webp 360w, /assets/images/mma-event-ready-on-the-mat-720.webp 720w" sizes="(max-width: 860px) 46vw, 404px" width="720" height="900" alt="A Lucky Roll13 competitor faces his opponent before the bout" loading="lazy" decoding="async">
-          <img src="/assets/images/mma-event-celebration-720.webp" srcset="/assets/images/mma-event-celebration-360.webp 360w, /assets/images/mma-event-celebration-720.webp 720w" sizes="(max-width: 860px) 46vw, 404px" width="720" height="900" alt="A young Lucky Roll13 competitor raises his arms in the cage" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-ready-on-the-mat-720.webp" srcset="/assets/images/mma-event-ready-on-the-mat-360.webp 360w, /assets/images/mma-event-ready-on-the-mat-720.webp 720w" sizes="(max-width: 540px) 46vw, (max-width: 860px) 31vw, 266px" width="720" height="900" alt="A Lucky Roll13 competitor faces his opponent before the bout" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-youth-bout.webp" width="720" height="1260" alt="A referee approaches two young competitors on the mat" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-celebration-720.webp" srcset="/assets/images/mma-event-celebration-360.webp 360w, /assets/images/mma-event-celebration-720.webp 720w" sizes="(max-width: 540px) 92vw, (max-width: 860px) 31vw, 266px" width="720" height="900" alt="A young Lucky Roll13 competitor raises his arms in the cage" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
