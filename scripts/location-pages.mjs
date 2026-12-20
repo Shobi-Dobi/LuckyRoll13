@@ -289,6 +289,31 @@ function scheduleAnchor(location) {
   return location.scheduleAnchor || `schedule-${location.key}`;
 }
 
+function renderMorningBjjInterest(location, language, heading) {
+  const interest = location.morningBjjInterest;
+  if (!interest) return '';
+
+  const english = language === 'en';
+  const title = english ? 'Morning BJJ at Begin Hall' : 'קבוצת בוקר בג׳יו־ג׳יטסו באולם בגין';
+  const days = escapeHtml(localized(interest.days, language));
+  const time = `<bdi dir="ltr">${escapeHtml(interest.time)}</bdi>`;
+  const ages = `<bdi dir="ltr">${interest.minimumAge}+</bdi>`;
+  const details = english
+    ? `Advance registration for ages ${ages}. Proposed days are ${days}, ${time}. The group will start once ${interest.minimumRegistrations} new participants register.`
+    : `הרשמה מוקדמת לגילי ${ages}. הימים המוצעים הם ${days}, ${time}. הקבוצה תיפתח לאחר שיירשמו ${interest.minimumRegistrations} מתאמנים חדשים.`;
+  const message = english
+    ? 'Hi Shabi, I’m interested in the new morning BJJ group at Begin Hall. My age is ___ and the days that work for me are ___.'
+    : 'היי שבי, אשמח להירשם מראש לקבוצת הבוקר בג׳יו־ג׳יטסו באולם בגין. הגיל שלי הוא ___ והימים שמתאימים לי הם ___.';
+  const cta = english ? 'Register interest on WhatsApp' : 'להרשמה מוקדמת ב־WhatsApp';
+
+  return `
+            <div id="morning-bjj-interest" style="scroll-margin-top: 6rem" tabindex="-1">
+              <${heading}>${title}</${heading}>
+              <p>${details}</p>
+              <div class="actions"><a class="btn alt" data-trial-cta href="${whatsappUrl(message)}">${cta}</a></div>
+            </div>`;
+}
+
 export function renderServiceSchedule(service, language) {
   const title = serviceScheduleTitles[service];
   if (!title) return '';
@@ -310,7 +335,7 @@ export function renderServiceSchedule(service, language) {
             <h3><a href="${href}">${escapeHtml(name)}</a></h3>
             <ul>
 ${sessions.join('\n')}
-            </ul>
+            </ul>${service === 'bjj' ? renderMorningBjjInterest(location, language, 'h4') : ''}
           </article>`);
   }
   if (!branchCards.length) return '';
@@ -532,7 +557,7 @@ function renderSchedulePage(language) {
   const locationSections = Object.values(locations).map((location) => {
     const name = localized(location.scheduleName || location.name, language);
     const anchor = scheduleAnchor(location);
-    return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${anchor}"><h2 id="${anchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}</article>`;
+    return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${anchor}"><h2 id="${anchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}${renderMorningBjjInterest(location, language, 'h3')}</article>`;
   }).join('\n');
   return `<main id="main">
   <section class="page-hero schedule-hero">

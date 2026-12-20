@@ -180,10 +180,14 @@
   var wideNavigation = window.matchMedia('(min-width: 1200px)');
 
   navigation.addEventListener('focusout', function closeOnFocusExit(event) {
+    var nextFocus = event.relatedTarget;
+    // Safari can blur the summary before dispatching a click on a submenu link.
+    if (!nextFocus) return;
+
     var group = event.target.closest('.nav-group[open]');
     // Keep touch targets in place between pointer-down and click in the compact menu.
-    if (wideNavigation.matches && group && !group.contains(event.relatedTarget)) group.open = false;
-    if (event.relatedTarget && !navigation.contains(event.relatedTarget) && !menuButton.contains(event.relatedTarget)) {
+    if (wideNavigation.matches && group && !group.contains(nextFocus)) group.open = false;
+    if (!navigation.contains(nextFocus) && !menuButton.contains(nextFocus)) {
       setMenuState(false, false);
     }
   });
