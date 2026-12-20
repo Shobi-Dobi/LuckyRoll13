@@ -1,7 +1,7 @@
 export const scheduleLastUpdated = {
-  iso: '2026-12-19',
-  he: '19 בדצמבר 2026',
-  en: 'December 19, 2026'
+  iso: '2026-12-20',
+  he: '20 בדצמבר 2026',
+  en: 'December 20, 2026'
 };
 
 export const business = {
@@ -43,6 +43,12 @@ export const locations = {
     containedInPlace: {
       name: { he: 'שכונת נווה גנים, קריית מוצקין', en: 'Neve Ganim neighborhood, Kiryat Motzkin' }
     },
+    morningBjjInterest: {
+      days: { he: 'ראשון, שלישי ושישי', en: 'Sunday, Tuesday and Friday' },
+      time: '07:00–08:00',
+      minimumAge: 16,
+      minimumRegistrations: 4
+    },
     dayGroups: [
       {
         days: ['sunday', 'wednesday'],
@@ -65,12 +71,6 @@ export const locations = {
             service: 'boxing',
             training: { he: 'אגרוף', en: 'Boxing' },
             audience: { he: 'נערים ובוגרים', en: 'Teens and adults' }
-          },
-          {
-            time: '20:30–21:30',
-            service: 'bjj',
-            training: { he: 'ג׳יו־ג׳יטסו', en: 'Brazilian Jiu-Jitsu (BJJ)' },
-            audience: { he: 'נערים ובוגרים', en: 'Teens and adults' }
           }
         ]
       },
@@ -83,18 +83,6 @@ export const locations = {
             service: 'mma',
             training: { he: 'MMA', en: 'MMA' },
             audience: { he: 'גילאי 8–14', en: 'Ages 8–14' }
-          }
-        ]
-      },
-      {
-        days: ['tuesday', 'friday'],
-        label: { he: 'שלישי ושישי', en: 'Tuesday and Friday' },
-        sessions: [
-          {
-            time: '07:00–08:00',
-            service: 'bjj',
-            training: { he: 'ג׳יו־ג׳יטסו — אימון בוקר', en: 'Brazilian Jiu-Jitsu (BJJ) — Morning training' },
-            audience: { he: '', en: '' }
           }
         ]
       },

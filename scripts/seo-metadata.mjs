@@ -177,10 +177,10 @@ export const pageMetadataOverrides = {
   },
   bjj: {
     he: {
-      description: 'ג׳יו־ג׳יטסו ברזילאי בקריית מוצקין והקריות. קבוצות לילדים, נוער ובוגרים באולם בגין ובמתנ״ס גושן, כולל אימוני בוקר ומזרן פתוח.'
+      description: 'ג׳יו־ג׳יטסו בקריית מוצקין: קבוצות לילדים באולם בגין ובמתנ״ס גושן. קבוצת הערב לבוגרים בגושן בימי שני וחמישי, 18:30–19:30.'
     },
     en: {
-      description: 'Brazilian Jiu-Jitsu in Kiryat Motzkin and Krayot for kids, teens and adults. See class times at Begin Hall and Goshen Community Center.'
+      description: 'Brazilian Jiu-Jitsu in Kiryat Motzkin. Kids train at Begin Hall and Goshen. Adult evening BJJ meets at Goshen on Mondays and Thursdays, 18:30–19:30.'
     }
   },
   'women-boxing': {

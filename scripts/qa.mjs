@@ -235,11 +235,18 @@ if (!locations.kiryatMotzkin.containedInPlace?.name?.he?.includes('נווה גנ
 if (businessData.logo !== 'https://luckyroll13.com/assets/images/luckyroll13-header-logo-1200.webp') fail('central data: current rectangular logo URL is inconsistent');
 if (locations.goshenKiryatMotzkin.address.he !== expectedGoshenAddress.he || locations.goshenKiryatMotzkin.address.en !== expectedGoshenAddress.en) fail('central data: Goshen address does not match the approved source of truth');
 if (locations.goshenKiryatMotzkin.schemaType !== 'SportsActivityLocation') fail('central data: Goshen must be represented as a SportsActivityLocation');
-if (scheduleLastUpdated.iso !== '2026-12-13') fail('central data: lastUpdated must reflect the December 13 timetable');
+if (scheduleLastUpdated.iso !== '2026-12-20') fail('central data: lastUpdated must reflect the December 20 timetable');
 for (const [day, sessions, time] of [['Tuesday', tuesdaySessions, '14:30–15:30'], ['Friday', fridaySessions, '12:00–13:00']]) {
   const mma = sessions.filter((session) => session.service === 'mma');
   if (mma.length !== 1 || mma[0].time !== time || mma[0].audience.he !== 'גילאי 8–14') fail(`central data: ${day} MMA at Begin Hall must be ${time} for ages 8–14`);
-  if (!sessions.some((session) => session.time === '07:00–08:00' && session.training.he === 'ג׳יו־ג׳יטסו — אימון בוקר' && session.service === 'bjj')) fail(`central data: missing ${day} morning BJJ at Begin Hall`);
+}
+const morningBjj = locations.kiryatMotzkin.morningBjjInterest;
+if (morningBjj?.days.he !== 'ראשון, שלישי ושישי' || morningBjj.days.en !== 'Sunday, Tuesday and Friday' ||
+  morningBjj.time !== '07:00–08:00' || morningBjj.minimumAge !== 16 || morningBjj.minimumRegistrations !== 4) {
+  fail('central data: morning BJJ preregistration details are incorrect');
+}
+if (locations.kiryatMotzkin.dayGroups.some(({ sessions }) => sessions.some(({ service, time }) => service === 'bjj' && time === '07:00–08:00'))) {
+  fail('central data: morning BJJ is still listed as a running class');
 }
 if (locations.kiryatMotzkin.dayGroups.some((group) => group.days.includes('monday') && group.sessions.some((session) => session.service === 'mma'))) fail('central data: Monday MMA must be at Goshen');
 if (goshenSessions.length !== 3) fail('central data: Goshen must contain the three approved age-group sessions');
@@ -248,15 +255,15 @@ for (const [time, service, audience] of [['17:00–17:45', 'mma', 'ילדים ב
 }
 if (locations.goshenKiryatMotzkin.dayGroups.some((group) => group.days.join(',') !== 'monday,thursday')) fail('central data: Goshen classes must be listed only on Monday and Thursday');
 for (const [day, sessions] of [['sunday', sundaySessions], ['wednesday', wednesdaySessions]]) {
-  for (const [time, service, audience] of [['18:00–18:45', 'bjj', 'גילאי 5–7'], ['18:45–19:30', 'bjj', 'גילאי 8–14'], ['19:30–20:30', 'boxing', 'נערים ובוגרים'], ['20:30–21:30', 'bjj', 'נערים ובוגרים']]) {
+  for (const [time, service, audience] of [['18:00–18:45', 'bjj', 'גילאי 5–7'], ['18:45–19:30', 'bjj', 'גילאי 8–14'], ['19:30–20:30', 'boxing', 'נערים ובוגרים']]) {
     if (!sessions.some((session) => session.time === time && session.service === service && session.audience.he === audience)) fail(`central data: ${day} ${service} ${time} for ${audience} is missing`);
   }
+  if (sessions.some((session) => session.service === 'bjj' && session.time === '20:30–21:30')) fail(`central data: ${day} adult evening BJJ at Begin Hall has ended`);
 }
 if (fridaySessions.some((session) => session.service === 'women-boxing')) fail('central data: the inactive Friday women-only boxing class is still listed');
-if (!fridaySessions.some((session) => session.time === '08:00–12:00' && session.service === 'adults' &&
-  session.training.he === 'אימונים אישיים בסטודיו בנווה גנים' && session.training.en === 'Personal training in the studio in Neve Ganim' &&
-  session.audience.he === 'בתיאום מראש' && session.audience.en === 'By appointment')) {
-  fail('central data: Friday personal training must be listed from 08:00 to 12:00 in the Neve Ganim studio by appointment');
+if (!fridaySessions.some((session) => session.time === '07:00–14:30' && session.service === 'personalBoxing' &&
+  session.audience.he.includes('בתיאום מראש') && session.audience.en.includes('By appointment'))) {
+  fail('central data: Friday private boxing must include the studio availability from 07:00 to 14:30 by appointment');
 }
 if (!fridaySessions.some((session) => session.time === '10:00–12:00' && session.training.he === 'מזרן פתוח' && session.training.en === 'Open mat' && session.audience.he === 'פתוח לכולם' && session.audience.en === 'Open to everyone' && session.service === 'bjj')) fail('central data: Friday 10:00–12:00 open mat must be open to everyone at Neve Ganim');
 
@@ -405,7 +412,7 @@ for (const [file, expectedCanonical] of allIndexablePages) {
     const expectedPath = isEnglish ? (path === '/' ? '/en/' : `/en${path}`) : path;
     if (!navigationMarkup.includes(`href="${expectedPath}"`)) fail(`${file}: navigation is missing ${expectedPath}`);
   }
-  if (!html.includes(`/assets/style.css?v=20261121-1`) || !html.includes(`/assets/site.js?v=20261121-2`)) fail(`${file}: missing current shared asset cache version`);
+  if (!html.includes(`/assets/style.css?v=20261121-1`) || !html.includes(`/assets/site.js?v=20261220-1`)) fail(`${file}: missing current shared asset cache version`);
   if (!html.includes(`/assets/tracking.js?v=20261101-1`)) fail(`${file}: missing current tracking asset cache version`);
   if (!html.includes(businessData.displayPhone)) fail(`${file}: shared footer does not show the normalized phone number`);
   if (!html.includes(`href="mailto:${businessData.email}"`) || !html.includes(businessData.email)) fail(`${file}: shared footer does not show the approved direct email link`);
@@ -509,7 +516,8 @@ for (const [file, expectedCanonical] of allIndexablePages) {
   const expectedGoshenLink = contextualGoshenLinks.get(file);
   if (expectedGoshenLink) {
     const mainMarkup = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] || '';
-    if (!mainMarkup.includes(`href="${expectedGoshenLink}"`)) fail(`${file}: main content is missing contextual Goshen link ${expectedGoshenLink}`);
+    const contextualGoshenHrefs = [...mainMarkup.matchAll(/\bhref=["']([^"']+)["']/gi)].map((match) => match[1]);
+    if (!contextualGoshenHrefs.some((href) => href === expectedGoshenLink || href.startsWith(`${expectedGoshenLink}#`))) fail(`${file}: main content is missing contextual Goshen link ${expectedGoshenLink}`);
   }
 
   const addressSearchMapLinks = [...html.matchAll(/href=["'](https:\/\/www\.google\.com\/maps\/search\/[^"']+)["']/gi)]
@@ -878,8 +886,8 @@ for (const file of ['index.html', 'contact/index.html', 'schedule/index.html', '
 }
 
 for (const { file, links } of [
-  { file: 'schedule/index.html', links: ['/bjj/', '/boxing/', '/adults/', '/mma/'] },
-  { file: 'en/schedule/index.html', links: ['/en/bjj/', '/en/boxing/', '/en/adults/', '/en/mma/'] },
+  { file: 'schedule/index.html', links: ['/bjj/', '/boxing/', '/personal-boxing/', '/mma/'] },
+  { file: 'en/schedule/index.html', links: ['/en/bjj/', '/en/boxing/', '/en/personal-boxing/', '/en/mma/'] },
   { file: 'goshen-kiryat-motzkin/index.html', links: ['/bjj/'] },
   { file: 'en/goshen-kiryat-motzkin/index.html', links: ['/en/bjj/'] }
 ]) {
@@ -893,16 +901,35 @@ for (const { file, links } of [
 for (const file of ['schedule/index.html', 'en/schedule/index.html']) {
   const html = readFileSync(resolve(root, file), 'utf8');
   const english = file.startsWith('en/');
-  const personalPath = english ? '/en/adults/' : '/adults/';
+  const personalPath = english ? '/en/personal-boxing/' : '/personal-boxing/';
   const appointmentLabel = english ? 'By appointment' : 'בתיאום מראש';
+  const studioDays = english ? 'Sunday–Friday' : 'ראשון עד שישי';
   const fridayLabel = english ? 'Friday' : 'שישי';
   const rows = [...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((match) => match[1]);
-  const personalRow = rows.find((row) => row.includes(`<th scope="row">${fridayLabel}</th>`) && row.includes('08:00–12:00'));
+  const personalRow = rows.find((row) => row.includes(`<th scope="row">${studioDays}</th>`) && row.includes('07:00–14:30'));
   if (!personalRow?.includes(`href="${personalPath}"`) || !personalRow.includes(appointmentLabel)) {
     fail(`${file}: Friday studio hours must link to personal training and say it is by appointment`);
   }
   if (rows.some((row) => row.includes(`<th scope="row">${fridayLabel}</th>`) && /09:00–10:00|\/women-boxing\//.test(row))) {
     fail(`${file}: inactive Friday women-only class remains in a schedule row`);
+  }
+}
+
+for (const file of ['schedule/index.html', 'bjj/index.html', 'en/schedule/index.html', 'en/bjj/index.html']) {
+  const html = readFileSync(resolve(root, file), 'utf8');
+  const english = file.startsWith('en/');
+  const dates = english ? morningBjj?.days.en : morningBjj?.days.he;
+  const section = html.match(/id="morning-bjj-interest"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || '';
+  const contact = section.match(/href="(https:\/\/wa\.me\/972546420206\?text=[^"]+)"/)?.[1];
+  const message = contact ? new URL(contact).searchParams.get('text') : '';
+  if (!dates || !section.includes(dates) || !section.includes('07:00–08:00') || !section.includes('16+') ||
+    !section.includes(english ? 'once 4 new participants register' : 'לאחר שיירשמו 4 מתאמנים חדשים') ||
+    !message?.includes(english ? 'the days that work for me' : 'והימים שמתאימים לי')) {
+    fail(`${file}: missing morning BJJ preregistration details or WhatsApp link`);
+  }
+  const rows = [...html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)];
+  if (html.includes('20:30–21:30') || rows.some(([row]) => row.includes('07:00–08:00'))) {
+    fail(`${file}: contains an obsolete or prospective BJJ class in the active schedule`);
   }
 }
 
@@ -1438,7 +1465,7 @@ const notFoundHtml = readFileSync(resolve(root, '404.html'), 'utf8');
 if (!notFoundHtml.includes('<meta name="robots" content="noindex,follow">')) fail('404.html: must remain noindex,follow');
 if (/rel=["']canonical["']/i.test(notFoundHtml)) fail('404.html: must not declare a canonical URL');
 if (!notFoundHtml.includes("document.documentElement.classList.add('js-enabled')")) fail('404.html: missing progressive-enhancement initializer');
-if (!notFoundHtml.includes('/assets/style.css?v=20261121-1') || !notFoundHtml.includes('/assets/site.js?v=20261121-2')) fail('404.html: shared asset versions are stale');
+if (!notFoundHtml.includes('/assets/style.css?v=20261121-1') || !notFoundHtml.includes('/assets/site.js?v=20261220-1')) fail('404.html: shared asset versions are stale');
 if (!notFoundHtml.includes('/assets/images/luckyroll13-header-logo-1200.webp') || !notFoundHtml.includes('width="1200" height="292"')) fail('404.html: current header logo is missing');
 if (notFoundHtml.includes('/assets/images/luckyroll13-header-logo-480.webp')) fail('404.html: previous header logo remains');
 if (notFoundHtml.includes('src="/assets/images/luckyroll13-header-logo.webp"')) fail('404.html: oversized 1431px header logo remains');
@@ -1710,7 +1737,7 @@ if (!/html\.js-enabled\s+\.links\.is-open\s*\{[^}]*display:\s*flex/i.test(styles
 if (!bilingualBuildScript.includes('/assets/images/luckyroll13-header-logo-1200.webp') || bilingualBuildScript.includes('class="logo" src="/assets/images/luckyroll13-header-logo-480.webp"')) {
   fail('bilingual build: current header logo is not preserved');
 }
-if (!bilingualBuildScript.includes("const styleAssetVersion = '20261121-1'") || !bilingualBuildScript.includes("const scriptAssetVersion = '20261121-2'")) {
+if (!bilingualBuildScript.includes("const styleAssetVersion = '20261121-1'") || !bilingualBuildScript.includes("const scriptAssetVersion = '20261220-1'")) {
   fail('bilingual build: current style and script cache versions are not preserved');
 }
 if (!bilingualBuildScript.includes('accessibility|guide') || !bilingualTranslations.includes("'למדריך לבחירת אומנות לחימה': 'Read the martial arts selection guide'")) {
