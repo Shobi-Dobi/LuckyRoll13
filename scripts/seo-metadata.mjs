@@ -52,12 +52,12 @@ export const socialImageByRoute = {
     'Kids martial arts training at Lucky Roll13'
   ),
   mma: image(
-    '/assets/images/mma-hero.jpeg',
-    'image/jpeg',
-    941,
-    2048,
-    'אימון MMA לילדים ונוער ב־Lucky Roll13',
-    'MMA training for kids and youth at Lucky Roll13'
+    '/assets/images/mma-event-team-colors-720.webp',
+    'image/webp',
+    720,
+    900,
+    'מתחרה במדי נבחרת Lucky Roll13 בזירת MMA, במבט מבעד לרשת',
+    'A Lucky Roll13 team member in the MMA cage, seen through the fence'
   ),
   adults: image(
     '/assets/images/bar-sarusi-coach.webp',

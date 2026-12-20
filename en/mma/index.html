@@ -6,11 +6,11 @@
   <meta charset="utf-8" />
   <meta content="width=device-width,initial-scale=1" name="viewport" />
 
-  <title>MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13</title>
+  <title>Kids’ MMA in the Krayot | Kiryat Motzkin | Lucky Roll13</title>
 
   <meta
     name="description"
-    content="Kids’ MMA for ages 8–14 in Kiryat Motzkin. Goshen on Mondays and Thursdays, Neve Ganim on Tuesdays and Fridays. Book a trial class."
+    content="MMA for ages 8–14 in Kiryat Motzkin with Shabi Shilon, Lucky Roll13 team coach and official ISRMMAF judge. Book a trial at Goshen or Neve Ganim."
   />
 
   <link rel="canonical" href="https://luckyroll13.com/en/mma/">
@@ -24,67 +24,104 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Lucky Roll13" />
-  <meta property="og:title" content="MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13" />
+  <meta property="og:title" content="Kids’ MMA in the Krayot | Kiryat Motzkin | Lucky Roll13" />
   <meta
     property="og:description"
-    content="MMA for ages 8–14 in Kiryat Motzkin. Technique, fitness, confidence, and discipline in a professional, structured setting."
+    content="MMA for kids and teens aged 8–14 in the Krayot with Shabi Shilon. Beginners are welcome. Try a class at Goshen or Begin Hall in Kiryat Motzkin."
   />
   <meta property="og:url" content="https://luckyroll13.com/en/mma/" />
-  <meta property="og:image" content="https://luckyroll13.com/assets/images/mma-hero.jpeg">
-  <meta property="og:image:height" content="2048">
-  <meta property="og:image:width" content="941">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="MMA training for kids and youth at Lucky Roll13">
+  <meta property="og:image" content="https://luckyroll13.com/assets/images/mma-event-team-colors-720.webp">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:alt" content="A Lucky Roll13 team member in the MMA cage, seen through the fence">
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13" />
+  <meta name="twitter:title" content="Kids’ MMA in the Krayot | Kiryat Motzkin | Lucky Roll13" />
   <meta
     name="twitter:description"
-    content="MMA for ages 8–14 in Kiryat Motzkin, for families across the Krayot."
+    content="MMA for kids and teens aged 8–14 in the Krayot with Shabi Shilon. Beginners are welcome. Try a class at Goshen or Begin Hall in Kiryat Motzkin."
   />
-  <meta name="twitter:image" content="https://luckyroll13.com/assets/images/mma-hero.jpeg">
-  <meta name="twitter:image:alt" content="MMA training for kids and youth at Lucky Roll13">
+  <meta name="twitter:image" content="https://luckyroll13.com/assets/images/mma-event-team-colors-720.webp">
+  <meta name="twitter:image:alt" content="A Lucky Roll13 team member in the MMA cage, seen through the fence">
 
   <link href="/assets/logo.png" rel="icon" />
   <link href="/assets/style.css?v=20261121-1" rel="stylesheet" />
   <script defer src="/assets/tracking.js?v=20261101-1"></script><script defer src="/assets/site.js?v=20261220-1"></script>
-  <link rel="preload" as="image" href="/assets/images/mma-hero.webp" imagesrcset="/assets/images/mma-hero-480.webp 480w, /assets/images/mma-hero-720.webp 720w, /assets/images/mma-hero.webp 941w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/images/mma-event-team-colors-720.webp" imagesrcset="/assets/images/mma-event-team-colors-360.webp 360w, /assets/images/mma-event-team-colors-720.webp 720w" imagesizes="(max-width: 800px) 100vw, 56vw" fetchpriority="high" />
 
   <style>
     .page-hero {
+      --hero-bg: #0a0d11;
+      --fade: to right;
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background: #0a0d11;
+      padding: clamp(54px, 6vw, 90px) 0;
+      background: var(--hero-bg);
     }
+
+    [dir="ltr"] .page-hero { --fade: to left; }
 
     .page-hero .hero-media {
       position: absolute;
-      inset: 0;
-      z-index: -2;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: 56%;
+      z-index: -1;
       display: block;
     }
 
     .page-hero .hero-media img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 45%;
-      display: block;
+      object-position: 40% 42%;
     }
 
-    .page-hero::after {
+    .page-hero .hero-media::after {
       content: "";
       position: absolute;
       inset: 0;
-      z-index: -1;
-      background: linear-gradient(rgba(10,13,17,.62), rgba(10,13,17,.72));
-      pointer-events: none;
+      background: linear-gradient(var(--fade), transparent 42%, var(--hero-bg) 98%);
     }
 
-    .page-hero .wrap {
-      position: relative;
-      z-index: 1;
+    .page-hero .wrap > * { width: 52%; }
+    .page-hero h1 { text-wrap: balance; line-height: 1.1; }
+    .page-hero .lead { color: #e3e8ec; }
+    .page-hero .actions { gap: 10px; margin-top: 22px; }
+    .page-hero .btn { gap: .32em; flex-wrap: wrap; text-align: center; }
+    .page-hero .btn:first-child { flex-basis: 100%; }
+    .page-hero .btn.alt { flex: 1 1 170px; padding-inline: 12px; }
+    .page-hero .actions + p { margin-bottom: 0; }
+    .page-hero .actions + p a { text-underline-offset: 4px; }
+
+    .mma-coach {
+      background: var(--card);
+      padding-block: clamp(36px, 5vw, 68px);
+    }
+
+    .mma-coach h2 { margin-block: 8px 18px; text-wrap: balance; }
+    .mma-coach p { margin: 8px 0; }
+    .mma-coach a { text-decoration-color: var(--blue); text-underline-offset: 4px; }
+
+    @media (max-width: 800px) {
+      .page-hero { padding: 0 0 38px; }
+      .page-hero .hero-media {
+        position: relative;
+        width: 100%;
+        height: clamp(300px, 86vw, 445px);
+        margin-bottom: -58px;
+      }
+      .page-hero .hero-media::after {
+        background: linear-gradient(to bottom, transparent 52%, var(--hero-bg) 99%);
+      }
+      .page-hero .wrap > * { width: 100%; }
+      .page-hero .eyebrow { font-size: 14px; }
+      .page-hero h1 { font-size: clamp(32px, 8.9vw, 48px); }
+      .page-hero .lead { font-size: 17px; line-height: 1.55; }
+      .page-hero .btn.alt { font-size: 15px; flex-basis: 135px; }
     }
 
     .mma-points {
@@ -107,7 +144,7 @@
 
     .mma-event-gallery {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       margin-top: 24px;
     }
@@ -116,26 +153,13 @@
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
       border-radius: 12px;
     }
 
     @media (max-width: 800px) {
-      .mma-points {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 540px) {
-      .mma-event-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .mma-event-gallery img:first-child {
-        grid-column: span 2;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        object-position: center 52%;
-      }
+      .mma-points { grid-template-columns: 1fr; }
     }
   </style>
 
@@ -207,7 +231,11 @@
         "name":"MMA for Kids and Youth",
         "serviceType":"MMA for Kids and Youth",
         "url":"https://luckyroll13.com/en/mma/",
-        "provider":{"@id":"https://luckyroll13.com/#business"},
+        "provider":{
+          "@id":"https://luckyroll13.com/#business",
+          "memberOf":{"@type":"SportsOrganization","name":"Israeli MMA Federation","alternateName":"ISRMMAF","url":"https://isrmmaf.co.il/"}
+        },
+        "image":"https://luckyroll13.com/assets/images/mma-event-team-colors-720.webp",
         "availableChannel":[
           {"@type":"ServiceChannel","serviceLocation":{"@id":"https://luckyroll13.com/#business"}},
           {"@type":"ServiceChannel","serviceLocation":{"@id":"https://luckyroll13.com/#goshen-kiryat-motzkin"}}
@@ -217,7 +245,10 @@
           {"@type":"Place","name":"Krayot"},
           {"@type":"City","name":"Kiryat Bialik"},
           {"@type":"City","name":"Kiryat Yam"},
-          {"@type":"City","name":"Kiryat Ata"}
+          {"@type":"City","name":"Kiryat Ata"},
+          {"@type":"Place","name":"Kiryat Haim"},
+          {"@type":"City","name":"Haifa"},
+          {"@type":"Place","name":"Northern Israel"}
         ],
         "audience":{
           "@type":"PeopleAudience",
@@ -249,10 +280,25 @@
         "@type":"WebPage",
         "@id":"https://luckyroll13.com/en/mma/#webpage",
         "url":"https://luckyroll13.com/en/mma/",
-        "name":"MMA for Kids in Kiryat Motzkin and Krayot | Lucky Roll13",
-        "description":"Kids’ MMA for ages 8–14 in Kiryat Motzkin. Goshen on Mondays and Thursdays, Neve Ganim on Tuesdays and Fridays. Book a trial class.",
+        "name":"Kids’ MMA in the Krayot | Kiryat Motzkin | Lucky Roll13",
+        "description":"MMA for ages 8–14 in Kiryat Motzkin with Shabi Shilon, Lucky Roll13 team coach and official ISRMMAF judge. Book a trial at Goshen or Neve Ganim.",
         "inLanguage":"en-US",
-        "about":{"@id":"https://luckyroll13.com/en/mma/#service"}
+        "about":{"@id":"https://luckyroll13.com/en/mma/#service"},
+        "primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://luckyroll13.com/assets/images/mma-event-team-colors-720.webp","width":720,"height":900,"caption":"A Lucky Roll13 team member in the MMA cage, seen through the fence"},
+        "mentions":{
+          "@type":"SportsTeam",
+          "@id":"https://luckyroll13.com/#mma-team",
+          "name":"Lucky Roll13 MMA Team",
+          "sport":"MMA",
+          "parentOrganization":{"@id":"https://luckyroll13.com/#business"},
+          "coach":{
+            "@type":"Person",
+            "@id":"https://luckyroll13.com/#shabi-shilon",
+            "name":"Shabi Shilon",
+            "url":"https://luckyroll13.com/en/about/#shabi-mma",
+            "jobTitle":"Lucky Roll13 team coach and official Israeli MMA Federation judge"
+          }
+        }
       },
       {
         "@type":"FAQPage",
@@ -350,21 +396,21 @@
 
     <section class="page-hero">
       <picture class="hero-media" aria-hidden="true">
-        <source type="image/webp" srcset="/assets/images/mma-hero-480.webp 480w, /assets/images/mma-hero-720.webp 720w, /assets/images/mma-hero.webp 941w" sizes="100vw">
-        <img src="/assets/images/mma-hero.webp" alt="" width="941" height="2048" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="/assets/images/mma-event-team-colors-360.webp 360w, /assets/images/mma-event-team-colors-720.webp 720w" sizes="(max-width: 800px) 100vw, 56vw">
+        <img src="/assets/images/mma-event-team-colors-720.webp" alt="" width="720" height="900" fetchpriority="high" decoding="async">
       </picture>
       <div class="wrap">
 
         <div class="eyebrow">
-          LUCKY ROLL13 • Kiryat Motzkin • Krayot
+          LUCKY ROLL13 • Kiryat Motzkin
         </div>
 
         <h1>
-          MMA for Kids in Kiryat Motzkin and Krayot
+          MMA for kids and teens in the Krayot
         </h1>
 
         <p class="lead">
-          MMA for ages 8 to 14, with an emphasis on confidence, self-defense fundamentals and practice at a pace that suits children. Beginners are welcome.
+          Kids aged 8 to 14 learn how to manage distance, move from standing to the ground and escape a hold. Shabi Shilon teaches each skill from the ground up. Beginners are welcome.
         </p>
 
         <div class="actions">
@@ -378,6 +424,17 @@
     </section>
 
 
+    <section class="section mma-coach" aria-labelledby="mma-coach-title">
+      <div class="wrap content">
+        <div>
+          <div class="eyebrow">ISRMMAF · IMMAF</div>
+          <h2 id="mma-coach-title">Shabi Shilon, Lucky Roll13 team coach</h2>
+          <p>The <a href="https://isrmmaf.co.il/about/">Israeli MMA Federation (ISRMMAF)</a> recognizes <strong>Lucky Roll13</strong> as an official MMA school.</p>
+          <p><a href="/en/about/#shabi-mma">Shabi Shilon</a>, the school’s founder, is an official judge for the Israeli federation and a certified MMA judge with the International Mixed Martial Arts Federation (IMMAF).</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="wrap">
 
@@ -386,14 +443,11 @@
         </div>
 
         <h2>
-          Integrated training that builds skill and confidence
+          What do kids learn in MMA?
         </h2>
 
         <p class="lead">
-          Training is designed for gradual progress and a strong technical foundation,
-          fitness, control, coordination, and confidence.
-          It suits Kids and Youth who want to learn martial arts
-          in a professional and supportive environment.
+          Mixed martial arts (MMA) combines boxing, wrestling and Brazilian jiu-jitsu. Kids practise keeping their balance on their feet and getting back up from the mat while keeping their distance from a partner.
         </p>
 
         <div class="mma-points">
@@ -432,13 +486,11 @@
       <div class="wrap content">
 
         <h2>
-          MMA for Kids in Krayot
+          Youth MMA in northern Israel for families in the Krayot and Haifa
         </h2>
 
         <p>
-          The groups suit families looking for MMA classes for kids
-          in <a href="/en/kiryat-motzkin/">Kiryat Motzkin</a>, Kiryat Bialik, Kiryat Yam, and across Krayot.
-          You can start with no previous experience.
+          Both groups train in <a href="/en/kiryat-motzkin/">Kiryat Motzkin</a>. If you’re coming from Kiryat Bialik, Kiryat Yam, Kiryat Ata, Kiryat Haim or Haifa, allow for travel time after school. Goshen offers late afternoon classes, and Neve Ganim also has a Friday class.
         </p>
 
         <p>
@@ -463,10 +515,6 @@
           <a class="btn" data-location-choice href="/en/goshen-kiryat-motzkin/#kids-mma">Try kids’ MMA at Goshen</a>
           <a class="btn alt" data-location-choice href="/en/kiryat-motzkin/#kids-mma">Try a class in Neve Ganim</a>
         </div>
-
-        <h2>Who teaches the MMA classes?</h2>
-
-        <p><a href="/en/about/#shabi-mma">Shabi Shilon</a>, founder of Lucky Roll13 and an IMMAF-certified MMA judge, teaches the classes. The school is a member of the <a href="https://isrmmaf.co.il/about/">Israeli MMA Federation (ISRMMAF)</a>.</p>
 
         <h2>
           Want to see if it is right for you?
@@ -493,11 +541,10 @@
 
     <section class="section" aria-labelledby="mma-event-photos-title">
       <div class="wrap content">
-        <h2 id="mma-event-photos-title">Photos from an MMA event</h2>
+        <h2 id="mma-event-photos-title">Team Lucky Roll13 in the MMA cage</h2>
         <div class="mma-event-gallery">
-          <img src="/assets/images/mma-event-team-colors-720.webp" srcset="/assets/images/mma-event-team-colors-360.webp 360w, /assets/images/mma-event-team-colors-720.webp 720w" sizes="(max-width: 540px) 92vw, 260px" width="720" height="900" alt="A competitor in a Lucky Roll13 shirt, seen from behind in the MMA cage" loading="lazy" decoding="async">
-          <img src="/assets/images/mma-event-celebration-720.webp" srcset="/assets/images/mma-event-celebration-360.webp 360w, /assets/images/mma-event-celebration-720.webp 720w" sizes="(max-width: 540px) 46vw, 260px" width="720" height="900" alt="A young Lucky Roll13 competitor raises his arms in the cage" loading="lazy" decoding="async">
-          <img src="/assets/images/mma-event-ready-on-the-mat-720.webp" srcset="/assets/images/mma-event-ready-on-the-mat-360.webp 360w, /assets/images/mma-event-ready-on-the-mat-720.webp 720w" sizes="(max-width: 540px) 46vw, 260px" width="720" height="900" alt="Young competitors wearing gloves in an MMA cage" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-ready-on-the-mat-720.webp" srcset="/assets/images/mma-event-ready-on-the-mat-360.webp 360w, /assets/images/mma-event-ready-on-the-mat-720.webp 720w" sizes="(max-width: 860px) 46vw, 404px" width="720" height="900" alt="A Lucky Roll13 competitor faces his opponent before the bout" loading="lazy" decoding="async">
+          <img src="/assets/images/mma-event-celebration-720.webp" srcset="/assets/images/mma-event-celebration-360.webp 360w, /assets/images/mma-event-celebration-720.webp 720w" sizes="(max-width: 860px) 46vw, 404px" width="720" height="900" alt="A young Lucky Roll13 competitor raises his arms in the cage" loading="lazy" decoding="async">
         </div>
       </div>
     </section>

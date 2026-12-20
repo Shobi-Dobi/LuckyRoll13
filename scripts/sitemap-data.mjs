@@ -9,7 +9,7 @@ export const sitemapLastModifiedByRoute = Object.freeze({
   'women-boxing': '2026-12-13',
   bjj: '2026-12-20',
   kids: '2026-11-30',
-  mma: '2026-12-13',
+  mma: '2026-12-20',
   adults: '2026-12-13',
   about: '2026-12-13',
   collaborations: '2026-11-21',

@@ -1594,10 +1594,11 @@ if (!sharedCss.includes('.gallery-item {') || !sharedCss.includes('overflow: hid
 if (!sharedCss.includes('.gallery-item--embedded-letterbox img { transform: scale(1.55);')) {
   fail('assets/style.css: embedded letterboxing crop is missing');
 }
-function checkResponsiveHero(page, stem) {
+function checkResponsiveHero(page, stem, options = {}) {
+  const { width = '941', height = '2048', sizes = '100vw' } = options;
   const html = readFileSync(resolve(root, page), 'utf8');
-  const fallback = `/assets/images/${stem}.webp`;
-  const expectedSrcset = `/assets/images/${stem}-480.webp 480w, /assets/images/${stem}-720.webp 720w, ${fallback} 941w`;
+  const fallback = options.fallback || `/assets/images/${stem}.webp`;
+  const expectedSrcset = options.srcset || `/assets/images/${stem}-480.webp 480w, /assets/images/${stem}-720.webp 720w, ${fallback} 941w`;
   const pictures = picturesWithClass(html, 'hero-media');
   if (pictures.length !== 1) {
     fail(`${page}: expected exactly one responsive hero picture`);
@@ -1616,10 +1617,10 @@ function checkResponsiveHero(page, stem) {
   if (picture.attributes['aria-hidden'] !== 'true' || sources.length !== 1 || images.length !== 1) {
     fail(`${page}: responsive hero picture semantics or child count is invalid`);
   }
-  if (source.type !== 'image/webp' || source.srcset !== expectedSrcset || source.sizes !== '100vw') {
+  if (source.type !== 'image/webp' || source.srcset !== expectedSrcset || source.sizes !== sizes) {
     fail(`${page}: responsive hero source candidates or sizes are invalid`);
   }
-  if (image.src !== fallback || image.alt !== '' || image.width !== '941' || image.height !== '2048' || image.fetchpriority !== 'high' || image.loading === 'lazy') {
+  if (image.src !== fallback || image.alt !== '' || image.width !== width || image.height !== height || image.fetchpriority !== 'high' || image.loading === 'lazy') {
     fail(`${page}: responsive hero fallback, priority, dimensions or decorative text are invalid`);
   }
   if (preloads.length !== 1 || preload.imagesrcset !== source.srcset || preload.imagesizes !== source.sizes || preload.fetchpriority !== 'high') {
@@ -1632,7 +1633,13 @@ function checkResponsiveHero(page, stem) {
   }
 }
 
-for (const page of ['mma/index.html', 'en/mma/index.html']) checkResponsiveHero(page, 'mma-hero');
+for (const page of ['mma/index.html', 'en/mma/index.html']) checkResponsiveHero(page, 'mma-event-team-colors', {
+  fallback: '/assets/images/mma-event-team-colors-720.webp',
+  srcset: '/assets/images/mma-event-team-colors-360.webp 360w, /assets/images/mma-event-team-colors-720.webp 720w',
+  sizes: '(max-width: 800px) 100vw, 56vw',
+  width: '720',
+  height: '900'
+});
 for (const page of ['women-boxing/index.html', 'en/women-boxing/index.html']) checkResponsiveHero(page, 'women-boxing-hero');
 
 const womenBoxingHtml = readFileSync(resolve(root, 'women-boxing/index.html'), 'utf8');
