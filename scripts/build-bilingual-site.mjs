@@ -10,7 +10,7 @@ import { renderSitemap } from './sitemap-data.mjs';
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDirectory, '..');
 const productionOrigin = 'https://luckyroll13.com';
-const styleAssetVersion = '20261121-1';
+const styleAssetVersion = '20261221-1';
 const scriptAssetVersion = '20261220-1';
 const trackingAssetVersion = '20261101-1';
 const eventAssetVersion = '20260928-1';
@@ -277,6 +277,18 @@ function normalizeBusinessStructuredData(html, language, route) {
   );
 }
 
+const mmaLabel = '<span class="mma-name">MMA</span>';
+
+// Apply the accent after translation, keeping attributes, form values and scripts intact.
+function styleMma(html) {
+  return html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, main =>
+    main.replaceAll(mmaLabel, 'MMA').replace(
+      /<!--[\s\S]*?-->|<(script|style|textarea|select|svg)\b[^>]*>[\s\S]*?<\/\1>|<[^>]+>|[^<]+/gi,
+      part => part.startsWith('<') ? part : part.replace(/\bMMA\b/g, mmaLabel)
+    )
+  );
+}
+
 function addLanguageSeo(html, route, language) {
   const english = language === 'en';
   const canonicalPath = english ? route.en : route.he;
@@ -317,7 +329,7 @@ function addLanguageSeo(html, route, language) {
   html = applySocialImageMetadata(html, route, language);
   html = html.replace(/^[ \t]+$/gm, '');
 
-  return html;
+  return styleMma(html);
 }
 
 function addServiceGuideLink(html, route, language) {
@@ -348,6 +360,8 @@ function addServiceSchedule(html, route, language) {
 }
 
 function translateEnglish(html, route) {
+  // Translation keys use the original, unstyled copy.
+  html = html.replaceAll(mmaLabel, 'MMA');
   const translations = Object.entries({ ...commonTranslations, ...(pageTranslations[route.key] || {}) })
     .sort(([left], [right]) => right.length - left.length);
 

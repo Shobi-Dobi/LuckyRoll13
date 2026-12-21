@@ -81,6 +81,15 @@ html.js-enabled .links { max-height: calc(100dvh - 88px - env(safe-area-inset-bo
 
 .cta, .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 999px; padding: 12px 20px; font-weight: 800; background: var(--blue); color: #001018; border: 0; }
 .btn.alt { background: transparent; color: #fff; border: 1px solid #55606b; }
+
+#primary-navigation a[href$="/mma/"], .mma-name { color: var(--blue); }
+#primary-navigation a[href$="/mma/"][aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
+.hero .mma-name { text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+
+/* Keep the full label together instead of splitting text into separate flex items. */
+.btn:has(> .mma-name) { display: inline-block; text-align: center; }
+.btn:not(.alt) .mma-name { background: var(--bg); padding-inline: .2em; border-radius: .25em; }
+
 .hero { min-height: 76vh; display: grid; place-items: center; position: relative; background: linear-gradient(90deg, rgba(0, 0, 0, .86), rgba(0, 0, 0, .35)), url('images/hero.webp') center 35%/cover; }
 .hero--responsive-media { isolation: isolate; overflow: hidden; background: #0b0d10; }
 .hero--responsive-media .hero-media { position: absolute; inset: 0; z-index: -2; display: block; }
