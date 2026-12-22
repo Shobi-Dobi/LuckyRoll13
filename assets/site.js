@@ -1,8 +1,6 @@
 (function initializeSiteNavigation(window, document) {
   'use strict';
 
-  document.documentElement.classList.add('js-enabled');
-
   var isEnglish = document.documentElement.lang.toLowerCase().indexOf('en') === 0;
   var accessibilityPath = isEnglish ? '/en/accessibility/' : '/accessibility/';
   var footerColumn = document.querySelector('.footer .footer-row > div:first-child');
@@ -28,7 +26,7 @@
     });
   }
 
-  var attributionKeys = /^(utm_[a-z0-9_]+|gclid|gbraid|wbraid|fbclid|msclkid)$/i;
+  var attributionKeys = /^(utm_(source|medium|campaign|content|term|id)|gclid|gbraid|wbraid|fbclid|msclkid)$/i;
   var currentParameters = new URLSearchParams(window.location.search);
   var currentHash = '';
 
@@ -52,7 +50,10 @@
     }
 
     currentParameters.forEach(function copyAttribution(value, key) {
-      if (attributionKeys.test(key)) target.searchParams.set(key, value);
+      if (window.__luckyRoll13TrackingDisabled || !attributionKeys.test(key)) return;
+      if (!/^[a-z0-9_. ~\u0590-\u05ff-]{1,512}$/i.test(value)) return;
+      if (/^utm_/i.test(key) && (/\d{9}/.test(value) || value.length > 160)) return;
+      target.searchParams.set(key, value);
     });
 
     if (currentHash) target.hash = currentHash;
@@ -179,7 +180,7 @@
 
   var wideNavigation = window.matchMedia('(min-width: 1200px)');
 
-  navigation.addEventListener('focusout', function closeOnFocusExit(event) {
+  function closeOnFocusExit(event) {
     var nextFocus = event.relatedTarget;
     // Safari can blur the summary before dispatching a click on a submenu link.
     if (!nextFocus) return;
@@ -190,10 +191,22 @@
     if (!navigation.contains(nextFocus) && !menuButton.contains(nextFocus)) {
       setMenuState(false, false);
     }
-  });
+  }
 
+  navigation.addEventListener('focusout', closeOnFocusExit);
+  menuButton.addEventListener('focusout', closeOnFocusExit);
   wideNavigation.addEventListener('change', function resetNavigation() {
+    var focused = document.activeElement;
+    var group = focused && focused.closest('.nav-group[open]');
     setMenuState(false, false);
+    if (!wideNavigation.matches && navigation.contains(focused)) {
+      menuButton.focus();
+    } else if (wideNavigation.matches && (focused === menuButton || focused === closeButton)) {
+      var firstItem = navigation.querySelector('a[href], summary');
+      if (firstItem) firstItem.focus();
+    } else if (group) {
+      group.querySelector('summary').focus();
+    }
   });
 
   var currentPath = window.location.pathname.replace(/index\.html$/, '');
@@ -203,4 +216,7 @@
 
     if (linkPath === currentPath) link.setAttribute('aria-current', 'page');
   });
+
+  // Leave native navigation visible until the compact menu is usable.
+  document.documentElement.classList.add('js-enabled');
 })(window, document);

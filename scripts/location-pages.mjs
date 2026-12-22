@@ -371,7 +371,10 @@ function renderScheduleRows(location, language) {
 }
 
 function renderScheduleTable(location, language, caption, columns) {
-  return `<div class="schedule-table-wrap" tabindex="0" role="region" aria-label="${escapeHtml(caption)}"><table class="schedule-table"><caption>${caption}</caption><thead><tr><th scope="col">${columns[0]}</th><th scope="col">${columns[1]}</th><th scope="col">${columns[2]}</th><th scope="col">${columns[3]}</th></tr></thead><tbody>${renderScheduleRows(location, language)}</tbody></table></div>`;
+  const scrollHint = language === 'en'
+    ? 'Scroll sideways or focus the table and use the arrow keys to see all columns.'
+    : 'כדי לראות את כל העמודות, גללו לצדדים או עברו לטבלה במקלדת והשתמשו בחיצים.';
+  return `<p class="table-scroll-hint">${scrollHint}</p><div class="schedule-table-wrap" tabindex="0" role="region" aria-label="${escapeHtml(caption)}"><table class="schedule-table"><caption>${caption}</caption><thead><tr><th scope="col">${columns[0]}</th><th scope="col">${columns[1]}</th><th scope="col">${columns[2]}</th><th scope="col">${columns[3]}</th></tr></thead><tbody>${renderScheduleRows(location, language)}</tbody></table></div>`;
 }
 
 function scheduleItemList(language) {
@@ -522,7 +525,6 @@ function renderHead(pageKey, language, copy, graph, assetVersions) {
   const canonicalUrl = productionOrigin + canonicalPath;
   const shareImage = productionOrigin + (pageKey === 'goshen' ? '/assets/images/community-1200.webp' : '/assets/images/hero.webp');
   return `<head>
-  <script>document.documentElement.classList.add('js-enabled');</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escapeHtml(copy.title)}</title>
@@ -557,7 +559,7 @@ function renderSchedulePage(language) {
   const locationSections = Object.values(locations).map((location) => {
     const name = localized(location.scheduleName || location.name, language);
     const anchor = scheduleAnchor(location);
-    return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${anchor}"><h2 id="${anchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}${renderMorningBjjInterest(location, language, 'h3')}</article>`;
+    return `<article class="schedule-location schedule-location--${location.accent}" aria-labelledby="${anchor}"><h2 id="${anchor}">${name}</h2><address><strong>${copy.addressLabel}:</strong> ${localized(location.address, language)}</address><div class="actions"><a class="btn alt" href="${escapeHtml(location.mapUrl)}" aria-label="${copy.directions} — ${escapeHtml(name)}" target="_blank" rel="noopener">${copy.directions}</a><a class="btn alt" href="${escapeHtml(location.wazeUrl)}" aria-label="${copy.waze} — ${escapeHtml(name)}" target="_blank" rel="noopener">${copy.waze}</a><a class="btn alt" href="${localized(location.route, language)}" aria-label="${copy.locationDetails} — ${escapeHtml(name)}">${copy.locationDetails}</a></div>${renderScheduleTable(location, language, copy.tableCaption(name), copy.columns)}${renderMorningBjjInterest(location, language, 'h3')}</article>`;
   }).join('\n');
   return `<main id="main">
   <section class="page-hero schedule-hero">
@@ -646,9 +648,9 @@ export function renderSharedFooter(language) {
   const accessibilityPath = english ? '/en/accessibility/' : '/accessibility/';
   return `<footer class="footer"><div class="wrap footer-row">
   <div><strong>${business.name}</strong><br>${english ? 'Training for children and adults in Kiryat Motzkin and the Krayot' : 'אימונים לילדים ולבוגרים בקריית מוצקין והקריות'}<br><a href="${business.facebook}" target="_blank" rel="noopener">Facebook</a> · <a href="${business.instagram}" target="_blank" rel="noopener">Instagram</a></div>
-  <div><strong><a href="${localized(motzkin.route, language)}">${localized(motzkin.name, language)}</a></strong><br>${localized(motzkin.address, language)}<br><a href="${escapeHtml(motzkin.mapUrl)}" target="_blank" rel="noopener">Google Maps</a> · <a href="${escapeHtml(motzkin.wazeUrl)}" target="_blank" rel="noopener">Waze</a></div>
-  <div><strong><a href="${localized(goshen.route, language)}">${localized(goshen.name, language)}</a></strong><br>${localized(goshen.address, language)}<br><a href="${escapeHtml(goshen.mapUrl)}" target="_blank" rel="noopener">Google Maps</a> · <a href="${escapeHtml(goshen.wazeUrl)}" target="_blank" rel="noopener">Waze</a></div>
-  <div><a href="tel:${business.schemaPhone}"><bdi dir="ltr">${business.displayPhone}</bdi></a><br><a href="mailto:${business.email}"><bdi dir="ltr">${business.email}</bdi></a><br><a href="${schedulePath}">${english ? 'Training Schedule' : 'מערכת שעות'}</a> · <a href="${contactPath}">${english ? 'Contact' : 'צור קשר'}</a><br><a href="${accessibilityPath}">${english ? 'Accessibility Statement' : 'הצהרת נגישות'}</a></div>
+  <div><strong><a href="${localized(motzkin.route, language)}">${localized(motzkin.name, language)}</a></strong><br>${localized(motzkin.address, language)}<br><a href="${escapeHtml(motzkin.mapUrl)}" aria-label="Google Maps — ${escapeHtml(localized(motzkin.name, language))}" target="_blank" rel="noopener">Google Maps</a> · <a href="${escapeHtml(motzkin.wazeUrl)}" aria-label="Waze — ${escapeHtml(localized(motzkin.name, language))}" target="_blank" rel="noopener">Waze</a></div>
+  <div><strong><a href="${localized(goshen.route, language)}">${localized(goshen.name, language)}</a></strong><br>${localized(goshen.address, language)}<br><a href="${escapeHtml(goshen.mapUrl)}" aria-label="Google Maps — ${escapeHtml(localized(goshen.name, language))}" target="_blank" rel="noopener">Google Maps</a> · <a href="${escapeHtml(goshen.wazeUrl)}" aria-label="Waze — ${escapeHtml(localized(goshen.name, language))}" target="_blank" rel="noopener">Waze</a></div>
+  <div><a href="tel:${business.schemaPhone}"><bdi dir="ltr">${business.displayPhone}</bdi></a><br><a href="mailto:${business.email}"><bdi dir="ltr">${business.email}</bdi></a><br><a href="${schedulePath}">${english ? 'Training Schedule' : 'מערכת שעות'}</a> · <a href="${contactPath}">${english ? 'Contact' : 'צור קשר'}</a><br><a href="${accessibilityPath}">${english ? 'Accessibility Statement' : 'הצהרת נגישות'}</a> · <a href="${contactPath}#privacy">${english ? 'Privacy' : 'פרטיות'}</a></div>
 </div></footer>`;
 }
 

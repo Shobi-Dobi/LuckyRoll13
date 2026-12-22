@@ -2,7 +2,6 @@
 
 <html lang="en" dir="ltr">
 <head>
-  <script>document.documentElement.classList.add('js-enabled');</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 
@@ -31,8 +30,8 @@
 <meta property="og:image:alt" content="Kids martial arts training at Lucky Roll13">
 
 <link href="/assets/logo.png" rel="icon"/>
-<link href="/assets/style.css?v=20261222-1" rel="stylesheet"/>
-<script defer src="/assets/tracking.js?v=20261101-1"></script><script defer src="/assets/site.js?v=20261220-1"></script>
+<link href="/assets/style.css?v=20261222-2" rel="stylesheet"/>
+<script defer src="/assets/tracking.js?v=20261222-2"></script><script defer src="/assets/site.js?v=20261222-2"></script>
 <link as="image" href="/assets/images/kids-hero-960.webp" media="(max-width: 720px)" rel="preload"/>
 <link as="image" href="/assets/images/kids-hero-1600.webp" media="(min-width: 721px)" rel="preload"/>
 
@@ -652,34 +651,35 @@
   <div class="wrap">
     <div class="contact">
       <div class="eyebrow">Trial class for kids</div>
-      <h2>Want to find the right group for your child?</h2>
+      <h2 id="lead-form-title">Want to find the right group for your child?</h2>
 
       <p class="lead">
         Leave your details and we will contact you with information about BJJ and <span class="mma-name">MMA</span> groups for Kids and Youth at Lucky Roll13.
       </p>
 
-      <form name="kids-lead"
+      <form name="kids-lead" aria-labelledby="lead-form-title" aria-describedby="lead-form-required"
             data-kids-lead-form
             data-track-lead-form="true"
             method="POST"
             action="/en/thank-you/"
             data-netlify="true"
             data-netlify-honeypot="bot-field">
+        <p id="lead-form-required">All fields are required. Please use a parent’s or guardian’s contact details.</p>
 
         <input type="hidden" name="form-name" value="kids-lead">
         <input type="hidden" name="language" value="en">
 
-        <p style="position:absolute;overflow:hidden;clip:rect(0 0 0 0);height:1px;width:1px;margin:-1px;padding:0;border:0;">
+        <p hidden>
           <label>
             Leave this field empty:
-            <input name="bot-field">
+            <input name="bot-field" tabindex="-1" autocomplete="off">
           </label>
         </p>
 
         <p>
           <label for="parent-name"><strong>Parent's name</strong></label><br>
           <input id="parent-name"
-                 type="text"
+                 type="text" dir="auto"
                  name="parent-name"
                  required
                  autocomplete="name"
@@ -689,7 +689,7 @@
         <p>
           <label for="phone"><strong>Phone</strong></label><br>
           <input id="phone"
-                 type="tel"
+                 type="tel" dir="ltr"
                  name="phone"
                  required
                  autocomplete="tel"
@@ -698,9 +698,9 @@
         </p>
 
         <p>
-          <label for="child-age"><strong>Child's age</strong></label><br>
+          <label for="child-age"><strong>Child's age</strong> (<bdi dir="ltr">4–18</bdi>)</label><br>
           <input id="child-age"
-                 type="number"
+                 type="number" inputmode="numeric"
                  name="child-age"
                  min="4"
                  max="18"
@@ -717,9 +717,9 @@
                   required
                   style="width:100%;padding:14px;margin-top:6px;border-radius:12px;border:1px solid #55606b;font-size:17px;">
             <option value="">Choose a location</option>
-            <option value="kiryat-motzkin">Begin Hall (Neve Ganim) — BJJ, MMA, and Youth Boxing</option>
-            <option value="goshen-kiryat-motzkin">Goshen Community Center — MMA and BJJ for ages 8–14</option>
-            <option value="not-sure">Not sure — we will be happy to help</option>
+            <option value="kiryat-motzkin">Begin Hall (Neve Ganim)</option>
+            <option value="goshen-kiryat-motzkin">Goshen Community Center</option>
+            <option value="not-sure">Not sure</option>
           </select>
         </p>
 
@@ -734,24 +734,25 @@
             <option value="">Choose an option</option>
             <option value="BJJ" data-available-locations="kiryat-motzkin goshen-kiryat-motzkin">Jiu-Jitsu</option>
             <option value="MMA" data-available-locations="kiryat-motzkin goshen-kiryat-motzkin">MMA for ages 8–14</option>
-            <option value="Youth Boxing ages 12–18" data-available-locations="kiryat-motzkin">Youth Boxing (ages 12–18) — Kiryat Motzkin</option>
-            <option value="Not sure">Not sure — we will be happy to help</option>
+            <option value="Youth Boxing ages 12–18" data-available-locations="kiryat-motzkin">Youth Boxing (ages 12–18)</option>
+            <option value="Not sure">Not sure</option>
           </select>
         </p>
 
         <p id="kids-location-note" style="font-size:14px;color:#b9c0c8;">
-          <span class="mma-name">MMA</span> for ages 8–14 is available at both locations. BJJ for ages 5–7 and Youth Boxing take place at Begin Hall.
+          <span class="mma-name">MMA</span> and BJJ for ages 8–14 are available at both locations. BJJ for ages 5–7 and Youth Boxing take place at Begin Hall.
+        </p>
+
+        <p style="font-size:14px;color:#b9c0c8;">
+          Providing your details is optional. Netlify stores your enquiry so we can contact you about training. <a href="/en/contact/#privacy">Privacy on this site</a>
         </p>
 
         <p style="margin-top:24px;">
           <button class="btn" type="submit">Send me the details</button>
         </p>
 
-        <p style="font-size:14px;color:#b9c0c8;">
-          We will use these details only to contact you about training.
-        </p>
-
       </form>
+      <p><a href="tel:+972546420206">Call Shabi · <bdi dir="ltr">054-642-0206</bdi></a></p>
 
       <div class="actions">
         <a class="btn alt"
@@ -768,9 +769,9 @@
 
 <footer class="footer"><div class="wrap footer-row">
   <div><strong>Lucky Roll13</strong><br>Training for children and adults in Kiryat Motzkin and the Krayot<br><a href="https://www.facebook.com/luckyRoll13/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/luckyroll13_boxing_jiujitsu/" target="_blank" rel="noopener">Instagram</a></div>
-  <div><strong><a href="/en/kiryat-motzkin/">Neve Ganim, Kiryat Motzkin</a></strong><br>26 Menachem Begin Street, Neve Ganim, Kiryat Motzkin, 2623175<br><a href="https://maps.google.com/?cid=8832126799717426719" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/ul?q=%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2026%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
-  <div><strong><a href="/en/goshen-kiryat-motzkin/">Matnas Goshen, Kiryat Motzkin</a></strong><br>23A KKL St., Kiryat Motzkin — inside Matnas Goshen<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%9E%D7%AA%D7%A0%D7%B4%D7%A1%20%D7%92%D7%95%D7%A9%D7%9F%2C%20%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%A7%D7%A7%D7%B4%D7%9C%2023%D7%90%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/he/live-map/directions/%D7%9E%D7%AA%D7%A0%D7%A1-%D7%92%D7%95%D7%A9%D7%9F-%D7%A9%D7%93%D7%A8%D7%95%D7%AA-%D7%A7%D7%A7%D7%9C-23%D7%90-%D7%A7%D7%A8%D7%99%D7%99%D7%AA-%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F?to=place.w.23003464.229903571.154337" target="_blank" rel="noopener">Waze</a></div>
-  <div><a href="tel:+972546420206"><bdi dir="ltr">054-642-0206</bdi></a><br><a href="mailto:just_shabi@luckyroll13.com"><bdi dir="ltr">just_shabi@luckyroll13.com</bdi></a><br><a href="/en/schedule/">Training Schedule</a> · <a href="/en/contact/">Contact</a><br><a href="/en/accessibility/">Accessibility Statement</a></div>
+  <div><strong><a href="/en/kiryat-motzkin/">Neve Ganim, Kiryat Motzkin</a></strong><br>26 Menachem Begin Street, Neve Ganim, Kiryat Motzkin, 2623175<br><a href="https://maps.google.com/?cid=8832126799717426719" aria-label="Google Maps — Neve Ganim, Kiryat Motzkin" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/ul?q=%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2026%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F&amp;navigate=yes" aria-label="Waze — Neve Ganim, Kiryat Motzkin" target="_blank" rel="noopener">Waze</a></div>
+  <div><strong><a href="/en/goshen-kiryat-motzkin/">Matnas Goshen, Kiryat Motzkin</a></strong><br>23A KKL St., Kiryat Motzkin — inside Matnas Goshen<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%9E%D7%AA%D7%A0%D7%B4%D7%A1%20%D7%92%D7%95%D7%A9%D7%9F%2C%20%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%A7%D7%A7%D7%B4%D7%9C%2023%D7%90%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F" aria-label="Google Maps — Matnas Goshen, Kiryat Motzkin" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/he/live-map/directions/%D7%9E%D7%AA%D7%A0%D7%A1-%D7%92%D7%95%D7%A9%D7%9F-%D7%A9%D7%93%D7%A8%D7%95%D7%AA-%D7%A7%D7%A7%D7%9C-23%D7%90-%D7%A7%D7%A8%D7%99%D7%99%D7%AA-%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F?to=place.w.23003464.229903571.154337" aria-label="Waze — Matnas Goshen, Kiryat Motzkin" target="_blank" rel="noopener">Waze</a></div>
+  <div><a href="tel:+972546420206"><bdi dir="ltr">054-642-0206</bdi></a><br><a href="mailto:just_shabi@luckyroll13.com"><bdi dir="ltr">just_shabi@luckyroll13.com</bdi></a><br><a href="/en/schedule/">Training Schedule</a> · <a href="/en/contact/">Contact</a><br><a href="/en/accessibility/">Accessibility Statement</a> · <a href="/en/contact/#privacy">Privacy</a></div>
 </div></footer>
 
 <a

@@ -1,4 +1,20 @@
 export const commonTranslations = {
+  "כל השדות חובה.": "All fields are required.",
+  "אולם בגין (נווה גנים)": "Begin Hall (Neve Ganim)",
+  "אימוני MMA וג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">8–14</bdi> מתקיימים בשני הסניפים. ג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">5–7</bdi> ואגרוף לנערים מתקיימים באולם בגין.": "MMA and BJJ for ages 8–14 are available at both locations. BJJ for ages 5–7 and Youth Boxing take place at Begin Hall.",
+  "22 בדצמבר 2026": "December 22, 2026",
+  "פנייה בנושא נגישות בדוא״ל": "Email us about accessibility",
+  "פרטיות באתר": "Privacy on this site",
+  "פרטיות והעדפות מדידה": "Privacy and analytics preferences",
+  "הגדרות המדידה בדפדפן הזה": "Analytics settings for this browser",
+  "ניתן לפנות אלינו גם בטלפון או בדוא״ל. לשאלות על שמירת המידע או לבקשת תיקון או מחיקה, כתבו לנו לכתובת": "You can also contact us by phone or email. For questions about data storage, corrections or deletion, email us at",
+  "טופסי הפנייה נשלחים דרך Netlify ונשמרים שם כדי שנוכל לחזור אליכם. בטופס לילדים יש להזין פרטי קשר של הורה או אפוטרופוס.": "Contact forms are submitted to and stored by Netlify so we can respond. For children, please enter a parent’s or guardian’s contact details.",
+  "אנו משתמשים ב־Google Analytics וב־Meta Pixel למדידת ביקורים, לחיצות ופניות. השירותים עשויים להשתמש בעוגיות ובמזהי מכשיר. אפשר לכבות את המדידה בדפדפן הזה. הבחירה תישמר בדפדפן ותחול מטעינת העמוד הבאה.": "We use Google Analytics and Meta Pixel to measure visits, clicks and enquiries. These services may use cookies and device identifiers. You can switch off analytics in this browser. Your choice is stored in the browser and takes effect on the next page load.",
+  "האתר מכבד גם את הגדרות הפרטיות של הדפדפן GPC ו־Do Not Track.": "This site also respects the Global Privacy Control (GPC) and Do Not Track browser signals.",
+  "מסירת הפרטים לבחירתכם. הפנייה תישמר ב־Netlify כדי שנוכל לחזור אליכם בנוגע לאימונים.": "Providing your details is optional. Netlify stores your enquiry so we can contact you about training.",
+  "נא למלא פרטי קשר של הורה או אפוטרופוס.": "Please use a parent’s or guardian’s contact details.",
+  "אנו פועלים לפי ת״י 5568 והנחיות WCAG במטרה להגיע לרמת נגישות AA. אנו בודקים את מבנה העמודים, הניווט במקלדת, הטפסים וניגודיות הצבעים. ייתכנו הבדלים בין דפדפנים ובין טכנולוגיות מסייעות.": "We aim for level AA accessibility, guided by Israeli Standard 5568 and WCAG. We check page structure, keyboard navigation, forms and colour contrast. The experience may vary between browsers and assistive technologies.",
+  "אגרוף אישי עם שבי": "Private boxing with Shabi",
   'דלגו לתוכן': 'Skip to content',
   'דף הבית': 'Home',
   'ג׳יו־ג׳יטסו ברזילאי': 'Brazilian Jiu-Jitsu',
@@ -159,12 +175,13 @@ export const commonTranslations = {
 
 export const pageTranslations = {
   home: {
+    "קבוצות אגרוף וג׳יו־ג׳יטסו וגם MMA לילדים ולנוער. האימונים באולם בגין, מנחם בגין 26, ובמתנ״ס גושן, קק״ל 23א׳. אימוני אגרוף אישיים עם שבי שילון בסטודיו בנווה גנים בימים ראשון עד שישי, <bdi dir=\"ltr\">07:00–14:30</bdi>, בתיאום מראש.": "Boxing, Brazilian Jiu-Jitsu and youth MMA at Begin Hall (26 Menachem Begin St.) and Goshen Community Center (23A KKL St.). Book private boxing with Shabi in Neve Ganim Sunday through Friday, 07:00–14:30, by appointment.",
+    "ראשון עד שישי, <bdi dir=\"ltr\">07:00–14:30</bdi> · סטודיו בנווה גנים · בתיאום מראש": "Sunday–Friday, <bdi dir=\"ltr\">07:00–14:30</bdi> · Neve Ganim studio · by appointment",
     "ג׳יו־ג׳יטסו מגיל 5 · MMA לגילאי <bdi dir=\"ltr\">8–14</bdi>": "Brazilian Jiu-Jitsu from age 5 · MMA for ages <bdi dir=\"ltr\">8–14</bdi>",
     "לגילאי <bdi dir=\"ltr\">8–14</bdi> באולם בגין ובמתנ״ס גושן": "For ages <bdi dir=\"ltr\">8–14</bdi> at Begin Hall and Goshen Community Center",
     "בימי שני וחמישי לילדים בגילי <bdi dir=\"ltr\">8–14</bdi> יש אימון MMA בשעה 17:00 וג׳יו־ג׳יטסו בשעה 17:45. קבוצת הבוגרים בג׳יו־ג׳יטסו מתחילה ב־18:30.": "On Mondays and Thursdays, kids aged <bdi dir=\"ltr\">8–14</bdi> train in MMA at 17:00 or BJJ at 17:45. Adult BJJ starts at 18:30.",
     "בחירת קבוצה ואימון ניסיון בגושן": "Choose a Goshen class and book a trial class",
     "אימון אגרוף אישי לנשים לחיזוק הביטחון העצמי ולפיתוח היכולת האישית. מתאים גם למתחילות.": "One-to-one Boxing for women to build confidence and develop skills. Beginners are welcome.",
-    "שישי, <bdi dir=\"ltr\">08:00–12:00</bdi> · סטודיו בנווה גנים · בתיאום מראש": "Friday, <bdi dir=\"ltr\">08:00–12:00</bdi> · Neve Ganim studio · by appointment",
     'בקרוב': 'Opening soon',
     'סניף חדש במתחם גשם SQUARE': 'New location at Geshem SQUARE',
     'שושנה דמארי 4, קריית מוצקין, קומה 2, יחידה 54.': '4 Shoshana Damari Street, Kiryat Motzkin, second floor, unit 54.',
@@ -288,6 +305,11 @@ export const pageTranslations = {
   },
 
   boxing: {
+    "כן. אפשר לתאם אימון אגרוף אישי עם שבי שילון בסטודיו בנווה גנים בימים ראשון עד שישי בשעות 07:00–14:30.": "Yes. Book one-on-one boxing with Shabi Shilon at the Neve Ganim studio Sunday through Friday between 07:00 and 14:30 by appointment.",
+    "אימוני הקבוצה מתקיימים באולם בגין, מנחם בגין 26, קריית מוצקין. את פרטי ההגעה לסטודיו בנווה גנים תקבלו משבי בתיאום האימון האישי.": "Group boxing is at Begin Hall, 26 Menachem Begin Street, Kiryat Motzkin. Shabi will share directions to the Neve Ganim studio when you book a private session.",
+    "רוצים לעבוד על המרחק, התזמון או היציאה אחרי רצף מכות? אפשר לתאם <a href=\"/personal-boxing/\">אגרוף אישי עם שבי</a> בסטודיו בנווה גנים בימים ראשון עד שישי, <bdi dir=\"ltr\">07:00–14:30</bdi>.": "Work on a specific part of your technique in a one-on-one session. <a href=\"/personal-boxing/\">Private boxing with Shabi</a> is available Sunday through Friday, <bdi dir=\"ltr\">07:00–14:30</bdi>, by appointment at the Neve Ganim studio.",
+    "מתנ״ס גושן · MMA לילדים וג׳יו־ג׳יטסו": "Goshen · Youth MMA and Brazilian Jiu-Jitsu",
+    "האגרוף מתקיים בנווה גנים. במתנ״ס גושן, קק״ל 23א׳, אפשר להתנסות בימי שני וחמישי ב־MMA לגילי 8–14 בשעה 17:00 או בג׳יו־ג׳יטסו לאותם גילים בשעה 17:45. אימון הג׳יו־ג׳יטסו לבוגרים מתחיל ב־18:30.": "Boxing takes place in Neve Ganim. On Mondays and Thursdays at Goshen Community Center, 23A KKL St., ages 8–14 can try MMA at 17:00 or Brazilian Jiu-Jitsu at 17:45. Adult Brazilian Jiu-Jitsu starts at 18:30.",
     "אפשר לקבוע אימון אגרוף אישי לנשים בסטודיו בנווה גנים. האימון מתאים גם למתחילות שרוצות ללמוד בקצב שלהן ולחזק את הביטחון העצמי.": "Book a one-to-one Boxing session for women at the Neve Ganim studio. Beginners can learn at their own pace and build confidence.",
     'אימוני אגרוף בקריית מוצקין והקריות | Lucky Roll13': 'Boxing Training in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימוני אגרוף בקריית מוצקין והקריות ב-Lucky Roll13': 'Boxing training in Kiryat Motzkin and Krayot at Lucky Roll13',
@@ -411,15 +433,16 @@ export const pageTranslations = {
   },
 
   'women-boxing': {
+    "אימון אגרוף אישי לנשים עם שבי שילון בסטודיו בנווה גנים, קריית מוצקין, בימים ראשון עד שישי 07:00–14:30 בתיאום מראש.": "One-to-one Boxing for women with Shabi Shilon at the Neve Ganim studio in Kiryat Motzkin Sunday through Friday, 07:00–14:30, by appointment.",
+    "האימונים מתקיימים בימים ראשון עד שישי 07:00–14:30 בסטודיו בנווה גנים, קריית מוצקין, בתיאום מראש. פרטי ההגעה יימסרו בעת התיאום.": "Sessions are Sunday through Friday, 07:00–14:30, at the Neve Ganim studio in Kiryat Motzkin, by appointment. We will share directions when you book.",
+    "ראשון עד שישי, <bdi dir=\"ltr\">07:00–14:30</bdi>": "Sunday–Friday, <bdi dir=\"ltr\">07:00–14:30</bdi>",
+    "איך שבי מלמד את הג׳אב": "How Shabi teaches the jab",
     "אגרוף אישי לנשים בקריית מוצקין": "Personal Boxing for women in Kiryat Motzkin",
     "אימון אגרוף אחד על אחד עם שבי שילון לחיזוק הביטחון העצמי ולפיתוח היכולת האישית. מתאים גם למתחילות.": "One-to-one Boxing with Shabi Shilon to build confidence and develop your skills. Beginners are welcome.",
-    "יום שישי, <bdi dir=\"ltr\">08:00–12:00</bdi>": "Friday, <bdi dir=\"ltr\">08:00–12:00</bdi>",
     "סטודיו בנווה גנים, קריית מוצקין": "Neve Ganim studio, Kiryat Motzkin",
     "בתיאום מראש": "by appointment",
     "התקשרי לשבי לתיאום אימון אישי": "Call Shabi to book a personal session",
     "פרטים על האימון האישי": "Personal training details",
-    "האימונים מתקיימים בימי שישי 08:00–12:00 בסטודיו בנווה גנים, קריית מוצקין, בתיאום מראש. פרטי ההגעה יימסרו בעת התיאום.": "Sessions are on Fridays, 08:00–12:00, at the Neve Ganim studio in Kiryat Motzkin, by appointment. We will share directions when you book.",
-    "אימון אגרוף אישי לנשים עם שבי שילון בסטודיו בנווה גנים, קריית מוצקין, בימי שישי 08:00–12:00 בתיאום מראש.": "One-to-one Boxing for women with Shabi Shilon at the Neve Ganim studio in Kiryat Motzkin on Fridays, 08:00–12:00, by appointment.",
     "אגרוף לנשים בקריות – שאלות נפוצות": "Women's Boxing in Krayot — frequently asked questions",
     "האם צריך ניסיון קודם?": "Do I need previous experience?",
     "אין צורך בניסיון קודם. האימון מותאם לרמה ולמטרות שלך.": "No. Each session is tailored to your level and goals.",
@@ -494,6 +517,8 @@ export const pageTranslations = {
   },
 
   bjj: {
+    "ג׳יו־ג׳יטסו לילדים בגושן": "Kids’ BJJ at Goshen",
+    "ג׳יו־ג׳יטסו לבוגרים בגושן": "Adult BJJ at Goshen",
     'ג׳יו־ג׳יטסו BJJ בקריית מוצקין והקריות | Lucky Roll13': 'BJJ in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימוני ג׳יו־ג׳יטסו ברזילאי BJJ בקריית מוצקין והקריות: Gi, No-Gi וגרפלינג למתחילים ולמתקדמים ב-Lucky Roll13.': 'Brazilian Jiu-Jitsu (BJJ) in Kiryat Motzkin and Krayot: Gi, No-Gi, and grappling for beginners and advanced students at Lucky Roll13.',
     'ג׳יו־ג׳יטסו BJJ בקריית מוצקין והקריות': 'Brazilian Jiu-Jitsu (BJJ) in Kiryat Motzkin and Krayot',
@@ -574,6 +599,17 @@ export const pageTranslations = {
   },
 
   kids: {
+    "שני וחמישי במתנ״ס גושן · גילי <bdi dir=\"ltr\">8–14</bdi>": "Goshen on Mondays and Thursdays · ages 8–14",
+    "ג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">5–7</bdi> בימי ראשון ורביעי <bdi dir=\"ltr\">18:00–18:45</bdi>,": "BJJ for ages 5–7 on Sundays and Wednesdays, 18:00–18:45,",
+    "ג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">8–14</bdi> בימים אלה <bdi dir=\"ltr\">18:45–19:30</bdi>,": "BJJ for ages 8–14 on the same days, 18:45–19:30,",
+    "ו־MMA לגילאי <bdi dir=\"ltr\">8–14</bdi> ביום שלישי <bdi dir=\"ltr\">14:30–15:30</bdi> וביום שישי <bdi dir=\"ltr\">12:00–13:00</bdi>.": "and MMA for ages 8–14 on Tuesdays 14:30–15:30 and Fridays 12:00–13:00.",
+    "MMA לגילאי <bdi dir=\"ltr\">8–14</bdi> בימי שני וחמישי <bdi dir=\"ltr\">17:00–17:45</bdi>,": "MMA for ages 8–14 on Mondays and Thursdays, 17:00–17:45,",
+    "וג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">8–14</bdi> בימים אלה <bdi dir=\"ltr\">17:45–18:30</bdi>.": "and BJJ for ages 8–14 on the same days, 17:45–18:30.",
+    "בימי ראשון ורביעי <bdi dir=\"ltr\">18:00–18:45</bdi>, ג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">8–14</bdi> בימים אלה <bdi dir=\"ltr\">18:45–19:30</bdi>,": "on Sundays and Wednesdays 18:00–18:45, BJJ for ages 8–14 meets on the same days 18:45–19:30,",
+    "ואימוני MMA לגילאי <bdi dir=\"ltr\">8–14</bdi> ביום שלישי <bdi dir=\"ltr\">14:30–15:30</bdi> וביום שישי <bdi dir=\"ltr\">12:00–13:00</bdi>.": "and MMA for ages 8–14 meets on Tuesdays 14:30–15:30 and Fridays 12:00–13:00.",
+    "אימוני MMA לגילאי <bdi dir=\"ltr\">8–14</bdi> בשעה <bdi dir=\"ltr\">17:00–17:45</bdi> וג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">8–14</bdi> בשעה <bdi dir=\"ltr\">17:45–18:30</bdi>.": "MMA for ages 8–14 from 17:00–17:45 and BJJ for ages 8–14 from 17:45–18:30.",
+    "אימוני MMA לגילאי <bdi dir=\"ltr\">8–14</bdi> מתקיימים בשני הסניפים. ג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">5–7</bdi> ואגרוף לנערים מתקיימים באולם בגין.": "MMA for ages 8–14 is available at both locations. BJJ for ages 5–7 and Youth Boxing take place at Begin Hall.",
+    "מתקיימים אימוני ג׳יו־ג׳יטסו לגילאי <bdi dir=\"ltr\">5–7</bdi>": "BJJ for ages 5–7 meets",
     'אומנויות לחימה לילדים בקריית מוצקין והקריות | Lucky Roll13': 'Martial Arts for Kids in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימוני ג׳יו־ג׳יטסו ו־MMA לילדים בקריית מוצקין והקריות, בשני סניפים וקבוצות לפי גיל, עם דגש על ביטחון עצמי, משמעת, כושר וטכניקה.': "Kids' BJJ and MMA at two Kiryat Motzkin locations, Begin Hall in Neve Ganim and Matnas Goshen, with age-based groups serving the Krayot.",
     'אימוני ג׳יו־ג׳יטסו לילדים': 'BJJ classes for Kids',
@@ -760,10 +796,10 @@ export const pageTranslations = {
   },
 
   adults: {
+    "אימוני האגרוף האישיים עם שבי מתקיימים בימים ראשון עד שישי בסטודיו בנווה גנים, קריית מוצקין, 07:00–14:30 בתיאום מראש. לאימונים במועדים נוספים ולפרטי הגעה, צרו קשר.": "Private boxing sessions with Shabi take place Sunday through Friday at the Neve Ganim studio in Kiryat Motzkin, 07:00–14:30, by appointment. Contact us for other times and directions.",
+    "ראשון עד שישי, <bdi dir=\"ltr\">07:00–14:30</bdi>:</strong> אימוני אגרוף אישיים עם שבי בסטודיו בנווה גנים, קריית מוצקין, בתיאום מראש. פרטי ההגעה יימסרו בעת התיאום.": "Sunday–Friday, <bdi dir=\"ltr\">07:00–14:30</bdi>:</strong> Private boxing with Shabi at the Neve Ganim studio in Kiryat Motzkin, by appointment. We will share directions when you book.",
     "קבוצת הנערים באגרוף ואימוני האגרוף התאילנדי": "the Youth Boxing group and Muay Thai sessions",
-    "ימי שישי, <bdi dir=\"ltr\">08:00–12:00</bdi>:</strong> אימונים אישיים בסטודיו בנווה גנים, קריית מוצקין, בתיאום מראש. פרטי ההגעה יימסרו בעת התיאום.": "Fridays, <bdi dir=\"ltr\">08:00–12:00</bdi>:</strong> Personal training at the Neve Ganim studio in Kiryat Motzkin, by appointment. We will share directions when you book.",
     "למועדים נוספים או כדי לבחור מאמן, תחום ומיקום, צרו קשר מראש. אפשר גם לבדוק את <a href=\"/schedule/#schedule-neve-ganim\">מערכת השעות של נווה גנים</a>, את <a href=\"/kiryat-motzkin/\">המיקום הראשי בקריית מוצקין</a> ואת <a href=\"/goshen-kiryat-motzkin/\">סניף גושן</a>.": "For other times or to choose a coach, discipline, and location, contact us first. You can also check the <a href=\"/schedule/#schedule-neve-ganim\">Neve Ganim schedule</a>, the <a href=\"/kiryat-motzkin/\">main Kiryat Motzkin location</a>, and the <a href=\"/goshen-kiryat-motzkin/\">Goshen location</a>.",
-    "אימוני יום שישי מתקיימים בסטודיו בנווה גנים, קריית מוצקין, 08:00–12:00 בתיאום מראש. לאימונים במועדים נוספים ולפרטי הגעה, צרו קשר.": "Friday sessions take place at the Neve Ganim studio in Kiryat Motzkin, 08:00–12:00, by appointment. Contact us for other times and directions.",
     "לנשים שמעדיפות אימון אחד על אחד, אפשר לתאם <a href=\"/women-boxing/#personal-boxing-women\">אימון אגרוף אישי לנשים</a> לחיזוק הביטחון העצמי ולפיתוח היכולת האישית.": "For women who prefer one-to-one coaching, <a href=\"/women-boxing/#personal-boxing-women\">personal Boxing sessions for women</a> can help you build confidence and develop your skills.",
     'אימונים אישיים באגרוף ו־BJJ בקריית מוצקין והקריות | Lucky Roll13': 'Personal Boxing &amp; BJJ in Kiryat Motzkin and Krayot | Lucky Roll13',
     'אימונים אישיים באגרוף וג׳יו־ג׳יטסו בקריית מוצקין והקריות, בהתאמה לרמה ולקצב האישי עם דגש על טכניקה, כושר והתקדמות.': 'Personal Boxing and BJJ training in Kiryat Motzkin and Krayot, tailored to your level and pace, with a focus on technique, fitness, and progress.',
@@ -1083,7 +1119,7 @@ export const pageTranslations = {
   },
 
   'kiryat-motzkin': {
-    "אימוני אגרוף אישיים לנשים בסטודיו בנווה גנים בימי שישי, <bdi dir=\"ltr\">08:00–12:00</bdi>, בתיאום מראש. האימונים מתאימים גם למתחילות.": "One-to-one Boxing for women at the Neve Ganim studio on Fridays, <bdi dir=\"ltr\">08:00–12:00</bdi>, by appointment. Beginners are welcome.",
+    "אימוני אגרוף אישיים לנשים בסטודיו בנווה גנים בימים ראשון עד שישי, <bdi dir=\"ltr\">07:00–14:30</bdi>, בתיאום מראש. האימונים מתאימים גם למתחילות.": "One-to-one Boxing for women at the Neve Ganim studio Sunday through Friday, <bdi dir=\"ltr\">07:00–14:30</bdi>, by appointment. Beginners are welcome.",
     'לשעות האימון ←': 'View class times →',
     'סניף נווה גנים בקריית מוצקין | אגרוף, BJJ ו-MMA | Lucky Roll13': 'Martial Arts in Neve Ganim, Kiryat Motzkin | Lucky Roll13',
     'סניף נווה גנים של Lucky Roll13 ברחוב מנחם בגין 26, קריית מוצקין: אגרוף, ג׳יו־ג׳יטסו BJJ, MMA לילדים, אגרוף לנשים ואימונים אישיים.': "Lucky Roll13's Neve Ganim location at 26 Menachem Begin St., Kiryat Motzkin: Boxing, Brazilian Jiu-Jitsu (BJJ), MMA for kids, Women's Boxing, and personal training.",
@@ -1149,6 +1185,7 @@ export const pageTranslations = {
   },
 
   contact: {
+    "<a href=\"/bjj/\">אימוני ג׳יו־ג׳יטסו</a>, <a href=\"/boxing/\">אגרוף</a>, <a href=\"/women-boxing/\">אגרוף אישי לנשים</a>, <a href=\"/mma/\">MMA לילדים</a> ואימוני ילדים מתקיימים בקריית מוצקין. ב<a href=\"/goshen-kiryat-motzkin/\">מתנ״ס גושן</a> מתקיימים בימי שני וחמישי אימוני MMA וג׳יו־ג׳יטסו לגילאי 8–14 ואימוני ג׳יו־ג׳יטסו לבוגרים.": "<a href=\"/bjj/\">Brazilian Jiu-Jitsu</a>, <a href=\"/boxing/\">Boxing</a>, <a href=\"/women-boxing/\">Private boxing for women</a>, <a href=\"/mma/\">Kids MMA</a> and other kids classes take place in Kiryat Motzkin. On Mondays and Thursdays, <a href=\"/goshen-kiryat-motzkin/\">Goshen Community Center</a> offers MMA and Brazilian Jiu-Jitsu for ages 8–14, plus Brazilian Jiu-Jitsu for adults.",
     'צרו קשר | Lucky Roll13 קריית מוצקין והקריות': 'Contact | Lucky Roll13 Kiryat Motzkin and Krayot',
     'צרו קשר עם Lucky Roll13 לקביעת אימון ניסיון ולקבלת פרטים על אימוני אומנויות לחימה בשני סניפים בקריית מוצקין: מנחם בגין 26 ומתנ״ס גושן, קק״ל 23א׳.': 'Contact Lucky Roll13 to book a trial class and learn about martial arts training at two Kiryat Motzkin locations: 26 Menachem Begin St. and Goshen Community Center, 23A KKL St.',
     'Lucky Roll13 בקריית מוצקין והקריות': 'Lucky Roll13 in Kiryat Motzkin and Krayot',
@@ -1174,7 +1211,6 @@ export const pageTranslations = {
     'הצהרת הנגישות של אתר Lucky Roll13, התאמות הנגישות שבוצעו ודרכי יצירת קשר בנושא נגישות.': 'The Lucky Roll13 website accessibility statement, accessibility measures, and ways to contact us about accessibility.',
     'אנו רואים חשיבות בהנגשת האתר והשירות לאנשים עם מוגבלות ופועלים לשיפור מתמשך של חוויית השימוש.': 'We believe it is important to make our website and services accessible to people with disabilities, and we work continuously to improve the experience.',
     'נגישות אתר האינטרנט': 'Website accessibility',
-    'התאמות הנגישות באתר בוצעו תוך הסתמכות על התקן הישראלי ת״י 5568 ועל הנחיות WCAG, במטרה לעמוד ברמת נגישות AA. האתר נבדק בכלים אוטומטיים ובבדיקות שימוש במקלדת, במחשב ובמכשירים ניידים.': 'Website accessibility measures were implemented with reference to Israeli Standard 5568 and the WCAG guidelines, with the aim of meeting Level AA. The site was tested with automated tools and through keyboard, desktop, and mobile use.',
     'התאמות שבוצעו באתר': 'Accessibility measures on the site',
     'מבנה סמנטי וכותרות מסודרות לצורך ניווט באמצעות טכנולוגיות מסייעות.': 'Semantic structure and ordered headings for navigation with assistive technologies.',
     'קישור לדילוג ישירות לתוכן המרכזי.': 'A skip link that goes directly to the main content.',
@@ -1198,8 +1234,8 @@ export const pageTranslations = {
   whatsapp: {
     home: 'Hi Lucky Roll13, I saw the website and would like more information about a trial class.',
     boxing: 'Hi Lucky Roll13, I saw the Boxing page and would like to book a trial class.',
-    'women-boxing': 'Hi Shabi, I would like to book one-to-one Boxing for women on Friday at the Neve Ganim studio.',
-    'women-personal-boxing': 'Hi Shabi, I would like to book one-to-one Boxing for women on Friday at the Neve Ganim studio.',
+    'women-boxing': 'Hi Shabi, I would like to book one-to-one Boxing for women at the Neve Ganim studio.',
+    'women-personal-boxing': 'Hi Shabi, I would like to book one-to-one Boxing for women at the Neve Ganim studio.',
     bjj: 'Hi Lucky Roll13, I would like more information about BJJ training.',
     kids: 'Hi Lucky Roll13, I would like information about martial arts classes for my child.',
     mma: 'Hi Lucky Roll13, I would like information about the MMA group for Kids and Youth.',

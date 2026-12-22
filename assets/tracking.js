@@ -17,7 +17,80 @@
     return;
   }
 
+  // Do not start either third-party library when the visitor opts out. The
+  // preference is local to this browser and never needed for a form or a link.
+  var browser = window.navigator || {};
+  var privacySignal = browser.globalPrivacyControl === true ||
+    browser.doNotTrack === '1' || window.doNotTrack === '1';
+  var preferenceKey = 'luckyroll13:analytics-disabled';
+  var disabled = false;
+  try {
+    disabled = window.localStorage.getItem(preferenceKey) === '1';
+  } catch (error) {
+    // Storage can be unavailable in a private browsing context.
+  }
+
+  var settings = document.getElementById('analytics-settings');
+  if (settings && settings.querySelector) {
+    var english = document.documentElement.lang === 'en';
+    var button = settings.querySelector('button');
+    var status = settings.querySelector('[role="status"]');
+    function updatePreferenceLabel(saved) {
+      button.hidden = privacySignal;
+      button.textContent = disabled
+        ? (english ? 'Allow analytics' : 'הפעלת מדידה')
+        : (english ? 'Turn off analytics' : 'כיבוי המדידה');
+      if (privacySignal) {
+        status.textContent = english ? 'Your browser has turned off analytics.' : 'המדידה כבויה לפי הגדרות הדפדפן שלך.';
+      } else {
+        status.textContent = disabled
+          ? (english ? 'Analytics preference: off.' : 'העדפת מדידה בדפדפן זה — כבויה.')
+          : (english ? 'Analytics preference: on.' : 'העדפת מדידה בדפדפן זה — פעילה.');
+        if (saved) status.textContent += english ? ' Saved for the next page load.' : ' הבחירה נשמרה ותיכנס לתוקף בטעינת העמוד הבאה.';
+      }
+    }
+    updatePreferenceLabel(false);
+    settings.hidden = false;
+    button.addEventListener('click', function changePreference() {
+      try {
+        if (disabled) window.localStorage.removeItem(preferenceKey);
+        else window.localStorage.setItem(preferenceKey, '1');
+        disabled = !disabled;
+        updatePreferenceLabel(true);
+      } catch (error) {
+        status.textContent = english
+          ? 'Could not save your choice. You can turn on Global Privacy Control in a supported browser.'
+          : 'לא ניתן לשמור את הבחירה. אפשר להפעיל GPC בדפדפן שתומך בכך.';
+      }
+    });
+  }
+
+  // Both external libraries can read the browser address. Skip loading them on
+  // unrecognised query strings instead of trying to redact a URL after sending.
+  var privateAddress = false;
+  new URLSearchParams(window.location.search).forEach(function (value, key) {
+    var campaign = /^utm_(source|medium|campaign|content|term|id)$/i.test(key);
+    var clickId = /^(gclid|gbraid|wbraid|fbclid|msclkid)$/i.test(key);
+    if (campaign && /^[a-z0-9_. ~\u0590-\u05ff-]{1,160}$/i.test(value) && !/\d{9}/.test(value)) return;
+    if (clickId && /^[a-z0-9_.~-]{1,512}$/i.test(value)) return;
+    privateAddress = true;
+  });
+  var hash = window.location.hash;
+  if (hash && (!/^#[a-z][a-z0-9_-]*$/i.test(hash) || !document.getElementById(hash.slice(1)))) privateAddress = true;
+  if (privacySignal || disabled || privateAddress) {
+    window.__luckyRoll13TrackingDisabled = true;
+    return;
+  }
+
   window.__luckyRoll13TrackingLoaded = true;
+
+  var pageAddress = window.location.origin + window.location.pathname;
+  var referringOrigin = '';
+  try {
+    if (document.referrer) referringOrigin = new URL(document.referrer).origin;
+  } catch (error) {
+    // A malformed referrer is not needed for measurement.
+  }
 
   var gaMeasurementId = 'G-P90EZYYDSS';
   var pixelId = '1404519714948556';
@@ -113,7 +186,10 @@
 
   if (!window.__luckyRoll13Ga4Initialized) {
     window.gtag('js', new Date());
-    window.gtag('config', gaMeasurementId);
+    window.gtag('config', gaMeasurementId, {
+      page_location: pageAddress + window.location.search,
+      page_referrer: referringOrigin
+    });
     window.__luckyRoll13Ga4Initialized = true;
   }
 
@@ -193,6 +269,9 @@
     if (!writeSessionItem(storage, trackedLeadStorageKey, '1')) return;
     removeSessionItem(storage, pendingLeadStorageKey);
 
+    // Ignore arbitrary values left by an earlier page or an old cached script.
+    var sourcePath = String(pendingLead.sourcePage || '').split(/[?#]/)[0];
+    if (!/^\/(en\/)?(kids|women-boxing)\/?$/.test(sourcePath)) sourcePath = '';
     var ga4LeadParameters = {
       send_to: gaMeasurementId,
       form_name: pendingLead.formName,
@@ -200,8 +279,8 @@
       interest: pendingLead.interest || '',
       preferred_location: pendingLead.preferredLocation || '',
       lead_source: 'website_form',
-      source_page: pendingLead.sourcePage || '',
-      page_location: window.location.href,
+      source_page: sourcePath,
+      page_location: pageAddress,
       transport_type: 'beacon'
     };
 
@@ -214,7 +293,7 @@
       form_language: pendingLead.language || '',
       interest: pendingLead.interest || '',
       preferred_location: pendingLead.preferredLocation || '',
-      page_url: pendingLead.sourcePage || window.location.href
+      page_url: sourcePath || pageAddress
     };
 
     window.fbq('track', 'Lead', metaLeadParameters, {
@@ -223,7 +302,7 @@
     window.fbq('track', 'Contact', {
       contact_method: 'website_form',
       form_name: pendingLead.formName,
-      page_url: pendingLead.sourcePage || window.location.href
+      page_url: sourcePath || pageAddress
     }, {
       eventID: pendingLead.id + '-contact'
     });
@@ -287,11 +366,14 @@
       return;
     }
 
+    // Count destinations without recording numbers, WhatsApp text or map queries.
+    var destination = url.protocol === 'tel:' ? 'tel:' : url.origin;
+    if (url.origin === window.location.origin) destination += url.pathname;
     if (clickEventName) {
       window.gtag('event', clickEventName, {
         send_to: gaMeasurementId,
-        link_url: link.href,
-        page_location: window.location.href,
+        link_url: destination,
+        page_location: pageAddress,
         transport_type: 'beacon'
       });
     }
@@ -299,8 +381,8 @@
     if (isTrialCta) {
       window.gtag('event', 'trial_booking_click', {
         send_to: gaMeasurementId,
-        link_url: link.href,
-        page_location: window.location.href,
+        link_url: destination,
+        page_location: pageAddress,
         transport_type: 'beacon'
       });
     }
@@ -333,8 +415,8 @@
 
       var ga4EventParameters = {
         send_to: gaMeasurementId,
-        link_url: link.href,
-        page_location: window.location.href,
+        link_url: destination,
+        page_location: pageAddress,
         transport_type: 'beacon'
       };
 
@@ -359,7 +441,7 @@
 
       window.fbq('track', 'Contact', {
         contact_method: contactMethod,
-        page_url: window.location.href
+        page_url: pageAddress
       }, {
         eventID: contactEventId
       });
@@ -401,7 +483,7 @@
           language: language,
           interest: interest,
           preferredLocation: preferredLocation,
-          sourcePage: window.location.pathname + window.location.search,
+          sourcePage: window.location.pathname,
           createdAt: Date.now()
         })
       );
@@ -413,7 +495,7 @@
       form_language: language,
       interest: interest,
       preferred_location: preferredLocation,
-      page_location: window.location.href,
+      page_location: pageAddress,
       transport_type: 'beacon'
     });
   });

@@ -25,16 +25,25 @@
   var campaign = {};
   var currentParams = new URLSearchParams(window.location.search);
 
-  campaignKeys.forEach(function (key) {
+  function validCampaign(value) {
+    return typeof value === 'string' && /^[a-z0-9_. ~\u0590-\u05ff-]{1,160}$/i.test(value) && !/\d{9}/.test(value);
+  }
+
+  if (!window.__luckyRoll13TrackingDisabled) campaignKeys.forEach(function (key) {
     var value = currentParams.get(key);
-    if (value) campaign[key] = value.slice(0, 160);
+    if (validCampaign(value)) campaign[key] = value;
   });
 
   try {
-    if (Object.keys(campaign).length) {
+    if (window.__luckyRoll13TrackingDisabled) {
+      window.sessionStorage.removeItem(campaignStorageKey);
+    } else if (Object.keys(campaign).length) {
       window.sessionStorage.setItem(campaignStorageKey, JSON.stringify(campaign));
     } else {
-      campaign = JSON.parse(window.sessionStorage.getItem(campaignStorageKey) || '{}');
+      var saved = JSON.parse(window.sessionStorage.getItem(campaignStorageKey) || '{}');
+      campaignKeys.forEach(function (key) {
+        if (saved && validCampaign(saved[key])) campaign[key] = saved[key];
+      });
     }
   } catch (error) {
     campaign = campaign || {};
@@ -69,11 +78,12 @@
   });
 
   function trackSeminarEvent(eventName, link) {
+    if (window.__luckyRoll13TrackingDisabled) return;
     var parameters = Object.assign({}, campaignParameters, {
-      page_location: window.location.href
+      page_location: window.location.origin + window.location.pathname
     });
 
-    if (link) parameters.link_url = link.href;
+    if (link) parameters.link_url = new URL(link.href, window.location.href).origin;
 
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, parameters);

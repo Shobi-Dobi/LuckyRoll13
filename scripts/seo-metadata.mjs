@@ -19,6 +19,14 @@ export const socialImageByRoute = {
     'צוות Lucky Roll13 באולם האימונים',
     'The Lucky Roll13 team at the training gym'
   ),
+  'personal-boxing': image(
+    '/assets/images/boxing-hero-1200.webp',
+    'image/webp',
+    1200,
+    1403,
+    'תרגול מרחק ותזמון באימון אגרוף של Lucky Roll13',
+    'Practising range and timing during a Lucky Roll13 boxing session'
+  ),
   boxing: image(
     '/assets/images/boxing-hero.jpeg',
     'image/jpeg',
@@ -186,11 +194,11 @@ export const pageMetadataOverrides = {
   'women-boxing': {
     he: {
       title: 'אגרוף אישי לנשים בקריית מוצקין | Lucky Roll13',
-      description: 'אימון אגרוף אישי לנשים עם שבי שילון בסטודיו בנווה גנים, קריית מוצקין. ימי שישי 08:00–12:00 בתיאום מראש, לחיזוק הביטחון העצמי ופיתוח היכולת.'
+      description: 'אימון אגרוף אישי לנשים עם שבי שילון בסטודיו בנווה גנים, קריית מוצקין. ראשון עד שישי 07:00–14:30 בתיאום מראש, לחיזוק הביטחון העצמי ופיתוח היכולת.'
     },
     en: {
       title: "Personal Boxing for Women in Kiryat Motzkin | Lucky Roll13",
-      description: "One-to-one Boxing with Shabi Shilon at the Neve Ganim studio, Kiryat Motzkin. Fridays 08:00–12:00 by appointment. Build confidence and develop skills."
+      description: "Private boxing for women with Shabi Shilon at the Neve Ganim studio in Kiryat Motzkin. Sunday–Friday, 07:00–14:30 by appointment."
     }
   },
   kids: {

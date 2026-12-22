@@ -10,15 +10,16 @@ import { renderSitemap } from './sitemap-data.mjs';
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDirectory, '..');
 const productionOrigin = 'https://luckyroll13.com';
-const styleAssetVersion = '20261222-1';
-const scriptAssetVersion = '20261220-1';
-const trackingAssetVersion = '20261101-1';
-const eventScriptAssetVersion = '20260928-1';
+const styleAssetVersion = '20261222-2';
+const scriptAssetVersion = '20261222-2';
+const trackingAssetVersion = '20261222-2';
+const eventScriptAssetVersion = '20261222-2';
 
 const serviceGuideRoutes = new Set(['boxing', 'women-boxing', 'bjj', 'kids', 'mma', 'adults']);
 
 const routes = [
   { key: 'home', he: '/', en: '/en/', file: 'index.html' },
+  { key: 'personal-boxing', he: '/personal-boxing/', en: '/en/personal-boxing/', file: 'personal-boxing/index.html', staticBilingual: true },
   { key: 'boxing', he: '/boxing/', en: '/en/boxing/', file: 'boxing/index.html' },
   { key: 'women-boxing', he: '/women-boxing/', en: '/en/women-boxing/', file: 'women-boxing/index.html' },
   { key: 'bjj', he: '/bjj/', en: '/en/bjj/', file: 'bjj/index.html' },
@@ -308,10 +309,6 @@ function addLanguageSeo(html, route, language) {
   html = html.replace(/(<meta\b(?=[^>]*property=["']og:locale["'])(?=[^>]*content=["'])[^>]*content=["'])[^"']*(["'][^>]*>)/i, `$1${english ? 'en_US' : 'he_IL'}$2`);
   html = html.replace(/"inLanguage"\s*:\s*"he-IL"/g, `"inLanguage":"${english ? 'en-US' : 'he-IL'}"`);
 
-  if (!html.includes("document.documentElement.classList.add('js-enabled')")) {
-    html = html.replace(/<head([^>]*)>/i, `<head$1>\n  <script>document.documentElement.classList.add('js-enabled');</script>`);
-  }
-
   html = html.replace(/\/assets\/style\.css(?:\?v=[^"']*)?/g, `/assets/style.css?v=${styleAssetVersion}`);
   html = html.replace(/\/assets\/site\.js(?:\?v=[^"']*)?/g, `/assets/site.js?v=${scriptAssetVersion}`);
   html = html.replace(/\/assets\/events\.css(?:\?v=[^"']*)?/g, `/assets/events.css?v=${styleAssetVersion}`);
@@ -368,7 +365,7 @@ function translateEnglish(html, route) {
   for (const [hebrew, english] of translations) html = html.split(hebrew).join(english);
   html = html.replace(/<span aria-hidden="true">←<\/span>/g, '<span aria-hidden="true">→</span>');
 
-  html = html.replace(/href=(["'])\/(boxing|women-boxing|bjj|kids|mma|adults|about|collaborations|events|javier-zaruski-seminar|kiryat-motzkin|goshen-kiryat-motzkin|schedule|contact|accessibility|guide)\//g, 'href=$1/en/$2/');
+  html = html.replace(/href=(["'])\/(personal-boxing|boxing|women-boxing|bjj|kids|mma|adults|about|collaborations|events|javier-zaruski-seminar|kiryat-motzkin|goshen-kiryat-motzkin|schedule|contact|accessibility|guide)\//g, 'href=$1/en/$2/');
   html = html.replace(/href=(["'])\/\1/g, 'href=$1/en/$1');
   html = html.replace(/action=(["'])\/thank-you\.html\1/g, 'action=$1/en/thank-you/$1');
   html = html.replace(/name=(["'])language\1\s+value=(["'])he\2/g, 'name=$1language$1 value=$2en$2');

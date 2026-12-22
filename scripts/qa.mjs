@@ -12,6 +12,7 @@ const failures = [];
 const primaryPages = [
   ['index.html', 'https://luckyroll13.com/'],
   ['bjj/index.html', 'https://luckyroll13.com/bjj/'],
+  ['personal-boxing/index.html', 'https://luckyroll13.com/personal-boxing/'],
   ['boxing/index.html', 'https://luckyroll13.com/boxing/'],
   ['women-boxing/index.html', 'https://luckyroll13.com/women-boxing/'],
   ['kids/index.html', 'https://luckyroll13.com/kids/'],
@@ -263,9 +264,18 @@ for (const [day, sessions] of [['sunday', sundaySessions], ['wednesday', wednesd
   if (sessions.some((session) => session.service === 'bjj' && session.time === '20:30–21:30')) fail(`central data: ${day} adult evening BJJ at Begin Hall has ended`);
 }
 if (fridaySessions.some((session) => session.service === 'women-boxing')) fail('central data: the inactive Friday women-only boxing class is still listed');
-if (!fridaySessions.some((session) => session.time === '07:00–14:30' && session.service === 'personalBoxing' &&
-  session.audience.he.includes('בתיאום מראש') && session.audience.en.includes('By appointment'))) {
-  fail('central data: Friday private boxing must include the studio availability from 07:00 to 14:30 by appointment');
+const privateBoxingDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+for (const day of privateBoxingDays) {
+  const sessions = daySessions(locations.kiryatMotzkin, day.toLowerCase()).filter((session) => session.service === 'personalBoxing');
+  const [session] = sessions;
+  if (sessions.length !== 1 || session.time !== '07:00–14:30' ||
+    !session.audience.he.includes('בתיאום מראש') || !session.audience.en.includes('By appointment') ||
+    !session.training.he.includes('בנווה גנים') || !session.training.en.includes('Neve Ganim')) {
+    fail(`central data: ${day} private boxing must be in Neve Ganim from 07:00 to 14:30 by appointment`);
+  }
+}
+if (daySessions(locations.kiryatMotzkin, 'saturday').some((session) => session.service === 'personalBoxing')) {
+  fail('central data: private boxing must not be listed on Saturday');
 }
 if (!fridaySessions.some((session) => session.time === '10:00–12:00' && session.training.he === 'מזרן פתוח' && session.training.en === 'Open mat' && session.audience.he === 'פתוח לכולם' && session.audience.en === 'Open to everyone' && session.service === 'bjj')) fail('central data: Friday 10:00–12:00 open mat must be open to everyone at Neve Ganim');
 
@@ -414,8 +424,8 @@ for (const [file, expectedCanonical] of allIndexablePages) {
     const expectedPath = isEnglish ? (path === '/' ? '/en/' : `/en${path}`) : path;
     if (!navigationMarkup.includes(`href="${expectedPath}"`)) fail(`${file}: navigation is missing ${expectedPath}`);
   }
-  if (!html.includes(`/assets/style.css?v=20261222-1`) || !html.includes(`/assets/site.js?v=20261220-1`)) fail(`${file}: missing current shared asset cache version`);
-  if (!html.includes(`/assets/tracking.js?v=20261101-1`)) fail(`${file}: missing current tracking asset cache version`);
+  if (!html.includes(`/assets/style.css?v=20261222-2`) || !html.includes(`/assets/site.js?v=20261222-2`)) fail(`${file}: missing current shared asset cache version`);
+  if (!html.includes(`/assets/tracking.js?v=20261222-2`)) fail(`${file}: missing current tracking asset cache version`);
   if (!html.includes(businessData.displayPhone)) fail(`${file}: shared footer does not show the normalized phone number`);
   if (!html.includes(`href="mailto:${businessData.email}"`) || !html.includes(businessData.email)) fail(`${file}: shared footer does not show the approved direct email link`);
   const telephoneLinks = [...html.matchAll(/href=["'](tel:[^"']+)["']/gi)].map((match) => match[1]);
@@ -816,27 +826,39 @@ const approvedBjjSpellingParagraph = 'באתר Lucky Roll13, המונחים BJJ 
 const bjjMainText = plainText(readFileSync(resolve(root, 'bjj/index.html'), 'utf8').match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] || '');
 if (countOccurrences(bjjMainText, approvedBjjSpellingParagraph) !== 0) fail('bjj/index.html: obsolete search-spelling paragraph must be removed');
 
-for (const file of ['women-boxing/index.html', 'en/women-boxing/index.html']) {
+for (const file of ['women-boxing/index.html', 'en/women-boxing/index.html', 'personal-boxing/index.html', 'en/personal-boxing/index.html']) {
   const html = readFileSync(resolve(root, file), 'utf8');
+  const english = file.startsWith('en/');
+  const women = file.includes('women-boxing/');
+  const schedule = plainText(html.match(/<p class="(?:women-schedule|pb-time)">[\s\S]*?<\/p>/)?.[0] || '');
   const timeRanges = [...html.matchAll(/\b\d{2}:\d{2}–\d{2}:\d{2}\b/g)].map((match) => match[0]);
-  if (!timeRanges.includes('08:00–12:00') || timeRanges.some((time) => time !== '08:00–12:00')) fail(`${file}: personal Boxing must show the Friday 08:00–12:00 availability`);
-  const socialImage = 'https://luckyroll13.com/assets/images/women-boxing-social-20261021.jpg';
-  if (meta(html, 'property', 'og:image') !== socialImage || meta(html, 'name', 'twitter:image') !== socialImage) fail(`${file}: optimized women-boxing social image is missing`);
-  if (meta(html, 'property', 'og:image:type') !== 'image/jpeg' || meta(html, 'property', 'og:image:width') !== '1200' || meta(html, 'property', 'og:image:height') !== '630') fail(`${file}: women-boxing social image dimensions or type are missing`);
+  if (
+    !schedule.includes(english ? 'Sunday–Friday' : 'ראשון עד שישי') ||
+    !schedule.includes('07:00–14:30') ||
+    !schedule.toLowerCase().includes(english ? 'by appointment' : 'בתיאום מראש') ||
+    !schedule.includes(english ? 'Neve Ganim' : 'בנווה גנים') ||
+    (women && timeRanges.some((time) => time !== '07:00–14:30'))
+  ) fail(`${file}: personal Boxing must show Sunday–Friday 07:00–14:30 by appointment in Neve Ganim`);
   const schemas = flattenSchemas(jsonLd(html, file));
   const services = schemas.filter((schema) => schema['@type'] === 'Service');
   const [service] = services;
+  const hours = service?.hoursAvailable;
   if (
     services.length !== 1 ||
-    !service?.url?.endsWith('#personal-boxing-women') ||
-    service?.hoursAvailable?.['@type'] !== 'OpeningHoursSpecification' ||
-    service.hoursAvailable.dayOfWeek !== 'https://schema.org/Friday' ||
-    service.hoursAvailable.opens !== '08:00' ||
-    service.hoursAvailable.closes !== '12:00'
+    !service?.url?.endsWith(women ? '#personal-boxing-women' : '/personal-boxing/') ||
+    hours?.['@type'] !== 'OpeningHoursSpecification' ||
+    !Array.isArray(hours.dayOfWeek) ||
+    hours.dayOfWeek.length !== privateBoxingDays.length ||
+    !privateBoxingDays.every((day) => hours.dayOfWeek.includes('https://schema.org/' + day)) ||
+    hours.opens !== '07:00' ||
+    hours.closes !== '14:30'
   ) {
-    fail(`${file}: personal Boxing Service schema must publish Friday 08:00–12:00 availability`);
+    fail(`${file}: personal Boxing Service schema must publish Sunday–Friday 07:00–14:30 availability`);
   }
-  const english = file.startsWith('en/');
+  if (!women) continue;
+  const socialImage = 'https://luckyroll13.com/assets/images/women-boxing-social-20261021.jpg';
+  if (meta(html, 'property', 'og:image') !== socialImage || meta(html, 'name', 'twitter:image') !== socialImage) fail(`${file}: optimized women-boxing social image is missing`);
+  if (meta(html, 'property', 'og:image:type') !== 'image/jpeg' || meta(html, 'property', 'og:image:width') !== '1200' || meta(html, 'property', 'og:image:height') !== '630') fail(`${file}: women-boxing social image dimensions or type are missing`);
   const personalTrainingLink = english ? '/en/adults/' : '/adults/';
   const appointment = english ? 'by appointment' : 'בתיאום מראש';
   const studio = english ? 'Neve Ganim studio' : 'סטודיו בנווה גנים';
@@ -993,7 +1015,7 @@ if (seminarRecapSchema?.primaryImageOfPage?.url !== 'https://luckyroll13.com/ass
 if (seminarHtml.includes('"offers"')) fail('seminar: completed event archive still exposes an Offer');
 if (seminarHtml.includes('data-event-sales') || seminarHtml.includes('data-pricing')) fail('seminar: stale registration or pricing markup remains');
 if (!seminarHtml.includes('<section class="section" data-event-history>')) fail('seminar: visible historical message is missing from server-rendered HTML');
-if (!seminarHtml.includes('/assets/events.js?v=20260928-1') || !seminarHtml.includes('/assets/events.css?v=20261222-1')) fail('seminar: current event archive assets are not loaded');
+if (!seminarHtml.includes('/assets/events.js?v=20261222-2') || !seminarHtml.includes('/assets/events.css?v=20261222-2')) fail('seminar: current event archive assets are not loaded');
 if (!seminarHtml.includes('<li><a href="/events/">סמינרים ואירועים</a></li>')) fail('seminar: missing events breadcrumb');
 if (meta(seminarHtml, 'property', 'og:image') !== 'https://luckyroll13.com/assets/images/javier-zaruski-jiu-jitsu-seminar-group-1280.webp') fail('seminar: recap group photo is not the social image');
 const eventGallery = seminarHtml.match(/<div class="event-recap-gallery"[\s\S]*?<\/div>\s*<article class="event-video-card"/i)?.[0] || '';
@@ -1040,7 +1062,7 @@ if (Object.hasOwn(seminarVideo || {}, 'contentUrl')) fail('seminar: VideoObject 
 const tracking = readFileSync(resolve(root, 'assets/tracking.js'), 'utf8');
 const events = readFileSync(resolve(root, 'assets/events.js'), 'utf8');
 
-function simulateTrackingBoot(pageUrl) {
+function simulateTrackingBoot(pageUrl, { navigator = {}, localStorage, settings, referrer = '' } = {}) {
   const gaEvents = [];
   const metaEvents = [];
   const handlers = {};
@@ -1048,11 +1070,13 @@ function simulateTrackingBoot(pageUrl) {
   const document = {
     documentElement: { lang: 'he' },
     head: { appendChild: (node) => appendedScripts.push(node) },
-    getElementById: () => null,
+    referrer,
+    getElementById: (id) => id === 'analytics-settings' ? settings : null,
     createElement: () => ({}),
     addEventListener: (type, handler) => { handlers[type] = handler; }
   };
   const window = {
+    navigator, localStorage,
     location: new URL(pageUrl),
     dataLayer: [],
     gtag: (...args) => gaEvents.push(args),
@@ -1300,6 +1324,44 @@ for (const nonProductionUrl of [
   if (Object.keys(nonProductionRuntime.handlers).length) fail(`tracking runtime: ${nonProductionUrl} bound analytics event handlers`);
 }
 
+// The browser setting must work before any external script or listener is installed.
+const privacyOrigin = 'https://luckyroll13.com';
+const localChoices = new Map();
+const localStorage = {
+  getItem: (key) => localChoices.get(key) || null,
+  setItem: (key, value) => localChoices.set(key, value),
+  removeItem: (key) => localChoices.delete(key)
+};
+const toggle = { addEventListener(type, listener) { if (type === 'click') this.activate = listener; } };
+const preferenceStatus = {};
+const settings = { hidden: true, querySelector: (selector) => selector === 'button' ? toggle : preferenceStatus };
+simulateTrackingBoot(privacyOrigin + '/contact/', { localStorage, settings });
+if (settings.hidden || !toggle.activate) fail('privacy: preference control unavailable');
+toggle.activate?.();
+for (const runtime of [
+  simulateTrackingBoot(privacyOrigin + '/kids/', { localStorage }),
+  simulateTrackingBoot(privacyOrigin + '/', { navigator: { globalPrivacyControl: true } }),
+  simulateTrackingBoot(privacyOrigin + '/', { navigator: { doNotTrack: '1' } }),
+  simulateTrackingBoot(privacyOrigin + '/?email=sample%40example.com'),
+  simulateTrackingBoot(privacyOrigin + '/?utm_content=sample%40example.com'),
+  simulateTrackingBoot(privacyOrigin + '/?utm_source=123456789'),
+  simulateTrackingBoot(privacyOrigin + '/#private=value')
+]) {
+  if (!runtime.window.__luckyRoll13TrackingDisabled || runtime.appendedScripts.length ||
+      runtime.gaEvents.length || runtime.metaEvents.length || Object.keys(runtime.handlers).length)
+    fail('privacy: tracking active despite opt-out or unrecognised URL data');
+}
+simulateTrackingBoot(privacyOrigin + '/en/contact/', { localStorage, settings });
+toggle.activate?.();
+const validLanding = privacyOrigin + '/personal-boxing/?utm_source=instagram&utm_campaign=private_boxing';
+const campaignBoot = simulateTrackingBoot(validLanding, { localStorage, referrer: 'https://example.com/private/?name=sample' });
+const campaignConfig = campaignBoot.gaEvents.find(([type]) => type === 'config')?.[2];
+if (campaignConfig?.page_location !== validLanding || campaignConfig?.page_referrer !== 'https://example.com')
+  fail('privacy: expected campaign attribution and an origin-only referrer');
+const campaignForm = simulateFormSubmission({ includeNetlifyAttribute: true, hiddenFormName: 'kids-lead', pageUrl: privacyOrigin + '/kids/?utm_medium=organic' });
+if (JSON.parse(campaignForm.storage.get('luckyroll13:pending-form-lead') || 'null')?.sourcePage !== '/kids/')
+  fail('privacy: pending lead must store only the page path');
+
 const contactRuntime = simulateContactTracking();
 contactRuntime.click('https://wa.me/972546420206?text=test');
 contactRuntime.click('tel:+972546420206');
@@ -1307,6 +1369,8 @@ contactRuntime.click(businessData.googleMaps);
 contactRuntime.click(locations.goshenKiryatMotzkin.mapUrl);
 contactRuntime.click(locations.goshenKiryatMotzkin.wazeUrl);
 contactRuntime.click('https://wa.me/972546420206?text=trial', { trial: true });
+if (contactRuntime.gaEvents.some((entry) => /[?#]|972546420206/.test(entry[2]?.link_url || '')))
+  fail('privacy: contact event leaked query text, fragment or a phone number');
 const runtimeGaNames = contactRuntime.gaEvents
   .filter((entry) => entry[0] === 'event')
   .map((entry) => entry[1]);
@@ -1458,7 +1522,7 @@ const pastMarkup = eventsHubHtml.match(/<div class="events-list past-events-list
 if (upcomingMarkup.includes('data-event-card')) fail('events hub: completed seminar remains in upcoming events');
 if (!pastMarkup.includes('featured-event-card is-past-event') || !pastMarkup.includes('>לסיכום ולתמונות')) fail('events hub: static recap card is missing from past events');
 if (!eventsHubHtml.includes('data-upcoming-empty><') || !eventsHubHtml.includes('data-past-empty hidden')) fail('events hub: static empty states are incorrect');
-if (!eventsHubHtml.includes('/assets/events.js?v=20260928-1') || !eventsHubHtml.includes('/assets/events.css?v=20261222-1')) fail('events hub: current event archive assets are not loaded');
+if (!eventsHubHtml.includes('/assets/events.js?v=20261222-2') || !eventsHubHtml.includes('/assets/events.css?v=20261222-2')) fail('events hub: current event archive assets are not loaded');
 if (!eventsHubHtml.includes('מבחני דרגה')) fail('events hub: missing future grade-test scope');
 
 const englishEventsHubHtml = readFileSync(resolve(root, 'en/events/index.html'), 'utf8');
@@ -1468,8 +1532,8 @@ if (!englishEventsHubHtml.includes('data-upcoming-empty><') || !englishEventsHub
 const notFoundHtml = readFileSync(resolve(root, '404.html'), 'utf8');
 if (!notFoundHtml.includes('<meta name="robots" content="noindex,follow">')) fail('404.html: must remain noindex,follow');
 if (/rel=["']canonical["']/i.test(notFoundHtml)) fail('404.html: must not declare a canonical URL');
-if (!notFoundHtml.includes("document.documentElement.classList.add('js-enabled')")) fail('404.html: missing progressive-enhancement initializer');
-if (!notFoundHtml.includes('/assets/style.css?v=20261222-1') || !notFoundHtml.includes('/assets/site.js?v=20261220-1')) fail('404.html: shared asset versions are stale');
+if (!readFileSync(resolve(root, 'assets/site.js'), 'utf8').includes("document.documentElement.classList.add('js-enabled')")) fail('site.js: missing progressive-enhancement initializer');
+if (!notFoundHtml.includes('/assets/style.css?v=20261222-2') || !notFoundHtml.includes('/assets/site.js?v=20261222-2')) fail('404.html: shared asset versions are stale');
 if (!notFoundHtml.includes('/assets/images/luckyroll13-header-logo-1200.webp') || !notFoundHtml.includes('width="1200" height="292"')) fail('404.html: current header logo is missing');
 if (notFoundHtml.includes('/assets/images/luckyroll13-header-logo-480.webp')) fail('404.html: previous header logo remains');
 if (notFoundHtml.includes('src="/assets/images/luckyroll13-header-logo.webp"')) fail('404.html: oversized 1431px header logo remains');
@@ -1677,6 +1741,11 @@ for (const { file, name, language, action } of [
   if (!new RegExp(`<input\\b[^>]*name=["']form-name["'][^>]*value=["']${name}["']`, 'i').test(form.inner)) fail(`${file}: ${name} form-name field is missing`);
   if (!new RegExp(`<input\\b[^>]*name=["']language["'][^>]*value=["']${language}["']`, 'i').test(form.inner)) fail(`${file}: ${name} language field is missing`);
   if (!/<input\b[^>]*name=["']bot-field["']/i.test(form.inner)) fail(`${file}: ${name} honeypot field is missing`);
+  if (!form.attributes['aria-labelledby'] || !form.attributes['aria-describedby'])
+    fail(`${file}: missing form label or required-field instructions`);
+  if (!/<p\s+hidden>\s*<label>[^<]*<input\b[^>]*name="bot-field"[^>]*tabindex="-1"/i.test(form.inner))
+    fail(`${file}: spam filter must be outside the keyboard order and accessibility tree`);
+  if (!form.inner.includes('/contact/#privacy')) fail(`${file}: missing privacy information next to form`);
   if (name === 'kids-lead') {
     if (!/<select\b[^>]*name=["']preferred-location["'][^>]*required/i.test(form.inner)) fail(`${file}: kids form needs a required preferred location`);
     if (!/<select\b[^>]*name=["']interest["'][^>]*required/i.test(form.inner)) fail(`${file}: kids form needs a required training interest`);
@@ -1749,7 +1818,7 @@ if (!/html\.js-enabled\s+\.links\.is-open\s*\{[^}]*display:\s*flex/i.test(styles
 if (!bilingualBuildScript.includes('/assets/images/luckyroll13-header-logo-1200.webp') || bilingualBuildScript.includes('class="logo" src="/assets/images/luckyroll13-header-logo-480.webp"')) {
   fail('bilingual build: current header logo is not preserved');
 }
-if (!bilingualBuildScript.includes("const styleAssetVersion = '20261222-1'") || !bilingualBuildScript.includes("const scriptAssetVersion = '20261220-1'")) {
+if (!bilingualBuildScript.includes("const styleAssetVersion = '20261222-2'") || !bilingualBuildScript.includes("const scriptAssetVersion = '20261222-2'")) {
   fail('bilingual build: current style and script cache versions are not preserved');
 }
 if (!bilingualBuildScript.includes('accessibility|guide') || !bilingualTranslations.includes("'למדריך לבחירת אומנות לחימה': 'Read the martial arts selection guide'")) {
@@ -1828,6 +1897,31 @@ const englishEventGallery = englishSeminarHtml.match(/<div class="event-recap-ga
 if ((englishEventGallery.match(/<figure\b/gi) || []).length !== 7) fail('English seminar: expected seven-image recap gallery');
 if (!englishSeminarHtml.includes('<section class="section" data-event-history>') || !englishSeminarHtml.includes('Registration and payment details were removed')) fail('English seminar: visible archive state is missing');
 if (!englishSeminarHtml.includes('IBJJF Adult Black Belt World Champion') || !englishSeminarHtml.includes('7× ADCC Open Champion')) fail('English seminar: approved achievements are missing');
+
+// Keep the published static site compatible with a policy that blocks inline JavaScript.
+const headers = readFileSync(resolve(root, '_headers'), 'utf8');
+const policy = headers.match(/^\s*Content-Security-Policy:\s*(.+)$/mi)?.[1] || '';
+for (const rule of ["default-src 'self'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'", "form-action 'self'", "script-src-attr 'none'"]) {
+  if (!policy.split(';').some((part) => part.trim() === rule)) fail(`headers: missing ${rule}`);
+}
+if (!policy.includes("script-src 'self'") || /script-src[^;]*(?:unsafe-|\*)/.test(policy)) fail('headers: unsafe script permissions');
+for (const header of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy: strict-origin', 'Strict-Transport-Security: max-age=31536000']) {
+  if (!headers.includes(header)) fail(`headers: missing ${header}`);
+}
+const publicFiles = [...allIndexablePages.map(([file]) => file), 'thank-you.html', 'en/thank-you/index.html', '404.html', 'blog.html'];
+for (const file of publicFiles) {
+  const html = readFileSync(resolve(root, file), 'utf8');
+  if (/<script\b(?![^>]*\b(?:src="\/assets\/|type="application\/ld\+json"))|<\w+\b[^>]*\son[a-z]+\s*=/i.test(html))
+    fail(`${file}: inline script, handler or unapproved script source`);
+  if (/user-scalable\s*=\s*no|maximum-scale\s*=\s*1\b/i.test(html)) fail(`${file}: must allow page zoom`);
+  if (!html.includes('/accessibility/')) fail(`${file}: missing accessibility link`);
+  if (file.includes('thank-you') && !html.includes('class="back-link"')) fail(`${file}: missing text return link`);
+  if (html.includes('id="primary-navigation"')) {
+    if (!/<a\b[^>]*href="#main"/.test(html) || !/<main\b[^>]*id="main"/.test(html)) fail(`${file}: missing direct skip target`);
+    const names = [...html.matchAll(/aria-label="((?:Google Maps|Waze) — [^"]+)"/g)].map((match) => match[1]);
+    if (new Set(names).size < 4) fail(`${file}: directions must identify service and location`);
+  }
+}
 
 if (failures.length) {
   console.error(`QA failed with ${failures.length} issue(s):`);

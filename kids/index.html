@@ -2,7 +2,6 @@
 
 <html lang="he" dir="rtl">
 <head>
-  <script>document.documentElement.classList.add('js-enabled');</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 
@@ -31,8 +30,8 @@
 <meta property="og:image:alt" content="ילדים באימון אומנויות לחימה ב־Lucky Roll13">
 
 <link href="/assets/logo.png" rel="icon"/>
-<link href="/assets/style.css?v=20261222-1" rel="stylesheet"/>
-<script defer src="/assets/tracking.js?v=20261101-1"></script><script defer src="/assets/site.js?v=20261220-1"></script>
+<link href="/assets/style.css?v=20261222-2" rel="stylesheet"/>
+<script defer src="/assets/tracking.js?v=20261222-2"></script><script defer src="/assets/site.js?v=20261222-2"></script>
 <link as="image" href="/assets/images/kids-hero-960.webp" media="(max-width: 720px)" rel="preload"/>
 <link as="image" href="/assets/images/kids-hero-1600.webp" media="(min-width: 721px)" rel="preload"/>
 
@@ -652,34 +651,35 @@
   <div class="wrap">
     <div class="contact">
       <div class="eyebrow">אימון ניסיון לילדים</div>
-      <h2>רוצים לבדוק איזו קבוצה מתאימה לילד או לילדה?</h2>
+      <h2 id="lead-form-title">רוצים לבדוק איזו קבוצה מתאימה לילד או לילדה?</h2>
 
       <p class="lead">
         השאירו פרטים ונחזור אליכם עם מידע על קבוצות הג׳יו־ג׳יטסו וה-<span class="mma-name">MMA</span> לילדים ונוער ב-Lucky Roll13.
       </p>
 
-      <form name="kids-lead"
+      <form name="kids-lead" aria-labelledby="lead-form-title" aria-describedby="lead-form-required"
             data-kids-lead-form
             data-track-lead-form="true"
             method="POST"
             action="/thank-you.html"
             data-netlify="true"
             data-netlify-honeypot="bot-field">
+        <p id="lead-form-required">כל השדות חובה. נא למלא פרטי קשר של הורה או אפוטרופוס.</p>
 
         <input type="hidden" name="form-name" value="kids-lead">
         <input type="hidden" name="language" value="he">
 
-        <p style="position:absolute;overflow:hidden;clip:rect(0 0 0 0);height:1px;width:1px;margin:-1px;padding:0;border:0;">
+        <p hidden>
           <label>
             אל תמלאו שדה זה:
-            <input name="bot-field">
+            <input name="bot-field" tabindex="-1" autocomplete="off">
           </label>
         </p>
 
         <p>
           <label for="parent-name"><strong>שם ההורה</strong></label><br>
           <input id="parent-name"
-                 type="text"
+                 type="text" dir="auto"
                  name="parent-name"
                  required
                  autocomplete="name"
@@ -689,7 +689,7 @@
         <p>
           <label for="phone"><strong>טלפון</strong></label><br>
           <input id="phone"
-                 type="tel"
+                 type="tel" dir="ltr"
                  name="phone"
                  required
                  autocomplete="tel"
@@ -698,9 +698,9 @@
         </p>
 
         <p>
-          <label for="child-age"><strong>גיל הילד/ה</strong></label><br>
+          <label for="child-age"><strong>גיל הילד/ה</strong> (<bdi dir="ltr">4–18</bdi>)</label><br>
           <input id="child-age"
-                 type="number"
+                 type="number" inputmode="numeric"
                  name="child-age"
                  min="4"
                  max="18"
@@ -717,9 +717,9 @@
                   required
                   style="width:100%;padding:14px;margin-top:6px;border-radius:12px;border:1px solid #55606b;font-size:17px;">
             <option value="">בחרו מיקום</option>
-            <option value="kiryat-motzkin">אולם בגין (נווה גנים) — ג׳יו־ג׳יטסו, MMA ואגרוף לנערים</option>
-            <option value="goshen-kiryat-motzkin">מתנ״ס גושן — MMA וג׳יו־ג׳יטסו לגילאי 8–14</option>
-            <option value="not-sure">לא בטוחים – נשמח להכוונה</option>
+            <option value="kiryat-motzkin">אולם בגין (נווה גנים)</option>
+            <option value="goshen-kiryat-motzkin">מתנ״ס גושן</option>
+            <option value="not-sure">לא בטוחים</option>
           </select>
         </p>
 
@@ -734,24 +734,25 @@
             <option value="">בחרו אפשרות</option>
             <option value="BJJ" data-available-locations="kiryat-motzkin goshen-kiryat-motzkin">ג׳יו־ג׳יטסו</option>
             <option value="MMA" data-available-locations="kiryat-motzkin goshen-kiryat-motzkin">MMA לגילאי 8–14</option>
-            <option value="אגרוף לנערים גילאי 12-18" data-available-locations="kiryat-motzkin">אגרוף לנערים (גילאי 12-18) — בקריית מוצקין</option>
-            <option value="לא בטוחים">לא בטוחים – נשמח להכוונה</option>
+            <option value="אגרוף לנערים גילאי 12-18" data-available-locations="kiryat-motzkin">אגרוף לנערים (גילאי 12-18)</option>
+            <option value="לא בטוחים">לא בטוחים</option>
           </select>
         </p>
 
         <p id="kids-location-note" style="font-size:14px;color:#b9c0c8;">
-          אימוני <span class="mma-name">MMA</span> לגילאי <bdi dir="ltr">8–14</bdi> מתקיימים בשני הסניפים. ג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">5–7</bdi> ואגרוף לנערים מתקיימים באולם בגין.
+          אימוני <span class="mma-name">MMA</span> וג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">8–14</bdi> מתקיימים בשני הסניפים. ג׳יו־ג׳יטסו לגילאי <bdi dir="ltr">5–7</bdi> ואגרוף לנערים מתקיימים באולם בגין.
+        </p>
+
+        <p style="font-size:14px;color:#b9c0c8;">
+          מסירת הפרטים לבחירתכם. הפנייה תישמר ב־Netlify כדי שנוכל לחזור אליכם בנוגע לאימונים. <a href="/contact/#privacy">פרטיות באתר</a>
         </p>
 
         <p style="margin-top:24px;">
           <button class="btn" type="submit">שלחו לי פרטים</button>
         </p>
 
-        <p style="font-size:14px;color:#b9c0c8;">
-          הפרטים ישמשו אותנו לצורך יצירת קשר בנוגע לאימונים.
-        </p>
-
       </form>
+      <p><a href="tel:+972546420206">התקשרו לשבי · <bdi dir="ltr">054-642-0206</bdi></a></p>
 
       <div class="actions">
         <a class="btn alt"
@@ -768,9 +769,9 @@
 
 <footer class="footer"><div class="wrap footer-row">
   <div><strong>Lucky Roll13</strong><br>אימונים לילדים ולבוגרים בקריית מוצקין והקריות<br><a href="https://www.facebook.com/luckyRoll13/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/luckyroll13_boxing_jiujitsu/" target="_blank" rel="noopener">Instagram</a></div>
-  <div><strong><a href="/kiryat-motzkin/">נווה גנים, קריית מוצקין</a></strong><br>רחוב מנחם בגין 26, נווה גנים, קריית מוצקין, 2623175<br><a href="https://maps.google.com/?cid=8832126799717426719" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/ul?q=%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2026%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div>
-  <div><strong><a href="/goshen-kiryat-motzkin/">מתנ״ס גושן, קריית מוצקין</a></strong><br>רחוב קק״ל 23א׳, קריית מוצקין — בתוך מתנ״ס גושן<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%9E%D7%AA%D7%A0%D7%B4%D7%A1%20%D7%92%D7%95%D7%A9%D7%9F%2C%20%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%A7%D7%A7%D7%B4%D7%9C%2023%D7%90%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/he/live-map/directions/%D7%9E%D7%AA%D7%A0%D7%A1-%D7%92%D7%95%D7%A9%D7%9F-%D7%A9%D7%93%D7%A8%D7%95%D7%AA-%D7%A7%D7%A7%D7%9C-23%D7%90-%D7%A7%D7%A8%D7%99%D7%99%D7%AA-%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F?to=place.w.23003464.229903571.154337" target="_blank" rel="noopener">Waze</a></div>
-  <div><a href="tel:+972546420206"><bdi dir="ltr">054-642-0206</bdi></a><br><a href="mailto:just_shabi@luckyroll13.com"><bdi dir="ltr">just_shabi@luckyroll13.com</bdi></a><br><a href="/schedule/">מערכת שעות</a> · <a href="/contact/">צור קשר</a><br><a href="/accessibility/">הצהרת נגישות</a></div>
+  <div><strong><a href="/kiryat-motzkin/">נווה גנים, קריית מוצקין</a></strong><br>רחוב מנחם בגין 26, נווה גנים, קריית מוצקין, 2623175<br><a href="https://maps.google.com/?cid=8832126799717426719" aria-label="Google Maps — נווה גנים, קריית מוצקין" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/ul?q=%D7%9E%D7%A0%D7%97%D7%9D%20%D7%91%D7%92%D7%99%D7%9F%2026%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F&amp;navigate=yes" aria-label="Waze — נווה גנים, קריית מוצקין" target="_blank" rel="noopener">Waze</a></div>
+  <div><strong><a href="/goshen-kiryat-motzkin/">מתנ״ס גושן, קריית מוצקין</a></strong><br>רחוב קק״ל 23א׳, קריית מוצקין — בתוך מתנ״ס גושן<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=%D7%9E%D7%AA%D7%A0%D7%B4%D7%A1%20%D7%92%D7%95%D7%A9%D7%9F%2C%20%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%A7%D7%A7%D7%B4%D7%9C%2023%D7%90%2C%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F" aria-label="Google Maps — מתנ״ס גושן, קריית מוצקין" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.waze.com/he/live-map/directions/%D7%9E%D7%AA%D7%A0%D7%A1-%D7%92%D7%95%D7%A9%D7%9F-%D7%A9%D7%93%D7%A8%D7%95%D7%AA-%D7%A7%D7%A7%D7%9C-23%D7%90-%D7%A7%D7%A8%D7%99%D7%99%D7%AA-%D7%9E%D7%95%D7%A6%D7%A7%D7%99%D7%9F?to=place.w.23003464.229903571.154337" aria-label="Waze — מתנ״ס גושן, קריית מוצקין" target="_blank" rel="noopener">Waze</a></div>
+  <div><a href="tel:+972546420206"><bdi dir="ltr">054-642-0206</bdi></a><br><a href="mailto:just_shabi@luckyroll13.com"><bdi dir="ltr">just_shabi@luckyroll13.com</bdi></a><br><a href="/schedule/">מערכת שעות</a> · <a href="/contact/">צור קשר</a><br><a href="/accessibility/">הצהרת נגישות</a> · <a href="/contact/#privacy">פרטיות</a></div>
 </div></footer>
 
 <a

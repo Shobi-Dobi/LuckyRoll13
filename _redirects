@@ -1,3 +1,10 @@
+# Only publish visitor-facing resources from the repository root.
+/scripts/* /404.html 404!
+/netlify.toml /404.html 404!
+/README.md /404.html 404!
+/README.txt /404.html 404!
+/marketing/javier-zaruski-campaign.md /404.html 404!
+
 # Primary URL aliases
 /index.html / 301!
 /blog.html /blog 301!

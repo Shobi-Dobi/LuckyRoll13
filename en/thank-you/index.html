@@ -9,21 +9,64 @@
   <title>Thank you for contacting us | Lucky Roll13</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; font-family: Arial, sans-serif; color: #f6f7f8; background: linear-gradient(rgba(7, 17, 15, .82), rgba(7, 17, 15, .9)), url('/thank-you-luckyroll13.webp') center/cover no-repeat; }
-    main { width: min(620px, 100%); padding: clamp(28px, 6vw, 56px); text-align: center; background: rgba(7, 9, 11, .92); border: 1px solid #24566a; border-radius: 28px; box-shadow: 0 18px 60px #0009; }
-    h1 { margin: 0 0 12px; font-size: clamp(34px, 7vw, 56px); line-height: 1.05; }
-    p { margin: 0 0 28px; color: #d8dee3; font-size: 19px; }
-    a { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 999px; color: #001018; background: #28B0E6; font-weight: 800; text-decoration: none; }
-    a:focus-visible { outline: 3px solid #f5b800; outline-offset: 4px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      place-items: center;
+      padding: clamp(12px, 4vw, 32px);
+      font-family: Arial, "Noto Sans Hebrew", sans-serif;
+      line-height: 1.5;
+      color: #f6f7f8;
+      background: radial-gradient(ellipse at top, #0b3445, #07090b 70%);
+    }
+    main {
+      width: min(620px, 100%);
+      min-width: 0;
+      padding: clamp(18px, 5vw, 50px);
+      text-align: center;
+      overflow-wrap: anywhere;
+      background: #11151a;
+      border: 1px solid #24566a;
+      border-radius: 28px;
+      box-shadow: 0 18px 60px #0009;
+    }
+    img { width: min(220px, 100%); height: auto; }
+    h1 { margin: 24px 0 12px; font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.2; }
+    p { margin: 0 0 24px; color: #d8dee3; font-size: 1.1875rem; }
+    a {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 44px;
+      margin-inline: auto;
+      padding: 10px;
+      color: #f6f7f8;
+      text-underline-offset: 0.2em;
+    }
+    .back-link {
+      padding: 12px 22px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      color: #001018;
+      background: #28B0E6;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    a:focus-visible { outline: 3px solid #28B0E6; outline-offset: 4px; }
   </style>
-  <script defer src="/assets/tracking.js?v=20261101-1"></script>
+  <script defer src="/assets/tracking.js?v=20261222-2"></script>
 </head>
 <body>
   <main id="main">
+    <img src="/assets/images/luckyroll13-header-logo-1200.webp" alt="Lucky Roll13" lang="en" width="1200" height="292">
     <h1>Thank you!</h1>
     <p>We received your details and will contact you soon.</p>
-    <a href="/en/">Return to Lucky Roll13</a>
+    <a class="back-link" href="/en/">Return to Lucky Roll13</a>
+    <a href="/en/accessibility/">Accessibility Statement</a>
   </main>
 </body>
 </html>
