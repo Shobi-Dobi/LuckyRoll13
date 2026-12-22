@@ -1915,6 +1915,12 @@ for (const file of publicFiles) {
     fail(`${file}: inline script, handler or unapproved script source`);
   if (/user-scalable\s*=\s*no|maximum-scale\s*=\s*1\b/i.test(html)) fail(`${file}: must allow page zoom`);
   if (!html.includes('/accessibility/')) fail(`${file}: missing accessibility link`);
+  if (file.endsWith('accessibility/index.html')) {
+    const directEmail = `href="mailto:${businessData.email}"`;
+    const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0] || '';
+    if (!main.includes(directEmail) || html.split('</footer>').at(-1).includes(directEmail))
+      fail(`${file}: accessibility email must be in the main contact options and not repeated after the footer`);
+  }
   if (file.includes('thank-you') && !html.includes('class="back-link"')) fail(`${file}: missing text return link`);
   if (html.includes('id="primary-navigation"')) {
     if (!/<a\b[^>]*href="#main"/.test(html) || !/<main\b[^>]*id="main"/.test(html)) fail(`${file}: missing direct skip target`);
