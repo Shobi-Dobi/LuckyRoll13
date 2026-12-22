@@ -414,7 +414,7 @@ for (const [file, expectedCanonical] of allIndexablePages) {
     const expectedPath = isEnglish ? (path === '/' ? '/en/' : `/en${path}`) : path;
     if (!navigationMarkup.includes(`href="${expectedPath}"`)) fail(`${file}: navigation is missing ${expectedPath}`);
   }
-  if (!html.includes(`/assets/style.css?v=20261221-1`) || !html.includes(`/assets/site.js?v=20261220-1`)) fail(`${file}: missing current shared asset cache version`);
+  if (!html.includes(`/assets/style.css?v=20261222-1`) || !html.includes(`/assets/site.js?v=20261220-1`)) fail(`${file}: missing current shared asset cache version`);
   if (!html.includes(`/assets/tracking.js?v=20261101-1`)) fail(`${file}: missing current tracking asset cache version`);
   if (!html.includes(businessData.displayPhone)) fail(`${file}: shared footer does not show the normalized phone number`);
   if (!html.includes(`href="mailto:${businessData.email}"`) || !html.includes(businessData.email)) fail(`${file}: shared footer does not show the approved direct email link`);
@@ -993,7 +993,7 @@ if (seminarRecapSchema?.primaryImageOfPage?.url !== 'https://luckyroll13.com/ass
 if (seminarHtml.includes('"offers"')) fail('seminar: completed event archive still exposes an Offer');
 if (seminarHtml.includes('data-event-sales') || seminarHtml.includes('data-pricing')) fail('seminar: stale registration or pricing markup remains');
 if (!seminarHtml.includes('<section class="section" data-event-history>')) fail('seminar: visible historical message is missing from server-rendered HTML');
-if (!seminarHtml.includes('/assets/events.js?v=20260928-1') || !seminarHtml.includes('/assets/events.css?v=20260928-1')) fail('seminar: current event archive assets are not loaded');
+if (!seminarHtml.includes('/assets/events.js?v=20260928-1') || !seminarHtml.includes('/assets/events.css?v=20261222-1')) fail('seminar: current event archive assets are not loaded');
 if (!seminarHtml.includes('<li><a href="/events/">סמינרים ואירועים</a></li>')) fail('seminar: missing events breadcrumb');
 if (meta(seminarHtml, 'property', 'og:image') !== 'https://luckyroll13.com/assets/images/javier-zaruski-jiu-jitsu-seminar-group-1280.webp') fail('seminar: recap group photo is not the social image');
 const eventGallery = seminarHtml.match(/<div class="event-recap-gallery"[\s\S]*?<\/div>\s*<article class="event-video-card"/i)?.[0] || '';
@@ -1458,7 +1458,7 @@ const pastMarkup = eventsHubHtml.match(/<div class="events-list past-events-list
 if (upcomingMarkup.includes('data-event-card')) fail('events hub: completed seminar remains in upcoming events');
 if (!pastMarkup.includes('featured-event-card is-past-event') || !pastMarkup.includes('>לסיכום ולתמונות')) fail('events hub: static recap card is missing from past events');
 if (!eventsHubHtml.includes('data-upcoming-empty><') || !eventsHubHtml.includes('data-past-empty hidden')) fail('events hub: static empty states are incorrect');
-if (!eventsHubHtml.includes('/assets/events.js?v=20260928-1') || !eventsHubHtml.includes('/assets/events.css?v=20260928-1')) fail('events hub: current event archive assets are not loaded');
+if (!eventsHubHtml.includes('/assets/events.js?v=20260928-1') || !eventsHubHtml.includes('/assets/events.css?v=20261222-1')) fail('events hub: current event archive assets are not loaded');
 if (!eventsHubHtml.includes('מבחני דרגה')) fail('events hub: missing future grade-test scope');
 
 const englishEventsHubHtml = readFileSync(resolve(root, 'en/events/index.html'), 'utf8');
@@ -1469,7 +1469,7 @@ const notFoundHtml = readFileSync(resolve(root, '404.html'), 'utf8');
 if (!notFoundHtml.includes('<meta name="robots" content="noindex,follow">')) fail('404.html: must remain noindex,follow');
 if (/rel=["']canonical["']/i.test(notFoundHtml)) fail('404.html: must not declare a canonical URL');
 if (!notFoundHtml.includes("document.documentElement.classList.add('js-enabled')")) fail('404.html: missing progressive-enhancement initializer');
-if (!notFoundHtml.includes('/assets/style.css?v=20261221-1') || !notFoundHtml.includes('/assets/site.js?v=20261220-1')) fail('404.html: shared asset versions are stale');
+if (!notFoundHtml.includes('/assets/style.css?v=20261222-1') || !notFoundHtml.includes('/assets/site.js?v=20261220-1')) fail('404.html: shared asset versions are stale');
 if (!notFoundHtml.includes('/assets/images/luckyroll13-header-logo-1200.webp') || !notFoundHtml.includes('width="1200" height="292"')) fail('404.html: current header logo is missing');
 if (notFoundHtml.includes('/assets/images/luckyroll13-header-logo-480.webp')) fail('404.html: previous header logo remains');
 if (notFoundHtml.includes('src="/assets/images/luckyroll13-header-logo.webp"')) fail('404.html: oversized 1431px header logo remains');
@@ -1730,6 +1730,7 @@ if (sitemap.includes('/nesher/')) fail('sitemap: retired Nesher location remains
 
 const siteScript = readFileSync(resolve(root, 'assets/site.js'), 'utf8');
 const styles = readFileSync(resolve(root, 'assets/style.css'), 'utf8');
+if (!/--blue:\s*#28B0E6\s*;/i.test(styles)) fail('site styles: the club blue must be #28B0E6');
 const bilingualBuildScript = readFileSync(resolve(root, 'scripts/build-bilingual-site.mjs'), 'utf8');
 const bilingualTranslations = readFileSync(resolve(root, 'scripts/english-translations.mjs'), 'utf8');
 if (!/\.schedule-table-wrap\s*\{[^}]*overflow-x:\s*auto/i.test(styles)) fail('schedule styles: timetable wrapper is not horizontally scrollable on narrow screens');
@@ -1748,7 +1749,7 @@ if (!/html\.js-enabled\s+\.links\.is-open\s*\{[^}]*display:\s*flex/i.test(styles
 if (!bilingualBuildScript.includes('/assets/images/luckyroll13-header-logo-1200.webp') || bilingualBuildScript.includes('class="logo" src="/assets/images/luckyroll13-header-logo-480.webp"')) {
   fail('bilingual build: current header logo is not preserved');
 }
-if (!bilingualBuildScript.includes("const styleAssetVersion = '20261221-1'") || !bilingualBuildScript.includes("const scriptAssetVersion = '20261220-1'")) {
+if (!bilingualBuildScript.includes("const styleAssetVersion = '20261222-1'") || !bilingualBuildScript.includes("const scriptAssetVersion = '20261220-1'")) {
   fail('bilingual build: current style and script cache versions are not preserved');
 }
 if (!bilingualBuildScript.includes('accessibility|guide') || !bilingualTranslations.includes("'למדריך לבחירת אומנות לחימה': 'Read the martial arts selection guide'")) {

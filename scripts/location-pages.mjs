@@ -499,7 +499,7 @@ const goshenStyles = `\n  <style>
     .goshen-choices {padding:46px 0 26px;scroll-margin-top:76px}
     .goshen-choices .location-service {display:flex;flex-direction:column;align-items:flex-start;scroll-margin-top:88px;min-width:0}
     .goshen-choices h3 {font-size:22px;line-height:1.24;margin-bottom:6px}
-    .goshen-choices .time {color:#46ccff;font-weight:bold;font-size:22px}
+    .goshen-choices .time {color:var(--blue);font-weight:bold;font-size:22px}
     .goshen-choices p {margin:8px 0 18px}
     .goshen-choices .learn {margin-top:auto;text-underline-offset:4px;padding-bottom:16px}
     .goshen-choices .btn {align-self:stretch;font-size:16px;padding:12px 10px;text-align:center}

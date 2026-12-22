@@ -10,10 +10,10 @@ import { renderSitemap } from './sitemap-data.mjs';
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(scriptDirectory, '..');
 const productionOrigin = 'https://luckyroll13.com';
-const styleAssetVersion = '20261221-1';
+const styleAssetVersion = '20261222-1';
 const scriptAssetVersion = '20261220-1';
 const trackingAssetVersion = '20261101-1';
-const eventAssetVersion = '20260928-1';
+const eventScriptAssetVersion = '20260928-1';
 
 const serviceGuideRoutes = new Set(['boxing', 'women-boxing', 'bjj', 'kids', 'mma', 'adults']);
 
@@ -314,8 +314,8 @@ function addLanguageSeo(html, route, language) {
 
   html = html.replace(/\/assets\/style\.css(?:\?v=[^"']*)?/g, `/assets/style.css?v=${styleAssetVersion}`);
   html = html.replace(/\/assets\/site\.js(?:\?v=[^"']*)?/g, `/assets/site.js?v=${scriptAssetVersion}`);
-  html = html.replace(/\/assets\/events\.css(?:\?v=[^"']*)?/g, `/assets/events.css?v=${eventAssetVersion}`);
-  html = html.replace(/\/assets\/events\.js(?:\?v=[^"']*)?/g, `/assets/events.js?v=${eventAssetVersion}`);
+  html = html.replace(/\/assets\/events\.css(?:\?v=[^"']*)?/g, `/assets/events.css?v=${styleAssetVersion}`);
+  html = html.replace(/\/assets\/events\.js(?:\?v=[^"']*)?/g, `/assets/events.js?v=${eventScriptAssetVersion}`);
   html = html.replace(/\/assets\/tracking\.js(?:\?v=[^"']*)?/g, `/assets/tracking.js?v=${trackingAssetVersion}`);
   html = html.replace(
     /<a\b(?![^>]*\b(?:data-trial-cta|data-location-choice)\b)([^>]*)>(\s*[^<]*(?:אימון ניסיון|trial class)[^<]*\s*)<\/a>/gi,
